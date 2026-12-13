@@ -115,6 +115,20 @@ frame = Window.create({
 	height = HEIGHT,
 	x = 218,
 	y = 174,
+	menu = {
+		{
+			label = "Lock All Slots",
+			invoke = function()
+				game.wear.lock_all()
+			end,
+		},
+		{
+			label = "Unlock All Slots",
+			invoke = function()
+				game.wear.unlock_all()
+			end,
+		},
+	},
 	layout = function(window, width)
 		-- Width is free between one and four pages; height is always one page tall.
 		width = math.max(MIN_WIDTH, math.min(MAX_WIDTH, width or MIN_WIDTH))
