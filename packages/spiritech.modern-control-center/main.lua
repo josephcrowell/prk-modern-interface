@@ -119,16 +119,32 @@ local function restore(view, key, default)
 	end
 end
 
-local function movable(view, key, handle)
+-- lockable: a right-click menu with Lock in place / Unlock; a locked view does not drag.
+local function movable(view, key, handle, lockable)
+	local lock_key = key .. "_locked"
+	local function locked()
+		local ok, value = pcall(Storage.get, lock_key)
+		return lockable and ok and value == "true"
+	end
 	Move.attach(view, {
 		handle = handle,
 		placement = no_placement,
+		enabled = function() return not locked() end,
 		finished = function(completed)
 			if completed then
 				pcall(Storage.set, key, string.format("%.0f,%.0f", ui.local_x(view), ui.local_y(view)))
 			end
 		end,
 	})
+	if lockable then
+		ui.on_pointer_release(handle or view, "right", function()
+			ui.menu.clear(view)
+			ui.menu.add(view, locked() and "Unlock" or "Lock in place", false, function()
+				pcall(Storage.set, lock_key, tostring(not locked()))
+			end)
+			ui.menu.show(view)
+		end)
+	end
 end
 
 -- Bar: bottom-right corner by default (root.xml), dragged by its grip.
@@ -140,13 +156,13 @@ restore(ncu_window, "ncu_position", function()
 	ui.align(ncu_window, "center", "end")
 	ui.borders(ncu_window, 0, 0, 0, 200 - 3 - STATUS_HEIGHT)
 end)
-movable(ncu_window, "ncu_position")
+movable(ncu_window, "ncu_position", nil, true)
 ui.require("spiritech.modern-common/centre").attach(ncu_window)
 restore(credits_window, "credits_position", function()
 	ui.align(credits_window, "center", "end")
 	ui.borders(credits_window, 0, 0, 0, 200 - 2 * (3 + STATUS_HEIGHT))
 end)
-movable(credits_window, "credits_position")
+movable(credits_window, "credits_position", nil, true)
 ui.require("spiritech.modern-common/centre").attach(credits_window)
 
 -- Cooldowns window (cooldown_window.lua); fed by the bars' relay, perk icons from
@@ -558,6 +574,7 @@ function control_center_apply(state, perks)
 	ui.size(ncu_meter_fill, math.max(1, fill), -1)
 	ui.tooltip(ncu_window, string.format("NCU: %s of %s used", number(used), number(maximum)))
 	ui.text(credits, grouped(state.credits))
+	ui.tooltip(credits_window, "Credits: " .. grouped(state.credits))
 	if state.aggdef >= AGGDEF_MIN then
 		ui.progress(aggdef, aggdef_progress(state.aggdef))
 		show_aggdef(state.aggdef)
