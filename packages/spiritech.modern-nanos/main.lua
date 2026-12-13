@@ -58,8 +58,14 @@ local grid = ui.find(content, "nano_grid")
 local details_column = ui.find(content, "details_column")
 local status = ui.find(content, "status")
 local sort_anchor = ui.find(content, "sort_menu")
-local school_tabs = {}
-for index = 0, #SCHOOLS do school_tabs[index] = ui.find(content, "school_" .. index) end
+local FAVORITES, ALL_TABS = 0, -1
+local school_tabs = { [ALL_TABS] = ui.find(content, "school_all"), [FAVORITES] = ui.find(content, "school_favorites") }
+for index = 1, #SCHOOLS do school_tabs[index] = ui.find(content, "school_" .. index) end
+local tab_labels = {}
+for index, tab in pairs(school_tabs) do
+	tab_labels[index] = ui.find(tab, "tab_label")
+	ui.size(tab, math.ceil(ui.text_width(tab_labels[index])) + 12, 22)
+end
 
 local view = read_text("modern_nanos_view")
 if view ~= "table" and view ~= "grid" then view = "list" end
@@ -71,7 +77,7 @@ for _, sort in ipairs(SORTS) do
 end
 
 local entries = {} -- latest snapshot
-local school = 0 -- 0 = all
+local school = ALL_TABS
 local terms = {}
 local selected -- key of the right-clicked nano
 local running = {} -- nano name -> { remaining, permanent, at }
@@ -109,6 +115,28 @@ end
 
 local function key_of(entry)
 	return entry.name .. "\0" .. entry.level
+end
+
+-- Lists: the Add / Remove buttons move a nano between lists, saved per character
+local LIST_NAMES = { [FAVORITES] = "Favorites", "Combat", "Medical", "Protection", "Psi", "Space" }
+local moved = {}
+
+local function list_key(entry)
+	return "modern_nanos_list." .. (entry.name .. "_" .. entry.level):gsub("[^%w]", "_")
+end
+
+local function tab_of(entry)
+	local key = key_of(entry)
+	if moved[key] == nil then
+		moved[key] = tonumber(read_text(list_key(entry))) or false
+	end
+	return moved[key] or entry.tab
+end
+
+local function move(entry, value)
+	moved[key_of(entry)] = value
+	ui.preference.write(list_key(entry), tostring(value), "int")
+	render()
 end
 
 -- Running: time left now for one of your active nanos, or nil.
@@ -153,7 +181,7 @@ local function chosen(filter)
 	local best = hide_outranked and best_by_line() or nil
 	local list, outranked = {}, 0
 	for _, entry in ipairs(entries) do
-		if school == 0 or entry.school == school then
+		if school == ALL_TABS or tab_of(entry) == school then
 			local line = entry.nanoline or ""
 			if best and line ~= "" and best[line] ~= entry then
 				outranked = outranked + 1
@@ -220,6 +248,8 @@ local detail = {
 	name = ui.find(content, "detail_name"),
 	sub = ui.find(content, "detail_sub"),
 	running = ui.find(content, "detail_running"),
+	add = ui.find(content, "detail_add"),
+	remove = ui.find(content, "detail_remove"),
 	line = ui.find(content, "detail_line"),
 	rank = ui.find(content, "detail_rank"),
 	line_host = ui.find(content, "detail_line_rows"),
@@ -250,6 +280,9 @@ local function show_details()
 	local time = running_text(entry)
 	ui.visible(detail.running, time ~= nil)
 	ui.text(detail.running, time == "running" and "Running on you" or time and ("Running on you · " .. time .. " left") or "")
+	local removable = school ~= ALL_TABS and tab_of(entry) == school
+	ui.visible(detail.remove, removable)
+	if removable then ui.text(detail.remove, "Remove from " .. LIST_NAMES[school]) end
 	for _, stat in ipairs(STATS) do ui.text(detail.stats[stat[1]], stat_text(entry, stat[1])) end
 	local line = entry.nanoline or ""
 	ui.text(detail.line, line ~= "" and line or "—")
@@ -285,6 +318,25 @@ local function show_details()
 		end
 	end
 end
+
+ui.menu.style(detail.add, "context")
+ui.on_click(detail.add, function()
+	local entry = find_selected()
+	if not entry then return end
+	ui.menu.clear(detail.add)
+	local current = tab_of(entry)
+	for value = FAVORITES, #SCHOOLS do
+		if value ~= current then
+			ui.menu.add(detail.add, LIST_NAMES[value], false, function() move(entry, value) end)
+		end
+	end
+	ui.menu.show(detail.add)
+end)
+ui.on_click(detail.remove, function()
+	local entry = find_selected()
+	if not entry or school == ALL_TABS then return end
+	move(entry, (school == FAVORITES and entry.school >= 1) and entry.school or ALL_TABS)
+end)
 
 -- ---------------------------------------------------------------- list rows
 local function make_row(entry)
@@ -408,7 +460,10 @@ local list_table = Table.create({
 		return table_matches[left.token] and -1 or 1
 	end,
 	tie = presentation.tie,
-	changed = function() if render then render() end end,
+	changed = function()
+		game.nano_programs.auto_arrange(school)
+		if render then render() end
+	end,
 })
 local cells = Grid.cells({
 	host = grid,
@@ -420,6 +475,28 @@ local cells = Grid.cells({
 	action = "game.nano_programs.cast",
 })
 local CELL, SPACING = 38, 4
+local grid_columns = 1
+
+local function arrange(in_order)
+	local placed, taken, length = {}, {}, 0
+	for _, entry in ipairs(in_order) do
+		if entry.slot > 0 and not placed[entry.slot] then
+			placed[entry.slot], taken[entry] = entry, true
+			length = math.max(length, entry.slot)
+		end
+	end
+	local free = 1
+	for _, entry in ipairs(in_order) do
+		if not taken[entry] then
+			while placed[free] do
+				free = free + 1
+			end
+			placed[free] = entry
+			length = math.max(length, free)
+		end
+	end
+	return placed, length
+end
 
 local function show_table_or_grid()
 	local list, outranked = chosen(false)
@@ -428,8 +505,11 @@ local function show_table_or_grid()
 	local ordered = list_table:order(list)
 	if view == "table" then
 		list_table:show(list, ordered)
-	else
+	elseif school == ALL_TABS then
 		cells:show(ordered, #ordered)
+	else
+		local arranged, length = arrange(ordered)
+		cells:show(arranged, math.ceil(length / grid_columns) * grid_columns, length)
 	end
 	local text = #list .. " of " .. #entries .. " nanos"
 	if outranked > 0 then text = text .. "  ·  " .. outranked .. " outranked hidden" end
@@ -438,8 +518,8 @@ end
 
 -- ---------------------------------------------------------------- render
 render = function()
-	for index, tab in pairs(school_tabs) do
-		ui.text_color(tab, index == school and ACCENT or IDLE)
+	for index, label in pairs(tab_labels) do
+		ui.text_color(label, index == school and ACCENT or IDLE)
 	end
 	if view == "list" then
 		show_list()
@@ -465,8 +545,8 @@ local function layout(window, width, height)
 	window:fit_content(width, height)
 	local inner = width - SIDES
 	row_width = math.max(200, inner - DETAILS - 10) -- 8px scrollbar + 2
-	local columns = math.max(1, math.floor((inner - 12 + SPACING) / (CELL + SPACING)))
-	ui.size(grid, columns * (CELL + SPACING) - SPACING, -1)
+	grid_columns = math.max(1, math.floor((inner - 12 + SPACING) / (CELL + SPACING)))
+	ui.size(grid, grid_columns * (CELL + SPACING) - SPACING, -1)
 	list_table.width = inner - 8
 	render()
 end
@@ -522,7 +602,7 @@ menu[OUTRANKED_ITEM] = {
 	end,
 }
 menu[#menu + 1] = { label = "Sort list (when not grouped)", submenu = sort_anchor }
-menu[#menu + 1] = { label = "Table sort", submenu = list_table:sort_menu(content) }
+menu[#menu + 1] = { label = "Auto arrange", submenu = list_table:sort_menu(content) }
 
 frame = Window.create({
 	template = Theme.WINDOW_TEMPLATE,
@@ -544,10 +624,14 @@ ui.on_text_changed(search, function(text)
 	for term in string.gmatch(string.lower(text or ""), "%S+") do terms[#terms + 1] = term end
 	render()
 end)
+local function show_tab(value)
+	school = value
+	game.nano_programs.show_tab(school)
+	render()
+end
 for index, tab in pairs(school_tabs) do
 	ui.on_click(tab, function()
-		school = (school == index or index == 0) and 0 or index
-		render()
+		show_tab((school == index or index == ALL_TABS) and ALL_TABS or index)
 	end)
 end
 
@@ -570,22 +654,11 @@ game.effects.subscribe("self", function(update)
 end)
 
 -- Tab drop targets from the client (0 Favorites, 1 to 5 the schools)
-local tab_references = {}
-local function bind_drop_targets()
-	if ui.in_combat() then return end
-	for value, reference in pairs(tab_references) do
-		if value >= 1 and school_tabs[value] then ui.bind(school_tabs[value], reference) end
-	end
-end
-
-function nano_programs_tab(value, reference)
-	tab_references[value] = reference
-	bind_drop_targets()
+function nano_programs_tab()
 end
 
 function nano_programs_show_tab(value)
-	school = (value and value >= 1 and school_tabs[value]) and value or 0
-	render()
+	show_tab(school_tabs[value] and value or ALL_TABS)
 end
 
 function nano_programs_apply(snapshot)

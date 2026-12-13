@@ -9,12 +9,13 @@
         <TextInputView name="search" placeholder="Search name or nanoline" font_size="12" color="E8ECF1" draw_border="false" draw_background="false" max_length="64" min_size="Point(-1,22)" max_size="Point(-1,22)" v_alignment="center" layout_borders="Rect(6,0,6,0)" />
       </View>
       <View name="school_tabs" view_layout="horizontal" min_size="Point(-1,22)" max_size="Point(-1,22)" layout_borders="Rect(6,0,0,0)">
-        <TextButton name="school_0" label="All" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,4,0)" />
-        <TextButton name="school_1" label="Combat" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,4,0)" />
-        <TextButton name="school_2" label="Medical" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,4,0)" />
-        <TextButton name="school_3" label="Protection" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,4,0)" />
-        <TextButton name="school_4" label="Psi" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,4,0)" />
-        <TextButton name="school_5" label="Space" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(4,0,2,0)" />
+        <Button name="school_all" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="All" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_favorites" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Favorites" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_1" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Combat" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_2" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Medical" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_3" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Protection" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_4" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Psi" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+        <Button name="school_5" flat="true" view_layout="stacked" selection_color="23414A" v_alignment="center" layout_borders="Rect(2,0,0,0)"><TextView name="tab_label" interactive="false" value="Space" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
       </View>
     </View>
     <View name="body" view_layout="horizontal" weight="1">
@@ -36,6 +37,9 @@
               <TextView name="detail_name" value="" font_size="14" color="E8ECF1" word_wrap="true" max_size="Point(196,-1)" />
               <TextView name="detail_sub" value="" font_size="10" color="8B95A3" layout_borders="Rect(0,2,0,6)" />
               <TextView name="detail_running" value="" font_size="11" color="4FB3BF" visible="false" layout_borders="Rect(0,0,0,6)" />
+              <Button name="detail_add" label="Add to list" font_size="12" min_size="Point(196,22)" max_size="Point(196,22)" />
+              <Button name="detail_remove" label="Remove from list" font_size="12" visible="false" min_size="Point(196,22)" max_size="Point(196,22)" layout_borders="Rect(0,4,0,0)" />
+              <View interactive="false" min_size="Point(-1,6)" max_size="Point(-1,6)" />
               <View name="detail_stats" view_layout="vertical" />
               <View interactive="false" fill_color="0xFF232831" min_size="Point(-1,1)" max_size="Point(-1,1)" layout_borders="Rect(0,6,0,6)" />
               <TextView value="NANOLINE" interactive="false" font_size="9" color="5E6875" />
