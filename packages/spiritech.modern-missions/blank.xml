@@ -1,0 +1,5 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <!-- Placeholder content until the first callback says which window this is -->
+  <View name="blank" />
+</root>

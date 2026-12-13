@@ -1,11 +1,13 @@
 -- Modern Info (role prk.info): the Info window, stock logic (client UI/Packages/Info/main.lua)
--- restyled: flat frame with ◄ ► in the title bar (info_frame.xml), Modern palette, item
--- facts show their name beside a 36px icon (e.g. a mission's item reward).
-pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
-local Window = ui.require("core.window")
-local content = ui.load("content.xml")
+-- restyled: flat frame with ◄ ► in the title bar (frame.xml), Modern palette, item facts
+-- show their name beside a 36px icon (e.g. a mission's item reward). Runs in both VMs of this
+-- package (see shell.lua); the window is built on the first Info callback. Each mission page
+-- shown is saved (briefs) for the Missions window's tooltips.
+local Briefs = ui.require("spiritech.modern-common/briefs")
+local content = ui.load("info_content.xml")
 local lines = ui.find(content, "info_lines")
 local scroll = ui.find(content, "info_scroll")
+local declared = pcall(game.info.surface, lines, scroll)
 local history, current = {}, 0
 local views, rows, column_widths = {}, {}, {}
 local pending_scroll, width, needed_width = nil, 0, nil
@@ -21,34 +23,45 @@ local colors = {
 	document = "#C7CDD5",
 	item = "#E8ECF1",
 }
-local frame = Window.create({
-	template = "info_frame.xml",
-	content = content,
-	title = "Info",
-	remember_open = false,
-	width = 420,
-	height = 520,
-	horizontal = "center",
-	vertical = "center",
-	layout = function(window, requested_width, requested_height)
-		ui.limits(window.root, 260, 160, 900, 1200)
-		ui.request_size(window.root, requested_width, requested_height)
-		local chosen_width, chosen_height = ui.chosen_width(window.root), ui.chosen_height(window.root)
-		window:fit_title(chosen_width, true)
-		window:fit_content(chosen_width, chosen_height)
-	end,
-})
-ui.root(frame.root)
-game.info.surface(lines, scroll)
-local back = ui.find(frame.root, "info_back")
-local forward = ui.find(frame.root, "info_forward")
+local frame, back, forward
 -- Arrows dim when there is nowhere to go.
 local function arrow_state(view, on)
 	ui.enabled(view, on)
 	pcall(ui.text_color, view, on and "#8B95A3" or "#3A414B")
 end
-arrow_state(back, false)
-arrow_state(forward, false)
+
+local function ensure()
+	if frame then return end
+	frame = mui_missions_window({
+		content = content,
+		title = "Info",
+		remember_open = false,
+		width = 420,
+		height = 520,
+		horizontal = "center",
+		vertical = "center",
+		layout = function(window, requested_width, requested_height)
+			ui.limits(window.root, 260, 160, 900, 1200)
+			ui.request_size(window.root, requested_width, requested_height)
+			local chosen_width, chosen_height = ui.chosen_width(window.root), ui.chosen_height(window.root)
+			window:fit_title(chosen_width, true)
+			window:fit_content(chosen_width, chosen_height)
+		end,
+	})
+	if not declared then game.info.surface(lines, scroll) end
+	back = ui.find(frame.root, "info_back")
+	forward = ui.find(frame.root, "info_forward")
+	ui.visible(back, true)
+	ui.visible(forward, true)
+	arrow_state(back, false)
+	arrow_state(forward, false)
+	ui.on_click(back, function()
+		info_navigate(-1)
+	end)
+	ui.on_click(forward, function()
+		info_navigate(1)
+	end)
+end
 
 local function rgb(value)
 	return string.format("#%06X", value)
@@ -201,6 +214,8 @@ local function render(refresh)
 end
 
 function info_show(token, facts, cells, refresh)
+	ensure()
+	Briefs.save(Briefs.capture(facts))
 	save_scroll()
 	local grouped = {}
 	for _, cell in ipairs(cells) do
@@ -232,6 +247,7 @@ function info_show(token, facts, cells, refresh)
 end
 
 function info_navigate(direction)
+	ensure()
 	local next_page = current + direction
 	if next_page < 1 or next_page > #history or next_page == current then
 		return
@@ -242,6 +258,7 @@ function info_navigate(direction)
 end
 
 function info_update(metrics)
+	ensure()
 	if metrics ~= metric_revision then
 		metric_revision = metrics
 		column_widths = {}
@@ -268,6 +285,7 @@ function info_update(metrics)
 end
 
 function info_impact_width(visible, impact, viewport_width)
+	ensure()
 	if not visible or not impact then
 		if before_impact then
 			frame:resize(before_impact.width, before_impact.height)
@@ -300,9 +318,3 @@ function info_impact_width(visible, impact, viewport_width)
 	applied_impact = { width = chosen, height = ui.chosen_height(frame.root) }
 end
 
-ui.on_click(back, function()
-	info_navigate(-1)
-end)
-ui.on_click(forward, function()
-	info_navigate(1)
-end)

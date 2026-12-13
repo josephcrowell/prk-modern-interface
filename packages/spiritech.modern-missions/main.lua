@@ -6,11 +6,13 @@
 --     mission's full duration, so the bar starts full when this window first sees it).
 --   Grid (title menu → List Mode off): crisp 38px icons.
 -- The window fits its missions exactly. Clicking, dragging and inspecting stay native.
-pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
+-- Runs in both VMs of this package (see shell.lua); the window is built on the first
+-- missions_apply. Mission tooltip detail (Options) Detailed adds the briefing Info saved.
 local Window = ui.require("core.window")
 local Grid = ui.require("core.icon_grid")
 local Table = ui.require("core.table")
 local Theme = ui.require("spiritech.modern-common/theme")
+local Briefs = ui.require("spiritech.modern-common/briefs")
 
 local WIDTH = 280
 local ROW, ICON, ICON_LEFT, ICON_TOP = 32, 26, 2, 5 -- as in the NCU list
@@ -96,6 +98,20 @@ local function rich(entry)
 	return string.format("<font color=%s>%s</font><br>%s", Theme.color.text, escape(fit(entry.name)), table.concat(pieces))
 end
 
+local function tooltip(entry, simple)
+	if ui.settings.choice("mission-tooltip-detail") ~= "detailed" then return simple end
+	local text = entry.name .. "\n" .. (entry.selected and "On map · " or "")
+		.. (entry.timed and (clock(entry) .. " left") or "No time limit")
+	local brief = Briefs.find(entry.name)
+	if not brief then return text .. "\n\nLook at this mission to see its details here." end
+	if brief.text and brief.text ~= "" then text = text .. "\n\n" .. brief.text end
+	local pay = Briefs.summary(brief, false)
+	if pay ~= "" then text = text .. "\n\nReward: " .. pay end
+	if brief.item then text = text .. "\nItem: " .. brief.item end
+	if brief.zone then text = text .. "\nLocation: " .. brief.zone end
+	return text
+end
+
 -- ------------------------------------------------------------------ order
 -- Soonest deadline first; the mission on your map first among equals; untimed last.
 local function ordered(list_entries)
@@ -127,7 +143,7 @@ local mission_table = Table.create({
 		{ id = "mission", title = "Mission", width = 200, minimum = 60, text = plain },
 	},
 	binding = function(entry) return entry.token end,
-	tooltip = function(entry) return entry.name end,
+	tooltip = function(entry) return tooltip(entry, entry.name) end,
 	selected = function(entry) return entry.selected end,
 })
 ui.visible(ui.find(mission_table.root, "table_header_scroll"), false)
@@ -139,7 +155,8 @@ local cells = Grid.cells({
 	binding = function(entry) return entry.token end,
 	icon = function(entry) return entry.icon end,
 	tooltip = function(entry)
-		return entry.name .. "\n" .. (entry.selected and "On map · " or "") .. (entry.timed and (clock(entry) .. " left") or "No time limit")
+		return tooltip(entry, entry.name .. "\n" .. (entry.selected and "On map · " or "")
+			.. (entry.timed and (clock(entry) .. " left") or "No time limit"))
 	end,
 	selected = function(entry) return entry.selected end,
 	corner = function(entry)
@@ -248,25 +265,6 @@ local function set_mode(value)
 	frame:resize(ui.chosen_width(frame.root), ui.chosen_height(frame.root))
 end
 
-frame = Window.create({
-	template = Theme.WINDOW_TEMPLATE,
-	title = "Missions",
-	content = content,
-	width = WIDTH,
-	height = ENDS + ROW + 2,
-	layout = layout,
-	menu = {
-		{
-			label = "List Mode",
-			checked = mode == "list",
-			invoke = function()
-				set_mode(mode == "list" and "grid" or "list")
-			end,
-		},
-	},
-})
-ui.root(frame.root)
-
 populate = function()
 	local shown = ordered(entries)
 	ui.visible(empty, #entries == 0)
@@ -279,7 +277,44 @@ populate = function()
 	draw_bars(shown)
 end
 
+local function ensure()
+	if frame then return end
+	frame = mui_missions_window({
+		title = "Missions",
+		content = content,
+		width = WIDTH,
+		height = ENDS + ROW + 2,
+		layout = layout,
+		menu = {
+			{
+				label = "List Mode",
+				checked = mode == "list",
+				invoke = function()
+					set_mode(mode == "list" and "grid" or "list")
+				end,
+			},
+		},
+	})
+	ui.visible(grid_scroll, mode == "grid")
+	ui.visible(list, mode == "list")
+	ui.visible(cover, mode == "list")
+	ui.publish("view_mode", mode)
+	ui.settings.on_change(function() populate() end)
+	-- Info saves briefs from another VM: look for new ones about once a second
+	local next_check, brief_rev = 0, Briefs.revision()
+	pcall(ui.on_update, function(now)
+		if (now or 0) < next_check then return end
+		next_check = (now or 0) + 1000
+		local rev = Briefs.revision()
+		if rev ~= brief_rev then
+			brief_rev = rev
+			populate()
+		end
+	end)
+end
+
 function missions_apply(snapshot)
+	ensure()
 	entries = snapshot
 	for _, entry in ipairs(entries) do
 		if entry.timed and entry.minutes > (longest[entry.name] or -1) then longest[entry.name] = entry.minutes end
@@ -288,8 +323,3 @@ function missions_apply(snapshot)
 	frame:resize(ui.chosen_width(frame.root), ui.chosen_height(frame.root))
 end
 
-ui.visible(grid_scroll, mode == "grid")
-ui.visible(list, mode == "list")
-ui.visible(cover, mode == "list")
-ui.publish("view_mode", mode)
-populate()
