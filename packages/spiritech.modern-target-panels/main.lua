@@ -68,7 +68,8 @@ local function apply_slot(views, slot)
 	end
 	local fraction = math.max(0, math.min(1, slot.fraction or 0))
 	local width = math.floor((WIDTH - 2) * fraction + 0.5)
-	ui.fill_color(views.fill, hostile and Theme.bar.health or Theme.bar.alien)
+	-- hostile: the client's consider colour (grey, green, yellow, orange, red), as the in-game bars
+	ui.fill_color(views.fill, hostile and hex(slot.bar_color) or Theme.bar.alien)
 	ui.visible(views.fill, width > 0)
 	ui.size(views.fill, math.max(1, width), -1)
 	ui.fill_color(views.outline, slot.in_reach and IN_REACH or OUTLINE)
