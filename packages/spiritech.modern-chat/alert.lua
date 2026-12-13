@@ -81,13 +81,6 @@ ui.define("chat.alert", function()
 		show_alert(f.k, text)
 	end
 
-	-- your name for the chat VM (it gets no game.character)
-	local function on_self(_, character)
-		if character and character.name and character.name ~= "" then
-			Bus.set("self_name", character.name)
-		end
-	end
-
 	function A.build(root)
 		if built then
 			return
@@ -113,7 +106,6 @@ ui.define("chat.alert", function()
 			end)
 		end)
 		built = true
-		pcall(game.character.subscribe, "self", "", on_self)
 	end
 
 	function A.set_active(value)

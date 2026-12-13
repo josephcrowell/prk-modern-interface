@@ -7,6 +7,7 @@
   <Provides role="prk.floating-combat-text" />
   <Requires package="spiritech.modern-common" />
   <Options category="interface" id="modern-chat" label="Modern Chat" description="Settings for the Modern Chat package.">
+    <Toggle key="show-strip" label="XP and credits per hour" scope="machine" default="true" hint="The XP strip at the top left. Off hides it. On shows it again, including after the x." />
     <Toggle key="show-alerts" label="Name and tell alerts" scope="machine" default="true" hint="The banner when someone says your name or sends a tell." />
   </Options>
   <Options category="combat" section="floating-combat-text">
@@ -17,6 +18,8 @@
   <Script src="presentation.lua" />
   <Script src="sniff.lua" />
   <Script src="alert.lua" />
+  <Script src="ledger.lua" />
+  <Script src="strip.lua" />
   <Script src="fct.lua" />
   <Script src="main.lua" />
 </Package>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<root>
+  <!-- XP strip: session XP / alien XP / credits per hour and session time (Notum Dovvetech's
+       hud_strip.xml in Modern colours, without the Alts and Log buttons). Drag by the grip. -->
+  <View name="strip" view_layout="stacked" capture_input="true" composite_layer="true" min_size="Point(452,26)" max_size="Point(452,26)">
+    <View interactive="false" fill_color="0xFF2A3039" />
+    <View interactive="false" fill_color="0xE60D1015" layout_borders="Rect(1,1,1,1)" />
+    <View view_layout="horizontal" layout_borders="Rect(2,2,4,2)">
+      <View name="strip_grip" view_layout="stacked" capture_input="true" interactive="true" min_size="Point(12,22)" max_size="Point(12,22)" tooltip="Drag to move">
+        <View interactive="false" fill_color="0xFFA3ADBA" min_size="Point(1,14)" max_size="Point(1,14)" h_alignment="center" v_alignment="center" />
+      </View>
+      <TextView name="strip_xp" value="XP --" color="F0C060" font_size="12" size_to_text="false" interactive="true" min_size="Point(168,22)" max_size="Point(168,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)" />
+      <TextView name="strip_axp" value="" color="6CC8D4" font_size="12" size_to_text="false" interactive="true" min_size="Point(84,22)" max_size="Point(84,22)" v_alignment="center" />
+      <TextView name="strip_cash" value="" color="8FCF9A" font_size="12" size_to_text="false" interactive="true" min_size="Point(92,22)" max_size="Point(92,22)" v_alignment="center" />
+      <TextView name="strip_time" value="" color="A3ADBA" font_size="12" size_to_text="false" interactive="true" min_size="Point(48,22)" max_size="Point(48,22)" v_alignment="center" />
+      <View weight="1" min_size="Point(0,22)" max_size="Point(-1,22)" />
+      <TextButton name="strip_reset" label="0" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(0,0,8,0)" tooltip="Start the session counters over" />
+      <TextButton name="strip_close" label="x" font_size="11" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" layout_borders="Rect(0,0,4,0)" tooltip="Hide the XP strip. Turning XP and credits per hour off and on in Options shows it again." />
+    </View>
+  </View>
+</root>

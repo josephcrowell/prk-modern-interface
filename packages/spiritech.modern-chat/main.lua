@@ -9,7 +9,7 @@
 --   chat VM   flat log and input line (presentation.lua); tells and your name go on the bus
 --             (spiritech.modern-common/bus) for the banner (sniff.lua)
 --   other VM  floating combat text (fct.lua) and, while it holds the bus lease "alert", the
---             Name and tell alerts banner (alert.lua)
+--             Name and tell alerts banner (alert.lua) and the XP strip (strip.lua)
 -- Behaviour (sending, channels, links, scrolling) is the game's.
 local Bus = ui.require("spiritech.modern-common/bus")
 local Presentation = ui.require("chat.presentation")
@@ -35,13 +35,14 @@ end
 local loaded = now_ms()
 local vm = string.format("%x.%s", math.floor(loaded) % 16777216, (tostring({}):match("(%x+)$") or tostring(math.random(1, 16777215))))
 local role
-local alert
+local alert, strip
 local alert_on, next_renew, next_tick = false, 0, 0
 
 local function alert_off()
 	if alert_on then
 		alert_on = false
 		alert.set_active(false)
+		strip.set_active(false)
 		Bus.release("alert", vm)
 	end
 end
@@ -75,8 +76,11 @@ local function drive(now)
 			end
 			local ok, err = pcall(function()
 				alert = alert or ui.require("chat.alert")
+				strip = strip or ui.require("chat.strip")
 				alert.build(root)
+				strip.build(root)
 				alert.set_active(true)
+				strip.set_active(true)
 			end)
 			if ok then
 				alert_on = true
@@ -95,6 +99,10 @@ local function drive(now)
 		local ok, err = pcall(alert.tick, now)
 		if not ok then
 			Bus.set("diag:alert_error", tostring(err))
+		end
+		ok, err = pcall(strip.tick, now)
+		if not ok then
+			Bus.set("diag:strip_error", tostring(err))
 		end
 	end
 end
