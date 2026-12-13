@@ -6,13 +6,13 @@ if CC_ROLE ~= "hotbar" then return end -- see role.lua
 -- Ten 36px slots showing the 32px icons at native size, 2px apart, plus a slim drag grip
 -- (teal on the active number-key bar). Empty slots are faded to a faint outline.
 -- Each horizontal bar has an editable label above it (click "Add label" and type).
--- No row arrows / row number / active button: rows and the active bar still follow your
--- key bindings. All commands stay native: slots, drag/drop, macros, cooldowns, counts.
-local GAP, LENGTH, THICKNESS = 2, 388, 36
+-- Previous/next row buttons and the row number as on the built-in bar.
+-- All commands stay native: slots, drag/drop, macros, cooldowns, counts.
+local GAP, LENGTH, THICKNESS = 2, 404, 36
 local LABELLED = 52 -- horizontal height with the label line (14 + 2 + 36)
 
 local ACTIVE_COLOR = "#4FB3BF"
-local GRIP_COLOR = "#3A424D"
+local GRIP_COLOR = "#A3ADBA"
 local EMPTY_OPACITY = 0.35
 
 local root = ui.load("hotbar_bar.xml")
@@ -279,8 +279,14 @@ open_menu = function(anchor)
 	ui.menu.show(anchor)
 end
 
+-- Grip (native spinner binding: right-click turns the bar) and the built-in bar's row buttons
 local function controls(host, state)
-	-- Only the grip remains; it keeps the native spinner binding (right-click turns the bar).
+	local previous = ui.find(host, "shortcut_bar_previous")
+	local next = ui.find(host, "shortcut_bar_next")
+	ui.bind(previous, state.previous)
+	ui.action(previous, "game.hotbar.previous", state.previous, "left")
+	ui.bind(next, state.next)
+	ui.action(next, "game.hotbar.next", state.next, "left")
 	ui.bind(ui.find(host, "shortcut_bar_spinner"), state.spinner)
 end
 
@@ -370,6 +376,7 @@ function hotbar_apply(state, entries)
 	for _, host in ipairs({ horizontal, vertical }) do
 		ui.fill_color(ui.find(host, "shortcut_bar_grip_a"), grip)
 		ui.fill_color(ui.find(host, "shortcut_bar_grip_b"), grip)
+		ui.text(ui.find(host, "shortcut_bar_row"), tostring(state.row))
 	end
 	for index, slot in ipairs(slots) do
 		local entry = entries[index]
@@ -377,7 +384,6 @@ function hotbar_apply(state, entries)
 		-- Empty slots: just a faint outline, so a half-filled bar doesn't read as a black grid.
 		local filled = entry.content == true
 		ui.opacity(outlines[index], filled and 1 or EMPTY_OPACITY)
-		ui.opacity(fills[index], filled and 1 or EMPTY_OPACITY)
 	end
 	pcall(relay, entries)
 end

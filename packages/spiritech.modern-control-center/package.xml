@@ -15,6 +15,10 @@
     <Slider key="rollup-opacity" label="Rollup background opacity" scope="character" default="100" hint="Docked windows keep their own background." min="0" max="100" steps="100" unit="%" requires="rollup" />
     <Toggle key="advanced-aggdef" label="Advanced Agg/Def settings" scope="machine" default="false" hint="An i button beside the AGG/DEF slider opens the Agg/Def window." />
   </Options>
+  <Options category="interface" section="shortcut-bars">
+    <Slider key="count" label="Number of shortcut bars" scope="character" default="1" hint="Hidden bars keep their shortcuts and macros." min="1" max="10" steps="9" />
+    <Toggle key="add-new-nanos" label="Add newly learned nanos" scope="machine" default="true" hint="Places each uploaded nano on the selected shortcut bar." />
+  </Options>
   <Script src="role.lua" />
   <Script src="minibar.lua" />
   <Script src="rollup_panel.lua" />
