@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="spiritech.modern-agg-def" name="Modern Agg/Def" version="1.4.0" apiVersion="0.2.0">
+  <Provides role="prk.aggdef" />
+  <Requires package="spiritech.modern-common" />
+  <Script src="main.lua" />
+  <InteractionScript src="interaction.lua" />
+</Package>

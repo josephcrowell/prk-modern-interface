@@ -1,0 +1,74 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Agg/Def: the built-in AggDef content in the Modern palette, with a flat input box -->
+<root>
+  <View name="aggdef_content" view_layout="vertical" layout_borders="Rect(6,6,8,8)">
+    <TextView name="aggdef_explanation" font_size="12" color="A3ADBA" word_wrap="true" size_to_text="false" min_size="Point(304,0)" max_size="Point(304,-1)" layout_borders="Rect(0,0,0,10)" value="Aggressive settings make your weapons and nanos faster but make you easier to hit; defensive settings do the opposite. Preview a setting, then press Apply." />
+    <View view_layout="horizontal" h_alignment="center" min_size="Point(-1,20)" layout_borders="Rect(0,0,0,6)">
+      <TextView value="DEF" font_size="11" color="8B95A3" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      <!-- Our slider (main.lua): flat track, centre mark, fill from the centre, teal thumb -->
+      <View name="aggdef_preview" view_layout="stacked" capture_input="true" interactive="true" min_size="Point(236,18)" max_size="Point(236,18)" v_alignment="center" tooltip="Drag to preview a setting">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <View name="aggdef_fill" interactive="false" fill_color="0xFF6CC8D4" min_size="Point(0,6)" max_size="Point(0,6)" h_alignment="left" v_alignment="top" />
+        <View interactive="false" fill_color="0xFF5E6875" min_size="Point(1,18)" max_size="Point(1,18)" h_alignment="center" />
+        <View name="aggdef_thumb" interactive="false" fill_color="0xFF4FB3BF" min_size="Point(9,18)" max_size="Point(9,18)" h_alignment="left" />
+      </View>
+      <TextView value="AGG" font_size="11" color="8B95A3" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
+    </View>
+    <TextView name="aggdef_preview_value" font_size="12" color="E8ECF1" text_alignment="center" size_to_text="false" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)" />
+    <TextView name="aggdef_current_value" font_size="11" color="A3ADBA" text_alignment="center" size_to_text="false" min_size="Point(304,16)" max_size="Point(304,16)" layout_borders="Rect(0,0,0,12)" />
+    <TextView value="Quick set" font_size="12" color="8B95A3" size_to_text="false" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,4)" />
+    <View view_layout="horizontal" min_size="Point(304,22)" max_size="Point(304,22)" layout_borders="Rect(0,0,0,6)">
+      <TextView value="Exact value" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(112,22)" max_size="Point(112,22)" v_alignment="center" />
+      <View view_layout="stacked" min_size="Point(60,22)" max_size="Point(60,22)" v_alignment="center">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <TextInputView name="aggdef_input" draw_border="false" draw_background="false" font_size="12" color="E8ECF1" max_length="4" min_size="Point(52,22)" max_size="Point(-1,22)" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+      </View>
+      <TextView value="-100 DEF to 100 AGG" font_size="11" color="8B95A3" text_alignment="right" size_to_text="false" min_size="Point(132,22)" max_size="Point(132,22)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,20)" max_size="Point(304,20)" layout_borders="Rect(0,0,0,12)">
+      <TextView value="1/1 setting" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(112,20)" max_size="Point(112,20)" v_alignment="center" />
+      <Button name="aggdef_cap_melee" label="Melee" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)" />
+      <Button name="aggdef_cap_ranged" label="Ranged" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)" />
+      <Button name="aggdef_cap_physical" label="Physical" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,4)">
+      <TextView value="Effects" font_size="12" color="8B95A3" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" />
+      <TextView value="Now" font_size="12" color="8B95A3" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" />
+      <TextView value="Preview" font_size="12" color="8B95A3" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Right-hand attack time" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="attack_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="attack_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Right-hand recharge time" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="recharge_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="recharge_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Left-hand attack time" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="left_attack_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="left_attack_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Left-hand recharge time" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="left_recharge_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="left_recharge_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Nano cast time, every nano" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="nano_cast_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="nano_cast_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,2)">
+      <TextView value="Weapon hit chance against you" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" v_alignment="center" />
+      <TextView name="attacker_hit_now" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+      <TextView name="attacker_hit_preview" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(304,22)" max_size="Point(304,22)" layout_borders="Rect(0,10,0,0)">
+      <View weight="1" />
+      <Button name="aggdef_apply" label="Apply" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" />
+    </View>
+  </View>
+</root>
