@@ -308,12 +308,12 @@ local function present(slot, entry)
 	ui.icon(slot, entry.icon)
 	ui.content(slot, entry.content)
 	ui.tooltip(slot, entry.tooltip)
-	ui.badge(slot, entry.badge)
 	ui.fade(slot, entry.faded, "")
 	ui.image(slot, entry.graphic ~= "" and "gfx://" .. entry.graphic or "")
 	ui.caption(slot, entry.caption)
 	ui.corner(slot, entry.corner)
 	ui.center(slot, entry.countdown)
+	ui.unready(slot, entry.unready or 0)
 end
 
 -- Cooldown relay: this bar's filled slots as "name<TAB>countdown<TAB>icon" lines under its own key
