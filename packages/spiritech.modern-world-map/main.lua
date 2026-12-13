@@ -241,8 +241,24 @@ end
 
 -- Mission marker (the game's sprite) and the player as a flat dot. Sprites grow with the
 -- slider's magnification and have no size option; the dot's radius is divided by it instead.
+local route = ui.storage.read("route") ~= "false"
+local ROUTE_GAP, ROUTE_DOT = 7, 1.5 -- screen pixels: spacing and radius of the route dots
+
+local function draw_route()
+	if not route or game.planet_map.point("character") == 0 or game.planet_map.point("quest") == 0 then return end
+	local width = ui.width(surface)
+	local per_pixel = width and width > 0 and view.read("width") / width or 1 / scale
+	local mx, my = game.planet_map.point("character_x"), game.planet_map.point("character_y")
+	local dx, dy = game.planet_map.point("quest_x") - mx, game.planet_map.point("quest_y") - my
+	local count = math.min(300, math.floor(math.sqrt(dx * dx + dy * dy) / math.max(0.01, ROUTE_GAP * per_pixel)))
+	for i = 2, count - 2 do
+		view.fan(mx + dx * i / count, my + dy * i / count, ROUTE_DOT * per_pixel, 0, 2 * math.pi, MISSION_COLOR)
+	end
+end
+
 local function draw_markers()
 	view.markers_begin()
+	draw_route()
 	for index, pin in ipairs(pins) do
 		local x, y = pin_spot(pin)
 		if x then
@@ -296,6 +312,13 @@ local function toggle_weather()
 	ui.menu.checked(frame.icon, 6, weather)
 end
 
+local function toggle_route()
+	route = not route
+	ui.storage.write("route", tostring(route))
+	ui.menu.checked(frame.icon, 7, route)
+	draw_markers()
+end
+
 local function layout(window, width, height)
 	local screen_width, screen_height = view.read("screen_width"), view.read("screen_height")
 	local maximum_width = screen_width > 0 and math.min(1600, screen_width) or 1600
@@ -347,6 +370,7 @@ local function compose_menu(anchor)
 	ui.menu.add(anchor, "Show buttons", buttons, planet_map_toggle_buttons)
 	ui.menu.add(anchor, "Follow player", following, function() set_following(not following) end)
 	ui.menu.add(anchor, "Weather", weather, toggle_weather)
+	ui.menu.add(anchor, "Route to mission", route, toggle_route)
 end
 
 rebuild_menu = function()
@@ -439,6 +463,7 @@ local function refresh_buttons()
 	ui.menu.checked(frame.icon, 4, buttons)
 	ui.menu.checked(frame.icon, 5, following)
 	ui.menu.checked(frame.icon, 6, weather)
+	ui.menu.checked(frame.icon, 7, route)
 end
 
 -- Follow mode: the Me button is highlighted while the map follows you.
