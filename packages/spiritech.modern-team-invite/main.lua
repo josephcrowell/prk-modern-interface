@@ -1,0 +1,19 @@
+-- Modern Team Invite (role prk.team-invite): the built-in TeamInvite's logic and bindings
+-- (Accept accepts; Decline and the close button decline), in a Modern prompt (prompt.xml).
+local prompt = ui.load("prompt.xml")
+local message = ui.find(prompt, "message")
+local accept = ui.find(prompt, "accept")
+local decline = ui.find(prompt, "decline")
+local close = ui.find(prompt, "close")
+ui.text(ui.find(prompt, "window_title"), "Join Team?")
+ui.root(prompt)
+
+function team_invite_apply(invite)
+	ui.text(message, "Want to join " .. invite.inviter .. "'s team?")
+	ui.bind(accept, invite.reference)
+	ui.action(accept, "game.team_invite.accept", invite.reference, "left")
+	for _, view in ipairs({ decline, close }) do
+		ui.bind(view, invite.reference)
+		ui.action(view, "game.team_invite.decline", invite.reference, "left")
+	end
+end
