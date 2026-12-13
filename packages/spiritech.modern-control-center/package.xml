@@ -9,6 +9,13 @@
   <Provides role="prk.hotbar" />
   <Requires package="spiritech.modern-common" />
   <Assets root="assets" />
+  <Options category="interface" section="performance">
+    <Choice key="fps-display" label="FPS display" scope="machine" default="off" hint="Cycle FPS display can be rebound under Controls.">
+      <Item id="off" label="Off" />
+      <Item id="simple" label="Simple" />
+      <Item id="advanced" label="Advanced" />
+    </Choice>
+  </Options>
   <Options category="interface" id="modern-control-center" label="Modern Control Center" description="Settings for the Modern Control Center package.">
     <Toggle key="minibar" label="Show minibar" scope="character" default="false" hint="Additional top-right buttons; keeps the normal control center." />
     <Toggle key="rollup" label="Show rollup panel" scope="character" default="false" hint="Shows the docking column. Turning it off floats docked pages." />
