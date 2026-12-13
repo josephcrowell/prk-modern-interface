@@ -2,5 +2,7 @@
 <Package id="spiritech.modern-status-bars" name="Modern Status Bars" version="1.4.0" apiVersion="0.2.0">
   <Provides role="prk.status-bars" />
   <Requires package="spiritech.modern-common" />
+  <Script src="bar.lua" />
+  <Script src="drag.lua" />
   <Script src="main.lua" />
 </Package>
