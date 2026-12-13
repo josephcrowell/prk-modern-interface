@@ -569,6 +569,25 @@ game.effects.subscribe("self", function(update)
 	if view == "list" then render() end
 end)
 
+-- Tab drop targets from the client (0 Favorites, 1 to 5 the schools)
+local tab_references = {}
+local function bind_drop_targets()
+	if ui.in_combat() then return end
+	for value, reference in pairs(tab_references) do
+		if value >= 1 and school_tabs[value] then ui.bind(school_tabs[value], reference) end
+	end
+end
+
+function nano_programs_tab(value, reference)
+	tab_references[value] = reference
+	bind_drop_targets()
+end
+
+function nano_programs_show_tab(value)
+	school = (value and value >= 1 and school_tabs[value]) and value or 0
+	render()
+end
+
 function nano_programs_apply(snapshot)
 	entries = snapshot
 	render()
