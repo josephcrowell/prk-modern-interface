@@ -5,8 +5,10 @@
 --   an ease-out over 2 s, fades over its last 40 % and has a soft drop shadow. Size follows
 --   the "Combat text size" option, grows / shrinks with the amount compared with recent
 --   numbers of the same kind, and shrinks with distance as the built-in one does.
---   Crits aren't marked: the event has no crit flag and this package may not observe the
---   combat stream ("Combat observations are unavailable for this package").
+--   Merge quick hits and Pop big hits (Options) are Notum Dovvetech's (notum.ndgui-intel
+--   fct.lua, WTFPL, see LICENSE-notum-dovvetech): numbers of one colour landing near the same
+--   spot within MERGE_S add up ("2,340 x5"); a critical or a hit near the session's best
+--   starts large, in gold, and settles.
 --   The first distinct texts / colours seen are kept in storage "fct_log" (digits as #),
 --   to tune the mapping.
 local root = ui.load("root.xml")
@@ -34,6 +36,58 @@ local PALETTE = {
 }
 
 local active = {}
+
+-- Merge quick hits / Pop big hits (Notum Dovvetech)
+local MERGE_S = 0.6 -- a later hit within this time of an earlier one...
+local MERGE_PX = 56 -- ...whose anchor is this close merges into it
+local POP_S = 0.18
+local POP_SCALE = 1.7
+local BIG_SHARE = 0.8 -- of the session's biggest number
+local GOLD = "#FFD24A"
+local best = 0
+
+local function setting(kind, key, default)
+	local ok, value = pcall(function() return ui.settings[kind](key) end)
+	if ok and value ~= nil then
+		return value
+	end
+	return default
+end
+
+-- the first number in a text: "Hit 1,234 points" -> 1234; nil without one
+local function number(text)
+	local digits = (text or ""):match("(%d[%d,]*)")
+	if not digits then
+		return nil
+	end
+	return tonumber((digits:gsub(",", "")))
+end
+
+local function format(value)
+	if value >= 1000000 then
+		return string.format("%.2fM", value / 1000000)
+	elseif value >= 100000 then
+		return string.format("%.0fk", value / 1000)
+	elseif value >= 10000 then
+		return string.format("%.1fk", value / 1000)
+	end
+	local text = tostring(math.floor(value))
+	local left, rest = text:match("^(%d)(%d%d%d)$")
+	return left and (left .. "," .. rest) or text
+end
+
+-- the active event a new one at (x, y) merges into, or nil
+local function merge_target(fresh, x, y, now)
+	for index = #active, 1, -1 do
+		local event = active[index]
+		if event ~= fresh and event.anchor_x and event.value and fresh.value and event.rgb == fresh.rgb
+			and now - event.last_hit <= MERGE_S
+			and math.abs(event.anchor_x - x) <= MERGE_PX and math.abs(event.anchor_y - y) <= MERGE_PX then
+			return event
+		end
+	end
+end
+
 -- Size by amount: each kind (native colour) keeps a running average of its numbers; a hit
 -- at the average shows at the set size, twice it about 1.35x, half it about 0.8x (clamped).
 -- Relative, so it works at any level. Words ("Miss", special attack names) stay at 1x.
@@ -74,13 +128,20 @@ local function ease_out(t) return 1 - (1 - t) * (1 - t) end
 
 function floating_text_spawn(events, now)
 	local text_size = math.floor(ui.settings.number("text-size") + 0.5)
+	local pop_big = setting("toggle", "big-hits", true)
 	for _, event in ipairs(events) do
 		note(event)
+		local value = number(event.text)
+		local critical = (event.text or ""):lower():find("crit", 1, true) ~= nil
+		local big = pop_big and value ~= nil and (critical or (best > 0 and value >= best * BIG_SHARE))
+		if value and value > best then
+			best = value
+		end
 		local view = ui.load("text.xml")
 		local text, shadow = ui.find(view, "text"), ui.find(view, "shadow")
 		ui.text(text, event.text)
 		ui.text(shadow, event.text)
-		ui.text_color(text, PALETTE[event.rgb] or string.format("#%06X", event.rgb))
+		ui.text_color(text, big and GOLD or PALETTE[event.rgb] or string.format("#%06X", event.rgb))
 		ui.text_color(shadow, SHADOW)
 		ui.add(root, view)
 		-- Transparent (not hidden: hidden views skip layout) until two ticks have sized and
@@ -92,6 +153,11 @@ function floating_text_spawn(events, now)
 			text = text,
 			shadow = shadow,
 			born = now,
+			last_hit = now,
+			rgb = event.rgb,
+			value = value,
+			hits = 1,
+			big = big,
 			size = text_size * amount_scale(event),
 			offset = (event.random * 2 - 1) * SPREAD,
 		}
@@ -103,11 +169,35 @@ function floating_text_tick(readings, now)
 	for _, reading in ipairs(readings) do
 		anchors[reading.token] = reading
 	end
+	local merge = setting("toggle", "merge-hits", true)
 	for index = #active, 1, -1 do
 		local event = active[index]
-		local age = math.max(0, (now - event.born) / LIFETIME)
 		local anchor = anchors[event.token]
-		if age >= 1 then
+		local into
+		if not event.anchor_x and anchor and anchor.visible then
+			into = merge and merge_target(event, anchor.x, anchor.y, now)
+			if into then
+				into.value = into.value + event.value
+				into.hits = into.hits + 1
+				into.last_hit = now
+				into.born = math.max(into.born, now - LIFETIME * 0.35) -- keep it on screen while hits keep coming
+				into.big = into.big or event.big
+				local label = format(into.value) .. " x" .. into.hits
+				ui.text(into.text, label)
+				ui.text(into.shadow, label)
+				if event.big then
+					ui.text_color(into.text, GOLD)
+				end
+			else
+				event.anchor_x, event.anchor_y = anchor.x, anchor.y
+			end
+		end
+		local age = math.max(0, (now - event.born) / LIFETIME)
+		if into then
+			ui.destroy(event.view)
+			ui.floaters.release(event.token)
+			table.remove(active, index)
+		elseif age >= 1 then
 			ui.destroy(event.view)
 			ui.floaters.release(event.token)
 			table.remove(active, index)
@@ -116,8 +206,13 @@ function floating_text_tick(readings, now)
 			ui.visible(event.view, shown)
 			if shown then
 				event.placed = (event.placed or 0) + 1
+				event.anchor_x, event.anchor_y = anchor.x, anchor.y
 				local nearness = FULL_DISTANCE / math.max(FULL_DISTANCE, anchor.distance)
 				local pop = age < POP_TIME and (POP - (POP - 1) * ease_out(age / POP_TIME)) or 1
+				if event.big then
+					local since_hit = now - event.last_hit
+					pop = since_hit < POP_S and (POP_SCALE - (POP_SCALE - 1.25) * (since_hit / POP_S)) or 1.25
+				end
 				local size = math.max(MINIMUM_SIZE, math.floor(event.size * nearness * pop + 0.5))
 				ui.font_size(event.text, size)
 				ui.font_size(event.shadow, size)
