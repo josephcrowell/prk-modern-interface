@@ -5,6 +5,14 @@
 -->
 <root>
   <View name="target_panel" capture_input="true" composite_layer="true" view_layout="vertical">
+    <!-- Target's target (Option "Show target's target"); click selects it -->
+    <View name="targets_target" visible="false" interactive="true" view_layout="stacked" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,6)">
+      <View interactive="false" fill_color="0xD90D1015" />
+      <View interactive="false" view_layout="horizontal" layout_borders="Rect(6,0,6,0)">
+        <TextView name="targets_target_label" interactive="false" value="Fighting Target:" font_size="11" color="A3ADBA" v_alignment="center" />
+        <TextView name="targets_target_name" interactive="false" value="" font_size="12" color="E8ECF1" v_alignment="center" weight="1" min_size="Point(0,-1)" layout_borders="Rect(4,0,0,0)" />
+      </View>
+    </View>
     <View name="target_lower" visible="false" view_layout="vertical" layout_borders="Rect(0,0,0,6)">
       <!-- Name strip: dark backing so the name and level stay readable over bright scenery -->
       <View view_layout="stacked" min_size="Point(-1,18)" max_size="Point(-1,18)">

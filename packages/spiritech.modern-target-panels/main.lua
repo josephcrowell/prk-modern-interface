@@ -85,8 +85,29 @@ local function refresh()
 	apply_slot(lower, last_lower)
 end
 
+local targets_target = {
+	view = ui.find(root, "targets_target"),
+	name = ui.find(root, "targets_target_name"),
+	shown = nil,
+}
+
+local function apply_targets_target()
+	local shown = targets_target.shown
+	local ok, wanted = pcall(ui.settings.toggle, "show-targets-target")
+	local visible = shown ~= nil and shown.name ~= "" and ok and wanted
+	ui.visible(targets_target.view, visible)
+	if not visible then
+		return
+	end
+	ui.text(targets_target.name, shown.name)
+	ui.bind(targets_target.view, shown.character)
+	ui.action(targets_target.view, "game.target_panels.select_targets_target", shown.character, "left")
+end
+
+ui.settings.on_change(apply_targets_target)
 ui.visible(upper.slot, false)
 ui.visible(lower.slot, false)
+ui.visible(targets_target.view, false)
 
 function target_panel_place(viewport_width, is_hostile)
 	hostile = is_hostile
@@ -97,9 +118,11 @@ function target_panel_place(viewport_width, is_hostile)
 	ui.borders(root, math.floor(math.max(0, left)), 0, 0, BOTTOM_INSET)
 end
 
-function target_panel_apply(upper_slot, lower_slot, viewport_width)
+function target_panel_apply(upper_slot, lower_slot, viewport_width, targets_target_shown)
 	last_upper, last_lower = upper_slot, lower_slot
 	refresh()
+	targets_target.shown = targets_target_shown
+	apply_targets_target()
 end
 
 if game.targeting and game.targeting.subscribe then
