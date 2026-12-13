@@ -364,12 +364,15 @@ local function populate(anchor, items, path)
 end
 
 local window_buttons = {}
+local minibar_painters = {}
 
 local function update_window_selections()
 	for _, entry in ipairs(window_buttons) do
 		local open = ui.destinations.is_open(entry[2])
 		ui.visual_selected(entry[1], open)
 		mark(entry[3], open)
+		local paint = minibar_painters[entry[3]]
+		if paint then paint(open) end
 	end
 end
 
@@ -389,7 +392,8 @@ bind_window("nano", windows.nano)
 bind_window("missions", windows.missions)
 bind_window("friends", windows.friends)
 
-local minibar = ui.require("control_center.minibar").create(root, windows, bind_window)
+local minibar, painters = ui.require("control_center.minibar").create(root, windows, bind_window)
+for name, paint in pairs(painters) do minibar_painters[name] = paint end
 local rollup_panel = ui.require("control_center.rollup_panel").create(root, dock, minibar)
 
 local AGGDEF_SLIDER_WIDTH = 100
