@@ -1,0 +1,76 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Faction: the built-in Faction rows in the Modern palette, with drawn bars -->
+<root>
+  <View name="factions" view_layout="vertical" layout_borders="Rect(6,6,8,5)">
+    <View name="guardian" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="guardian_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Guardian" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="guardian_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="followers" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="followers_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Followers" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="followers_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="operators" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="operators_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Operators" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="operators_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="unredeemed" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="unredeemed_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Unredeemed" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="unredeemed_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="devoted" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="devoted_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Devoted" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="devoted_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="conservers" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="conservers_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Conservers" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="conservers_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+    <View name="redeemed" view_layout="stacked" interactive="true" min_size="Point(186,20)" max_size="Point(186,20)" layout_borders="Rect(0,0,0,3)">
+      <View interactive="false" fill_color="0xFF2A3039" />
+      <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(1,1,1,1)" />
+      <View name="redeemed_fill" interactive="false" fill_color="0xFF3E8A58" min_size="Point(0,18)" max_size="Point(0,18)" h_alignment="left" v_alignment="top" />
+      <View view_layout="horizontal">
+        <TextView value="Redeemed" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        <HLayoutSpacer />
+        <TextView name="redeemed_value" value="--" font_size="12" color="F0C060" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+      </View>
+    </View>
+  </View>
+</root>
