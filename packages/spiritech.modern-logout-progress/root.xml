@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logout countdown in the middle of the screen (as the built-in LogoutProgress, 280 wide):
+     label and seconds left over a flat gold bar, on our translucent background -->
+<root>
+  <View name="logout_progress" view_layout="stacked" visible="false" h_alignment="center" v_alignment="center" min_size="Point(280,51)" max_size="Point(280,51)" capture_input="false">
+    <View interactive="false" fill_color="0xE60D1015" />
+    <View interactive="false" view_layout="vertical" layout_borders="Rect(10,6,10,8)">
+      <View interactive="false" view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)">
+        <TextView name="logout_progress_label" interactive="false" value="Logging out" font_size="12" color="E8ECF1" v_alignment="center" />
+        <HLayoutSpacer />
+        <TextView name="logout_progress_time" interactive="false" value="" font_size="12" color="A3ADBA" v_alignment="center" />
+      </View>
+      <View name="logout_progress_track" interactive="false" view_layout="stacked" fill_color="0xFF1B2028" min_size="Point(-1,10)" max_size="Point(-1,10)" layout_borders="Rect(0,5,0,0)">
+        <View name="logout_progress_fill" interactive="false" fill_color="0xFFF0C060" min_size="Point(0,10)" max_size="Point(0,10)" h_alignment="left" />
+      </View>
+    </View>
+  </View>
+</root>
