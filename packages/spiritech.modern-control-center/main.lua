@@ -199,6 +199,11 @@ local windows = {
 	faction = ui.destinations.require("prk.faction"),
 }
 
+do
+	local ok, options = pcall(ui.destinations.require, "prk.options")
+	if ok then windows.options = options end
+end
+
 local function window_entry(label, window)
 	return { label = label, window = window }
 end
@@ -291,7 +296,8 @@ local actions_menu = {
 	window_entry("Tradeskill Kit", windows.tradeskills),
 	{ label = "Control Panel" },
 	menu_entry("Help/Settings", {
-		command_entry("help", "Help"), command_entry("settings", "Settings"),
+		command_entry("help", "Help"),
+		windows.options and window_entry("Settings", windows.options) or command_entry("settings", "Settings"),
 		window_entry("Chat Configuration", windows.chat_config),
 	}),
 }
