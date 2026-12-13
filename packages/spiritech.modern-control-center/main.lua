@@ -294,7 +294,6 @@ local actions_menu = {
 		window_entry("Default Window", windows.chat), window_entry("Combat", windows.combat_chat),
 	}),
 	window_entry("Tradeskill Kit", windows.tradeskills),
-	{ label = "Control Panel" },
 	menu_entry("Help/Settings", {
 		command_entry("help", "Help"),
 		windows.options and window_entry("Settings", windows.options) or command_entry("settings", "Settings"),
