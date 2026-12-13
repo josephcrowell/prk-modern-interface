@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- A tell or your name, for a few seconds (Notum Dovvetech's hud_alert.xml, Modern colours).
+     Click it to hide it. -->
+<root>
+  <View name="alert" view_layout="stacked" capture_input="true" composite_layer="true" min_size="Point(420,30)" max_size="Point(420,30)">
+    <View name="alert_back" fill_color="0xE60D1015" />
+    <View name="alert_edge" fill_color="0xFF4FB3BF" min_size="Point(3,30)" max_size="Point(3,30)" h_alignment="left" />
+    <View view_layout="horizontal" layout_borders="Rect(10,0,8,0)">
+      <TextView name="alert_kind" value="" color="4FB3BF" font_size="11" size_to_text="false" min_size="Point(46,30)" max_size="Point(46,30)" v_alignment="center" />
+      <TextView name="alert_text" value="" color="E8ECF1" font_size="13" size_to_text="false" weight="1" v_alignment="center" />
+    </View>
+    <Button name="alert_hit" flat="true" label="" selection_color="0x304FB3BF" tooltip="Click to hide" />
+  </View>
+</root>

@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Chat and floating combat text in one package so chat can hand tells and your name to the
+     alert banner (main.lua). Select this package for BOTH "Chat" and "Floating combat text" in
+     Options → Interface & HUD → UI packages. -->
 <Package id="spiritech.modern-chat" name="Modern Chat" version="1.4.0" apiVersion="0.2.0">
   <Provides role="prk.chat" />
+  <Provides role="prk.floating-combat-text" />
   <Requires package="spiritech.modern-common" />
+  <Options category="interface" id="modern-chat" label="Modern Chat" description="Settings for the Modern Chat package.">
+    <Toggle key="show-alerts" label="Name and tell alerts" scope="machine" default="true" hint="The banner when someone says your name or sends a tell." />
+  </Options>
+  <Options category="combat" section="floating-combat-text">
+    <Slider key="text-size" label="Combat text size" scope="machine" default="16" hint="Logical pixels up close." min="8" max="64" steps="56" unit=" px" />
+    <Toggle key="merge-hits" label="Merge quick hits" scope="machine" default="true" hint="Hits landing on one target within half a second add up: 2,340 x5." />
+    <Toggle key="big-hits" label="Pop big hits" scope="machine" default="true" hint="Criticals and hits near your best of the session start big, in gold." />
+  </Options>
   <Script src="presentation.lua" />
+  <Script src="sniff.lua" />
+  <Script src="alert.lua" />
+  <Script src="fct.lua" />
   <Script src="main.lua" />
 </Package>

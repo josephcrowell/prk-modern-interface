@@ -29,6 +29,11 @@ ui.define("chat.presentation", function()
 		end)
 	end
 
+	-- The chat role gets no game.character; main.lua passes the name the other VM put on the bus.
+	function Presentation.self_name(name)
+		if name and name ~= "" then my_name = string.lower(name) end
+	end
+
 	local function mentions_me(message)
 		if not my_name or message.sent then return false end
 		if string.lower(message.sender or "") == my_name then return false end

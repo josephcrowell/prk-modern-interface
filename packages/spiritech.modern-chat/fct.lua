@@ -11,8 +11,13 @@
 --   starts large, in gold, and settles.
 --   The first distinct texts / colours seen are kept in storage "fct_log" (digits as #),
 --   to tune the mapping.
-local root = ui.load("root.xml")
-ui.root(root)
+-- Part of Modern Chat: main.lua hands this the shared full-screen layer (mui_fct_mount) and
+-- routes the floating text callbacks here.
+local root
+
+function mui_fct_mount(layer)
+	root = layer
+end
 
 local LIFETIME = 2.0 -- seconds
 local RISE = 60 -- logical px over the lifetime (ease-out)
@@ -126,7 +131,7 @@ end
 -- ------------------------------------------------------------------ events
 local function ease_out(t) return 1 - (1 - t) * (1 - t) end
 
-function floating_text_spawn(events, now)
+function mui_fct_spawn(events, now)
 	local text_size = math.floor(ui.settings.number("text-size") + 0.5)
 	local pop_big = setting("toggle", "big-hits", true)
 	for _, event in ipairs(events) do
@@ -164,7 +169,7 @@ function floating_text_spawn(events, now)
 	end
 end
 
-function floating_text_tick(readings, now)
+function mui_fct_tick(readings, now)
 	local anchors = {}
 	for _, reading in ipairs(readings) do
 		anchors[reading.token] = reading
