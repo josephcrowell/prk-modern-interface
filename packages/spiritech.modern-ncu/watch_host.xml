@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<root>
+  <!-- Buff Watch layout (after Notum Dovvetech's, WTFPL) in the Modern NCU window. Sizes come from watch.lua. -->
+  <View name="watch_host" view_layout="vertical" layout_borders="Rect(3,3,3,3)" visible="false">
+    <TextView name="watch_alert" value="" color="E0503C" font_size="11" size_to_text="false" visible="false" />
+    <TextView name="you_head" value="ON YOU" color="8B95A3" font_size="10" size_to_text="false" />
+    <View name="you_rows" view_layout="vertical" layout_borders="Rect(0,2,0,0)" />
+    <View name="you_icons" view_layout="vertical" />
+    <TextView name="you_empty" value="No buffs." color="5E6875" font_size="11" size_to_text="false" visible="false" />
+    <TextView name="target_head" value="ON TARGET" color="8B95A3" font_size="10" size_to_text="false" layout_borders="Rect(0,8,0,0)" />
+    <View name="target_rows" view_layout="vertical" layout_borders="Rect(0,2,0,0)" />
+    <TextView name="target_empty" value="" color="5E6875" font_size="11" size_to_text="false" />
+  </View>
+</root>

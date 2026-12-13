@@ -2,6 +2,7 @@
 <Package id="spiritech.modern-ncu" name="Modern NCU" version="1.4.0" apiVersion="0.2.0">
   <Provides role="prk.ncu" />
   <Requires package="spiritech.modern-common" />
+  <Script src="watch.lua" />
   <Script src="main.lua" />
   <InteractionScript src="interaction.lua" />
 </Package>

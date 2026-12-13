@@ -1,40 +1,31 @@
--- Modern NCU: slim list of your running nano programs (role prk.ncu).
--- Two-line rows (icon | name / "NCU cost · time left"), drawn by the shared list in
--- spiritech.modern-common/ncu_list (also used by Modern Target NCU). No header; the title
--- shows NCU used / maximum. Rows keep the built-in bindings, so right-click still cancels and
--- Shift-click still inspects (also in combat). Sort from the title menu ("i"): biggest NCU
--- users first (default: the programs worth cancelling to free space), or by time left
--- (soonest / longest first; permanent programs count as the longest). Saved in preference
--- modern_ncu_sort. In combat the game pins the row order, so a new sort shows after combat.
+-- Modern NCU (role prk.ncu) in the Buff Watch layout (watch.lua, after Notum Dovvetech's):
+-- ON YOU as draining rows with time left, warnings for buffs about to run out and the icon
+-- strip, then ON TARGET with every nano program on your target, yours marked and first. The
+-- title shows NCU used / maximum. Right-click cancels a friendly nano program, left-click pins,
+-- mutes or hides it, Shift-click shows its description. Options are in the title menu ("i").
 pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
 local Window = ui.require("core.window")
 local Theme = ui.require("spiritech.modern-common/theme")
-local NcuList = ui.require("spiritech.modern-common/ncu_list")
+local Watch = ui.require("modern_ncu.watch")
 
-local WIDTH = 270
-
-local list = NcuList.create({
-	action = "game.ncu.cancel",
-	sort_preference = "modern_ncu_sort",
-	table_preference = "modern_ncu_list",
-	empty = "No nano programs running",
-})
+local view = { entries = {}, mode = "watch", content = ui.find(ui.load("content.xml"), "ncu_watch") }
+local menu = {}
+Watch.contribute(view, menu)
 
 local frame = Window.create({
-	menu = list:menu_items(1),
+	menu = menu,
 	template = Theme.WINDOW_TEMPLATE,
 	title = "NCU --/--",
-	content = list.content,
+	content = view.content,
 	x = 10,
 	y = 174,
-	width = WIDTH,
+	width = view.watch_w or 250,
 	height = Window.CONTENT_ENDS or 33,
-	layout = function(window, width)
-		list:layout(window, width)
+	layout = function(window, width, height)
+		Watch.layout(view, window, width, height)
 	end,
 })
 ui.root(frame.root)
-list:attach(frame)
 
 function ncu_apply(snapshot, usage)
 	local entries = {}
@@ -43,7 +34,7 @@ function ncu_apply(snapshot, usage)
 			entries[#entries + 1] = entry
 		end
 	end
-	list:set(entries)
+	view.entries = entries
 	if usage then
 		local used = usage.used_known and tostring(usage.used) or "--"
 		local maximum = usage.maximum_known and tostring(usage.maximum) or "--"
