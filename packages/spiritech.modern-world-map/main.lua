@@ -541,20 +541,37 @@ local function set_scale(value)
 end
 
 -- −/+: switch image (level), keeping the middle of the view on the same spot and the slider's magnification.
-local function change_zoom(step)
+-- at_x, at_y (optional): a content point to hold in place on screen instead of the middle.
+local function change_zoom(step, at_x, at_y)
 	local chosen = math.max(0, math.min(records - 1, zoom + step))
 	if records == 0 or chosen == zoom then
 		return
 	end
 	local u, v = centre_share()
+	local old, fx, fy = levels[zoom + 1], nil, nil
+	if at_x and at_y and old and view.read("width") > 0 and view.read("height") > 0 then
+		u, v = at_x / old.w, at_y / old.h
+		fx = (at_x - view.read("x")) / view.read("width")
+		fy = (at_y - view.read("y")) / view.read("height")
+	end
 	zoom = chosen
 	game.planet_map.record(zoom)
 	mission_seen = nil
 	view.zoom(scale, 0, 0)
-	pan_to_share(u, v)
+	local current = levels[zoom + 1]
+	if fx and current then
+		view.pan(u * current.w - fx * view.read("width"), v * current.h - fy * view.read("height"))
+	else
+		pan_to_share(u, v)
+	end
 	draw_markers()
 	refresh_buttons()
 	publish(true)
+end
+
+function planet_map_zoom(step, x, y)
+	local at_x, at_y = spot_at(x, y)
+	change_zoom(step, at_x, at_y)
 end
 
 ui.on_value_changed(zoom_slider, function(position)
