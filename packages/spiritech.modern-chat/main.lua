@@ -1,15 +1,17 @@
--- Modern Chat: chat content (prk.chat) and floating combat text (prk.floating-combat-text)
--- from one package, so they can talk (as Notum Dovvetech's Intel, notum.ndgui-intel main.lua,
--- WTFPL, see LICENSE-notum-dovvetech).
+-- Modern Chat: chat content (prk.chat), floating combat text (prk.floating-combat-text) and
+-- the sneak indicator (prk.sneak-indicator) from one package, so they can talk (as Notum
+-- Dovvetech's Intel, notum.ndgui-intel main.lua, WTFPL, see LICENSE-notum-dovvetech).
 --
--- The client runs each role in its own Lua VM and both load this script. A VM only learns its
+-- The client runs each role in its own Lua VM and all load this script. A VM only learns its
 -- role from the first callback it gets, but every role must mount its root while loading, so
--- both mount the same root: the chat content (invisible and click-through until chat
--- callbacks arrive) on a full-screen layer the floating texts and the alert banner draw on.
+-- all mount the same root: the chat content (invisible and click-through until chat
+-- callbacks arrive) on a full-screen layer the other roles draw on.
 --   chat VM   flat log and input line (presentation.lua); tells and your name go on the bus
---             (spiritech.modern-common/bus) for the banner (sniff.lua)
---   other VM  floating combat text (fct.lua) and, while it holds the bus lease "alert", the
---             Name and tell alerts banner (alert.lua) and the XP strip (strip.lua)
+--             (spiritech.modern-common/bus) for the banner (sniff.lua), sneaking and
+--             detection for the sneak pill (sneak.lua)
+--   other VMs floating combat text (fct.lua), the sneak pill (sneak.lua) and, in whichever
+--             holds the bus lease "alert", the Name and tell alerts banner (alert.lua) and
+--             the XP strip (strip.lua)
 -- Behaviour (sending, channels, links, scrolling) is the game's.
 local Bus = ui.require("spiritech.modern-common/bus")
 local Presentation = ui.require("chat.presentation")
@@ -125,6 +127,7 @@ function chat_present(messages)
 				end
 			end
 		end
+		pcall(mui_sneak_read, message)
 		Presentation.line(message)
 	end
 end
@@ -161,10 +164,27 @@ function floating_text_tick(anchors, now)
 	drive()
 end
 
+-- ---- sneak indicator (prk.sneak-indicator) ------------------------------------------------
+local sneak_mounted, next_sneak = false, 0
+
+function sneak_indicator_apply(in_play, cloaked)
+	become("sneak")
+	if not sneak_mounted then
+		sneak_mounted = true
+		mui_sneak_mount(root)
+	end
+	mui_sneak_apply(in_play, cloaked)
+	drive()
+end
+
 ui.on_update(function(now)
 	if role == "chat" then
 		ui.stop_updates()
 		return
+	end
+	if sneak_mounted and (now or 0) >= next_sneak then
+		next_sneak = (now or 0) + 250
+		pcall(mui_sneak_tick)
 	end
 	drive(now)
 end)

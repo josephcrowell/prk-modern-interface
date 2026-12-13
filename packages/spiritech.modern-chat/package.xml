@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chat and floating combat text in one package so chat can hand tells and your name to the
-     alert banner (main.lua). Select this package for BOTH "Chat" and "Floating combat text" in
-     Options → Interface & HUD → UI packages. -->
+<!-- Chat, floating combat text and the sneak indicator in one package so chat can hand tells,
+     your name, sneaking and detection to the other roles (main.lua). Select this package for
+     "Chat", "Floating combat text" and "Sneak indicator" in Options → Interface & HUD → UI
+     packages. -->
 <Package id="spiritech.modern-chat" name="Modern Chat" version="1.4.0" apiVersion="0.2.0">
   <Provides role="prk.chat" />
   <Provides role="prk.floating-combat-text" />
+  <Provides role="prk.sneak-indicator" />
   <Requires package="spiritech.modern-common" />
   <Options category="interface" id="modern-chat" label="Modern Chat" description="Settings for the Modern Chat package.">
     <Toggle key="show-strip" label="XP and credits per hour" scope="machine" default="true" hint="The XP strip at the top left. Off hides it. On shows it again, including after the x." />
@@ -21,5 +23,6 @@
   <Script src="ledger.lua" />
   <Script src="strip.lua" />
   <Script src="fct.lua" />
+  <Script src="sneak.lua" />
   <Script src="main.lua" />
 </Package>

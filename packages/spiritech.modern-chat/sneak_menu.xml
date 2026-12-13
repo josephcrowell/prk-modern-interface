@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sneak pill's right-click menu, drawn on the layer (as the status bars' bar_menu.xml:
+     a native menu does not open from this full-screen layer) -->
+<root>
+  <BorderView name="sneak_menu" visible="false" view_layout="stacked" min_size="Point(110,25)" max_size="Point(110,25)" color="0xFF2A3039" fill_color="0xF00D1015" interactive="true" capture_input="true">
+    <TextButton name="sneak_lock" label="Lock in place" min_size="Point(-1,23)" text_alignment="center" font_size="12" color="E8ECF1" hover_color="FFFFFF" pressed_color="4FB3BF" interactive="true" capture_input="true" layout_borders="Rect(1,1,1,1)" />
+  </BorderView>
+</root>

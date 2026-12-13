@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sneak indicator pill (sneak.lua): CLOAKED, DETECTED or SNEAKING. Drag to move; right-click
+     for Lock in place. 26 tall, as the Control Center bar (24 + 2 border). -->
+<root>
+  <View name="sneak_pill" view_layout="stacked" visible="false" h_alignment="left" v_alignment="top" capture_input="true" interactive="true" min_size="Point(0,26)" max_size="Point(-1,26)" tooltip="Drag to move. Right-click: Lock in place">
+    <View interactive="false" fill_color="0xE60D1015" />
+    <View name="sneak_accent" interactive="false" fill_color="0xFFFF7A70" min_size="Point(3,-1)" max_size="Point(3,-1)" h_alignment="left" />
+    <TextView name="sneak_label" interactive="false" value="CLOAKED" font_size="14" color="FF7A70" v_alignment="center" layout_borders="Rect(12,0,10,0)" />
+  </View>
+</root>
