@@ -4,6 +4,8 @@
 <root>
   <View name="planet_map" view_layout="vertical" weight="1">
     <PannedSurfaceView name="planet_tiles" capture_input="true" pointer_pan="true" weight="1" />
+    <!-- Weather legend: shown while "Weather" is ticked in the title menu. -->
+    <TextView name="planet_weather_legend" font_size="11" color="A3ADBA" text_alignment="center" size_to_text="false" min_size="Point(-1,18)" max_size="Point(-1,18)" />
     <View name="planet_toolbar" view_layout="stacked" min_size="Point(-1,30)" max_size="Point(-1,30)">
       <View interactive="false" fill_color="0xFF2A3039" />
       <View interactive="false" fill_color="0xE60D1015" layout_borders="Rect(1,1,1,1)" />

@@ -30,6 +30,7 @@ local ME_COLOR, MISSION_COLOR = "#4FB3BF", "#F0C060" -- Me / Mission button colo
 local content = ui.load("content.xml")
 local surface = ui.find(content, "planet_tiles")
 local toolbar = ui.find(content, "planet_toolbar")
+local weather_legend = ui.find(content, "planet_weather_legend")
 local zoom_in = ui.find(content, "planet_zoom_in")
 local zoom_out = ui.find(content, "planet_zoom_out")
 local zoom_level = ui.find(content, "planet_zoom_level")
@@ -56,6 +57,15 @@ local fit_location
 local rebuild_menu
 local current_map = ""
 local following = false
+-- Weather overlay, as on the built-in map; the choice is kept in package storage ("weather").
+local weather = ui.storage.read("weather") == "true"
+local weather_caption
+local weather_labels = {
+	updating = "Reading world weather…",
+	unavailable = "Weather unavailable",
+	clear = "Calm weather",
+	showing = "Rain  ·  Storms  ·  Wind →",
+}
 -- Last mission marker position seen (false = none). nil = take the next reading as the
 -- baseline (after login, a map change or a level change, where coordinates differ).
 local mission_seen
@@ -273,6 +283,19 @@ function planet_map_toggle_buttons()
 	publish(true)
 end
 
+local function show_weather(value)
+	weather = value
+	weather_caption = nil
+	ui.visible(weather_legend, weather)
+	ui.publish("weather", tostring(weather))
+end
+
+local function toggle_weather()
+	show_weather(not weather)
+	ui.storage.write("weather", tostring(weather))
+	ui.menu.checked(frame.icon, 6, weather)
+end
+
 local function layout(window, width, height)
 	local screen_width, screen_height = view.read("screen_width"), view.read("screen_height")
 	local maximum_width = screen_width > 0 and math.min(1600, screen_width) or 1600
@@ -323,6 +346,7 @@ local function compose_menu(anchor)
 	ui.menu.submenu(anchor, "Select Map", choices_menu)
 	ui.menu.add(anchor, "Show buttons", buttons, planet_map_toggle_buttons)
 	ui.menu.add(anchor, "Follow player", following, function() set_following(not following) end)
+	ui.menu.add(anchor, "Weather", weather, toggle_weather)
 end
 
 rebuild_menu = function()
@@ -406,7 +430,7 @@ local function refresh_buttons()
 	enable(zoom_out, records > 0 and zoom > 0, Theme.color.text)
 	ui.text(zoom_level, records > 0 and string.format("%d/%d", zoom + 1, records) or "")
 	enable(character, game.planet_map.point("character") ~= 0, ME_COLOR)
-	enable(quest, game.planet_map.point("held_quest") ~= 0, MISSION_COLOR)
+	enable(quest, game.planet_map.point("quest") ~= 0, MISSION_COLOR)
 	ui.enabled(zoom_slider, records > 0)
 	if menu_character ~= (game.planet_map.point("character") ~= 0)
 		or menu_quest ~= (game.planet_map.point("quest") ~= 0) then
@@ -414,6 +438,7 @@ local function refresh_buttons()
 	end
 	ui.menu.checked(frame.icon, 4, buttons)
 	ui.menu.checked(frame.icon, 5, following)
+	ui.menu.checked(frame.icon, 6, weather)
 end
 
 -- Follow mode: the Me button is highlighted while the map follows you.
@@ -589,6 +614,13 @@ function planet_map_update(current_revision, count)
 	calibrate_scale()
 	frame:resize(ui.chosen_width(frame.root), ui.chosen_height(frame.root))
 	refresh_buttons()
+	if weather then
+		local caption = weather_labels[game.planet_map.weather_status()]
+		if caption ~= weather_caption then
+			weather_caption = caption
+			ui.text(weather_legend, caption or "")
+		end
+	end
 	draw_markers()
 	fit_location()
 end
@@ -633,6 +665,7 @@ game.character.subscribe("self", "", function(_, character)
 end)
 
 show_buttons(buttons)
+show_weather(weather)
 set_title()
 rebuild_menu()
 refresh_buttons()
