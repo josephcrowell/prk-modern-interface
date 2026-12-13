@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glow behind the waypoint marker, brighter as you get close. -->
+<root>
+  <BitmapView name="waypoint_glow" interactive="false" image="package://waypoint-glow.png" graphic_mode="tinted" graphic_sampling="smooth" />
+</root>

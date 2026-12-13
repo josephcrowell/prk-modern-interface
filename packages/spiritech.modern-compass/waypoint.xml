@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The game's own compass waypoint marker (same artwork as the built-in compass). -->
+<!-- Waypoint marker, tinted from main.lua by distance. -->
 <root>
-  <BitmapView name="waypoint_icon" interactive="false" image="gfx://GFX_GUI_COMPASS_WAYPOINT" />
+  <BitmapView name="waypoint_icon" interactive="false" image="package://waypoint.png" graphic_mode="tinted" graphic_sampling="smooth" />
 </root>

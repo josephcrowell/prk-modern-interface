@@ -34,15 +34,17 @@ local placement = Placement.attach(root, {
 	only_moved = true,
 	resize = function(width, height) if layout then layout(width, height) end end,
 })
+local Centre = ui.require("spiritech.modern-common/centre")
 Transform.attach(root, {
 	resizable = true,
 	resize = function(width, height) if layout then layout(width, height) end end,
 	draggable = function() return true end,
 	finished = function(completed)
+		Centre.release(root)
 		if completed then placement:changed() end
 	end,
 })
-ui.require("spiritech.modern-common/centre").attach(root) -- snaps onto the screen's centre line
+Centre.attach(root, { eased = true }) -- eases onto the screen's centre line, as Ra Compass does
 
 local function load(file, name)
 	local view = ui.load(file)
@@ -78,15 +80,29 @@ end
 local centre_line = load("tick.xml", "tick")
 ui.fill_color(centre_line, "#E8ECF1")
 
--- Waypoint marker: the game's own compass waypoint artwork (as on the built-in compass).
+-- Waypoint marker with a proximity glow: over the last PROXIMITY_RANGE metres both turn from
+-- red through orange and yellow to green and the glow brightens (after Ra Compass, MIT, zooraw).
+local glow = load("glow.xml", "waypoint_glow")
 local waypoint = load("waypoint.xml", "waypoint_icon")
+ui.visible(glow, false)
 ui.visible(waypoint, false)
-local WAYPOINT_GRAPHIC = "GFX_GUI_COMPASS_WAYPOINT"
-local waypoint_size = 13 -- replaced by the artwork's own width when the client reports it
-do
-	local ok, width = pcall(function() return ui.compass.graphic_width(WAYPOINT_GRAPHIC) end)
-	if ok and type(width) == "number" and width > 0 then waypoint_size = width end
+local waypoint_size = 16
+local PROXIMITY_RANGE = 250
+
+local function rgb(hex)
+	return { tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16) }
 end
+local PALETTE = { rgb("#FF4B45"), rgb("#FF9A32"), rgb("#FFDB45"), rgb("#49E86D") }
+
+local function proximity_color(proximity)
+	local position = proximity * (#PALETTE - 1)
+	local index = math.min(math.floor(position) + 1, #PALETTE - 1)
+	local from, to, mix = PALETTE[index], PALETTE[index + 1], position - (index - 1)
+	local function channel(i) return math.floor(from[i] + (to[i] - from[i]) * mix + 0.5) end
+	return string.format("#%02X%02X%02X", channel(1), channel(2), channel(3))
+end
+
+local waypoint_image, waypoint_color, waypoint_strength
 
 local last_reading
 
@@ -119,6 +135,7 @@ layout = function(width, height)
 	-- native size, shrunk only if the strip is shorter than the artwork
 	local marker = math.min(waypoint_size, band_height)
 	ui.size(waypoint, marker, marker)
+	ui.size(glow, marker * 2, marker * 2)
 	if last_reading then compass_apply(last_reading) end
 end
 
@@ -164,16 +181,37 @@ function compass_apply(reading)
 
 	local has_waypoint = reading.has_waypoint and reading.has_position and reading.waypoint_playfield == reading.playfield
 	ui.visible(waypoint, has_waypoint)
+	ui.visible(glow, has_waypoint)
 	ui.visible(distance_box, has_waypoint)
 	if has_waypoint then
 		local dx, dz = reading.waypoint_x - reading.x, reading.waypoint_z - reading.z
 		local bearing = math.atan(dz, dx)
-		local x = column(heading, bearing)
-		-- Behind you: pin the marker to the nearer edge of the strip.
+		local x, on_strip = column(heading, bearing)
+		-- Behind you: pin the marker to the nearer edge of the strip as an arrow that way.
+		local image = on_strip and "waypoint" or (wrap(heading - bearing) > 0 and "waypoint-right" or "waypoint-left")
+		if image ~= waypoint_image then
+			ui.image(waypoint, "package://" .. image .. ".png")
+			waypoint_image = image
+		end
 		local marker = math.min(waypoint_size, band_height)
 		x = math.max(0, math.min(band_width - marker, math.floor(x - marker / 2 + 0.5)))
-		ui.place(waypoint, x, math.floor((band_height - marker) / 2))
+		local y = math.floor((band_height - marker) / 2)
+		ui.place(waypoint, x, y)
+		ui.place(glow, x - math.floor(marker / 2), y - math.floor(marker / 2))
 		local distance = math.sqrt(dx * dx + dz * dz)
+		local proximity = 1 - math.min(distance / PROXIMITY_RANGE, 1)
+		local color = proximity_color(proximity)
+		if color ~= waypoint_color then
+			ui.graphic_tint(waypoint, color)
+			ui.graphic_tint(glow, color)
+			waypoint_color = color
+		end
+		local strength = math.floor(255 * proximity ^ 2 * (3 - 2 * proximity) + 0.5)
+		if strength ~= waypoint_strength then
+			ui.opacity(glow, 0.12 + 0.88 * strength / 255)
+			ui.opacity(waypoint, 0.72 + 0.28 * strength / 255)
+			waypoint_strength = strength
+		end
 		ui.text(distance_label, distance >= 1000 and string.format("%.1fk", distance / 1000) or string.format("%dm", math.floor(distance + 0.5)))
 		ui.tooltip(root, string.format("Waypoint: %.0f, %.0f", reading.waypoint_x, reading.waypoint_z))
 	else
