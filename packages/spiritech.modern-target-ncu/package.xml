@@ -5,6 +5,10 @@
 <Package id="spiritech.modern-target-ncu" name="Modern Target NCU" version="1.4.0" apiVersion="0.2.0">
   <Provides role="prk.target-ncu" />
   <Requires package="spiritech.modern-common" />
+  <Options category="combat" section="targeting">
+    <Toggle key="show-nano-target" label="Show nano target’s NCU" scope="character" default="false" hint="Lists the nanos running on the nano target." />
+    <Toggle key="show-fight-target" label="Show fight target’s NCU" scope="character" default="false" hint="Lists the nanos running on the fight target." />
+  </Options>
   <Script src="main.lua" />
   <InteractionScript src="interaction.lua" />
 </Package>
