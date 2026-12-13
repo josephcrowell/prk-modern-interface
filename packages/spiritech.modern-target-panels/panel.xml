@@ -29,9 +29,9 @@
           <View fill_color="0xE60D1015" />
           <View name="target_lower_fill" visible="false" fill_color="0xFF000000" h_alignment="left" />
           <View view_layout="horizontal" layout_borders="Rect(6,0,6,0)">
-            <TextView name="target_lower_health" value="" font_size="12" color="FFFFFF" v_alignment="center" />
+            <TextView name="target_lower_health" value="" font_size="12" font_family="Liberation Sans Bold" color="FFFFFF" v_alignment="center" />
             <HLayoutSpacer />
-            <TextView name="target_lower_percent" value="" font_size="12" color="FFFFFF" v_alignment="center" h_alignment="right" />
+            <TextView name="target_lower_percent" value="" font_size="12" font_family="Liberation Sans Bold" color="FFFFFF" v_alignment="center" h_alignment="right" />
           </View>
         </View>
       </View>
@@ -52,9 +52,9 @@
           <View fill_color="0xE60D1015" />
           <View name="target_upper_fill" visible="false" fill_color="0xFF000000" h_alignment="left" />
           <View view_layout="horizontal" layout_borders="Rect(6,0,6,0)">
-            <TextView name="target_upper_health" value="" font_size="12" color="FFFFFF" v_alignment="center" />
+            <TextView name="target_upper_health" value="" font_size="12" font_family="Liberation Sans Bold" color="FFFFFF" v_alignment="center" />
             <HLayoutSpacer />
-            <TextView name="target_upper_percent" value="" font_size="12" color="FFFFFF" v_alignment="center" h_alignment="right" />
+            <TextView name="target_upper_percent" value="" font_size="12" font_family="Liberation Sans Bold" color="FFFFFF" v_alignment="center" h_alignment="right" />
           </View>
         </View>
       </View>
