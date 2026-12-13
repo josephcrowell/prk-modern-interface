@@ -51,8 +51,8 @@
     </View>
     <View view_layout="horizontal" min_size="Point(-1,28)" max_size="Point(-1,28)">
       <TextView name="filter_status" value="Choose filters, then Search. Blank QL and level fields include any." color="8B95A3" font_size="12" weight="1" v_alignment="center" />
-      <Button flat="true" view_layout="stacked" capture_input="true" selection_color="2F7480" name="reset_filters" tooltip="Reset QL, level and advanced filters; keep the selected category and subcategory." min_size="Point(110,26)" max_size="Point(110,26)">
-<View interactive="false" fill_color="0xFF222933" /><TextView name="button_label" interactive="false" value="Reset advanced" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
+      <Button flat="true" view_layout="stacked" capture_input="true" draw_highlight="false" name="reset_filters" tooltip="Reset QL, level and advanced filters; keep the selected category and subcategory." min_size="Point(110,26)" max_size="Point(110,26)">
+<View name="button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><TextView name="button_label" interactive="false" value="Reset advanced" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
     </View>
   </View>
 </root>

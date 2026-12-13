@@ -71,7 +71,8 @@ local content = ui.load("content.xml")
 local function find(name) return ui.find(content, name) end
 local measure = find("trade_measure")
 local menu_anchor = find("trade_menu")
-local accept, decline = find("accept_button"), find("decline_button")
+local Buttons = ui.require("spiritech.modern-common/buttons")
+local accept, decline = Buttons.flat(content, "accept_button"), Buttons.flat(content, "decline_button")
 local our_cash, our_balance, partner_cash = find("our_cash"), find("our_balance"), find("partner_cash")
 
 local function section(prefix, actions, dock, host)

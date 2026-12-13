@@ -56,7 +56,9 @@ local GOLD, GOOD, BAD, TEAL = "#F0C060", "#8FCF9A", "#FF7A70", "#6CC8D4"
 local content = ui.load("terminal.xml")
 local function find(name) return ui.find(content, name) end
 local list, empty, measure = find("offer_list"), find("offer_empty"), find("offer_measure")
-local request, accept, cancel = find("request"), find("accept"), find("cancel")
+local Buttons = ui.require("spiritech.modern-common/buttons")
+local request, accept, cancel = Buttons.flat(content, "request"), Buttons.flat(content, "accept"), Buttons.flat(content, "cancel")
+Buttons.flat(content, "reward_clear")
 local request_text = find("request_label")
 local advanced, advanced_rows = find("advanced"), find("advanced_rows")
 local mode_random, mode_pinned = find("mode_random"), find("mode_pinned")

@@ -62,7 +62,7 @@ ui.define("market.filters", function()
 			ui.text(options.view("filters_button"), self.expanded and "Hide filters" or "Filters…")
 			self:visible(self.eligible)
 		end)
-		ui.on_click(ui.find(root, "reset_filters"), function()
+		ui.on_click(ui.require("spiritech.modern-common/buttons").flat(root, "reset_filters"), function()
 			for _, key in ipairs(keys) do
 				if key ~= "sub" then
 					set(key, "")

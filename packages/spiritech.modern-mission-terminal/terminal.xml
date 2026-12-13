@@ -27,9 +27,10 @@
         <TextView name="reward_ql" font_size="11" color="A3ADBA" min_size="Point(-1,15)" max_size="Point(-1,-1)" />
         <TextView name="reward_cost" font_size="11" color="F0C060" min_size="Point(-1,15)" max_size="Point(-1,-1)" />
       </View>
-      <Button name="reward_clear" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(48,20)" max_size="Point(48,20)" v_alignment="center" tooltip="Clear the chosen reward">
-        <View interactive="false" fill_color="0xFF2A3039" />
-        <TextView name="reward_clear_label" interactive="false" value="Clear" font_size="11" color="E8ECF1" h_alignment="center" v_alignment="center" />
+      <Button name="reward_clear" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(48,20)" max_size="Point(48,20)" v_alignment="center" tooltip="Clear the chosen reward">
+        <View name="reward_clear_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="reward_clear_label" interactive="false" value="Clear" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
     </View>
     <View name="row_difficulty" view_layout="horizontal" layout_borders="Rect(0,10,0,0)">
@@ -38,9 +39,10 @@
       <TextView name="row_difficulty_max" font_size="12" color="A3ADBA" text_alignment="left" min_size="Point(0,18)" max_size="Point(0,-1)" v_alignment="center" />
     </View>
     <View view_layout="horizontal" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,6,0,0)">
-      <Button name="request" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(140,20)" max_size="Point(140,20)" v_alignment="center">
-        <View interactive="false" fill_color="0xFF1F5F69" />
-        <TextView name="request_label" interactive="false" value="Request missions" font_size="11" color="FFFFFF" h_alignment="center" v_alignment="center" />
+      <Button name="request" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(140,20)" max_size="Point(140,20)" v_alignment="center">
+        <View name="request_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="request_label" interactive="false" value="Request missions" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
       <HLayoutSpacer />
       <TextButton name="advanced" label="More options" font_size="11" color="8B95A3" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" />
@@ -78,14 +80,16 @@
       </View>
     </View>
     <View view_layout="horizontal" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,6,0,0)">
-      <Button name="accept" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(110,20)" max_size="Point(110,20)" v_alignment="center">
-        <View interactive="false" fill_color="0xFF2F6E45" />
-        <TextView name="accept_label" interactive="false" value="Accept" font_size="11" color="FFFFFF" h_alignment="center" v_alignment="center" />
+      <Button name="accept" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(110,20)" max_size="Point(110,20)" v_alignment="center">
+        <View name="accept_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="accept_label" interactive="false" value="Accept" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
       <HLayoutSpacer />
-      <Button name="cancel" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(70,20)" max_size="Point(70,20)" v_alignment="center">
-        <View interactive="false" fill_color="0xFF2A3039" />
-        <TextView name="cancel_label" interactive="false" value="Cancel" font_size="11" color="E8ECF1" h_alignment="center" v_alignment="center" />
+      <Button name="cancel" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(70,20)" max_size="Point(70,20)" v_alignment="center">
+        <View name="cancel_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="cancel_label" interactive="false" value="Cancel" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
     </View>
     <TextView name="offer_measure" interactive="false" visible="false" value="" font_size="12" />

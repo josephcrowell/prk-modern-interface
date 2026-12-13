@@ -3,8 +3,8 @@
   <View name="extra_pages" view_layout="stacked" weight="1" visible="false">
     <View name="research_page" view_layout="vertical" weight="1" visible="false">
       <View view_layout="horizontal" min_size="Point(-1,34)" max_size="Point(-1,34)">
-        <Button flat="true" view_layout="stacked" capture_input="true" selection_color="2F7480" name="research_back" min_size="Point(130,28)" max_size="Point(130,28)" layout_borders="Rect(0,0,12,0)">
-<View interactive="false" fill_color="0xFF222933" /><TextView name="button_label" interactive="false" value="Back to item" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
+        <Button flat="true" view_layout="stacked" capture_input="true" draw_highlight="false" name="research_back" min_size="Point(130,28)" max_size="Point(130,28)" layout_borders="Rect(0,0,12,0)">
+<View name="button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><TextView name="button_label" interactive="false" value="Back to item" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
         <TextView name="research_name" font_size="13" color="E8ECF1" weight="1" v_alignment="center" />
       </View>
       <View view_layout="horizontal" min_size="Point(-1,34)" max_size="Point(-1,34)">
@@ -20,8 +20,8 @@
       <View name="details_controls" view_layout="horizontal" min_size="Point(-1,34)" max_size="Point(-1,34)">
         <TextView value="Preview QL" color="A3ADBA" font_size="11" min_size="Point(82,28)" max_size="Point(82,28)" v_alignment="center" />
         <View view_layout="stacked" fill_color="0xFF1B2028" min_size="Point(80,28)" max_size="Point(80,28)"><TextInputView draw_border="false" draw_background="false" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,6,0)" name="research_quality" max_length="3" /></View>
-        <Button flat="true" view_layout="stacked" capture_input="true" selection_color="2F7480" name="preview_details" min_size="Point(100,28)" max_size="Point(100,28)" layout_borders="Rect(8,0,12,0)">
-<View interactive="false" fill_color="0xFF222933" /><TextView name="button_label" interactive="false" value="Preview" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
+        <Button flat="true" view_layout="stacked" capture_input="true" draw_highlight="false" name="preview_details" min_size="Point(100,28)" max_size="Point(100,28)" layout_borders="Rect(8,0,12,0)">
+<View name="button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><TextView name="button_label" interactive="false" value="Preview" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
         <TextView name="details_status" font_size="12" color="8B95A3" weight="1" v_alignment="center" />
       </View>
       <TextView name="research_scope" font_size="12" color="E8ECF1" min_size="Point(-1,28)" max_size="Point(-1,28)" />
@@ -65,13 +65,13 @@
       </View>
       <TextView name="research_empty" value="" font_size="12" color="8B95A3" min_size="Point(-1,28)" max_size="Point(-1,28)" />
       <View view_layout="horizontal" min_size="Point(-1,32)" max_size="Point(-1,32)">
-        <Button flat="true" view_layout="stacked" capture_input="true" selection_color="2F7480" name="research_previous" min_size="Point(90,28)" max_size="Point(90,28)">
-<View interactive="false" fill_color="0xFF222933" /><TextView name="button_label" interactive="false" value="Previous" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
+        <Button flat="true" view_layout="stacked" capture_input="true" draw_highlight="false" name="research_previous" min_size="Point(90,28)" max_size="Point(90,28)">
+<View name="button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><TextView name="button_label" interactive="false" value="Previous" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
         <HLayoutSpacer />
         <TextView name="research_page_range" font_size="12" color="E8ECF1" min_size="Point(220,28)" max_size="Point(220,28)" text_alignment="center" v_alignment="center" />
         <HLayoutSpacer />
-        <Button flat="true" view_layout="stacked" capture_input="true" selection_color="2F7480" name="research_next" min_size="Point(90,28)" max_size="Point(90,28)">
-<View interactive="false" fill_color="0xFF222933" /><TextView name="button_label" interactive="false" value="Next" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
+        <Button flat="true" view_layout="stacked" capture_input="true" draw_highlight="false" name="research_next" min_size="Point(90,28)" max_size="Point(90,28)">
+<View name="button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><TextView name="button_label" interactive="false" value="Next" font_size="12" color="E8ECF1" h_alignment="center" v_alignment="center" layout_borders="Rect(6,0,6,0)" /></Button>
       </View>
     </View>
     <View name="history_page" view_layout="vertical" weight="1" visible="false">

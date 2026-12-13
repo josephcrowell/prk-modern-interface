@@ -11,6 +11,13 @@ local content = ui.load("content.xml")
 local function view(name)
 	return ui.find(content, name)
 end
+local Buttons = ui.require("spiritech.modern-common/buttons")
+for _, name in ipairs({ "refresh_button", "search_button", "filters_button", "previous_button", "next_button",
+	"back_button", "create_offer", "offer_details_button", "offer_depth_button", "quick_1", "quick_2", "quick_3",
+	"collect_order", "cancel_order", "confirm_cancel", "keep_order", "order_details_button", "order_depth_button",
+	"reprice_order" }) do
+	Buttons.flat(content, name)
+end
 local page, source, category = "orders", "search", ""
 local page_index, total, selected, busy = 0, 0, nil, false
 local price_text, quantity_text = "", "1"
@@ -74,7 +81,7 @@ local function make_table(host, orders)
 		columns[2].create = function(cell)
 			cell.name = ui.find(cell.root, "item_name")
 			cell.state = ui.find(cell.root, "item_state")
-			cell.collect = ui.find(cell.root, "row_collect")
+			cell.collect = Buttons.flat(cell.root, "row_collect")
 		end
 		columns[2].update = function(cell, entry)
 			if not entry then return end

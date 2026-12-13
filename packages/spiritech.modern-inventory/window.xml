@@ -75,8 +75,8 @@
           <TextView name="credits_balance" value="0" font_size="13" color="E8ECF1" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
         </View>
         <View name="credits_choice" view_layout="horizontal" min_size="Point(-1,22)" max_size="Point(-1,22)">
-          <Button name="credits_deposit" label="Deposit" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)" />
-          <Button name="credits_withdraw" label="Withdraw" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)" />
+          <View name="credits_deposit_frame" view_layout="stacked" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)"><View name="credits_deposit_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="credits_deposit" label="Deposit" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(76,22)" max_size="Point(76,22)" /></View>
+          <View name="credits_withdraw_frame" view_layout="stacked" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)"><View name="credits_withdraw_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="credits_withdraw" label="Withdraw" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(76,22)" max_size="Point(76,22)" /></View>
         </View>
       </View>
       <View name="credits_entry" view_layout="horizontal" visible="false" min_size="Point(-1,22)" max_size="Point(-1,22)" layout_borders="Rect(0,4,0,0)">
@@ -84,8 +84,8 @@
           <TextView name="credits_entry_label" value="Deposit" font_size="11" color="A3ADBA" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
           <TextInputView name="credits_amount" draw_border="false" draw_background="false" font_size="13" color="E8ECF1" max_length="13" weight="1" min_size="Point(40,22)" max_size="Point(-1,22)" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
         </View>
-        <Button name="credits_cancel" label="Cancel" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)" />
-        <Button name="credits_transfer" label="Deposit" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)" />
+        <View name="credits_cancel_frame" view_layout="stacked" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)"><View name="credits_cancel_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="credits_cancel" label="Cancel" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(76,22)" max_size="Point(76,22)" /></View>
+        <View name="credits_transfer_frame" view_layout="stacked" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" layout_borders="Rect(4,0,0,0)"><View name="credits_transfer_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="credits_transfer" label="Deposit" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(76,22)" max_size="Point(76,22)" /></View>
       </View>
     </View>
   </View>

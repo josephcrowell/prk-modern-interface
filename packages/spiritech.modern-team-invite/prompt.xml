@@ -20,8 +20,8 @@
       <View name="team_invite_body" view_layout="vertical" layout_borders="Rect(10,10,10,10)">
         <TextView name="message" color="E8ECF1" font_size="13" word_wrap="true" min_size="Point(216,-1)" max_size="Point(216,-1)" />
         <View view_layout="horizontal" h_alignment="right" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,10,0,0)">
-          <Button name="accept" label="Accept" font_size="12" min_size="Point(72,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,8,0)" />
-          <Button name="decline" label="Decline" font_size="12" min_size="Point(72,26)" max_size="Point(-1,26)" />
+          <View name="accept_frame" view_layout="stacked" min_size="Point(72,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,8,0)"><View name="accept_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="accept" label="Accept" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(72,26)" max_size="Point(-1,26)" /></View>
+          <View name="decline_frame" view_layout="stacked" min_size="Point(72,26)" max_size="Point(-1,26)"><View name="decline_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="decline" label="Decline" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(72,26)" max_size="Point(-1,26)" /></View>
         </View>
       </View>
     </View>

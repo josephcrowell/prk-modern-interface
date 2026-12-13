@@ -2,8 +2,9 @@
 -- (Accept accepts; Decline and the close button decline), in a Modern prompt (prompt.xml).
 local prompt = ui.load("prompt.xml")
 local message = ui.find(prompt, "message")
-local accept = ui.find(prompt, "accept")
-local decline = ui.find(prompt, "decline")
+local Buttons = ui.require("spiritech.modern-common/buttons")
+local accept = Buttons.flat(prompt, "accept")
+local decline = Buttons.flat(prompt, "decline")
 local close = ui.find(prompt, "close")
 ui.text(ui.find(prompt, "window_title"), "Join Team?")
 ui.root(prompt)

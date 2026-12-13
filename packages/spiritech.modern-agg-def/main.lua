@@ -13,16 +13,17 @@ local SLIDER_WIDTH, THUMB_WIDTH = 236, 9 -- as content.xml
 local DEF_COLOR, AGG_COLOR = "#6CC8D4", "#F0A050"
 local preview_value = ui.find(content, "aggdef_preview_value")
 local current_value = ui.find(content, "aggdef_current_value")
-local apply = ui.find(content, "aggdef_apply")
+local Buttons = ui.require("spiritech.modern-common/buttons")
+local apply = Buttons.flat(content, "aggdef_apply")
 local input = ui.find(content, "aggdef_input")
 local rows = {}
 for _, name in ipairs({ "attack", "recharge", "left_attack", "left_recharge", "nano_cast", "attacker_hit" }) do
 	rows[name] = { now = ui.find(content, name .. "_now"), preview = ui.find(content, name .. "_preview") }
 end
 local full_speed_buttons = {
-	{ button = ui.find(content, "aggdef_cap_melee"), field = "melee" },
-	{ button = ui.find(content, "aggdef_cap_ranged"), field = "ranged" },
-	{ button = ui.find(content, "aggdef_cap_physical"), field = "physical" },
+	{ button = Buttons.flat(content, "aggdef_cap_melee"), field = "melee" },
+	{ button = Buttons.flat(content, "aggdef_cap_ranged"), field = "ranged" },
+	{ button = Buttons.flat(content, "aggdef_cap_physical"), field = "physical" },
 }
 
 local AGGDEF_MIN = -100

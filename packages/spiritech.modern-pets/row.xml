@@ -20,17 +20,20 @@
           </View>
         </View>
         <View name="pet_buttons" view_layout="horizontal" v_alignment="center">
-          <Button name="pet_primary" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(54,20)" max_size="Point(54,20)" v_alignment="center" layout_borders="Rect(4,0,0,0)">
-            <View name="pet_primary_fill" interactive="false" fill_color="0xFF6B2A2A" />
-            <TextView name="pet_primary_label" interactive="false" value="Attack" font_size="11" color="FFFFFF" h_alignment="center" v_alignment="center" />
+          <Button name="pet_primary" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(54,20)" max_size="Point(54,20)" v_alignment="center" layout_borders="Rect(4,0,0,0)">
+            <View name="pet_primary_edge" interactive="false" fill_color="0xFFA3ADBA" />
+            <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+            <TextView name="pet_primary_label" interactive="false" value="Attack" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
           </Button>
-          <Button name="pet_follow" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(50,20)" max_size="Point(50,20)" v_alignment="center" layout_borders="Rect(2,0,0,0)" tooltip="Commands the pet to stop its current action, and follow you">
-            <View interactive="false" fill_color="0xFF2A3039" />
-            <TextView interactive="false" value="Follow" font_size="11" color="E8ECF1" h_alignment="center" v_alignment="center" />
+          <Button name="pet_follow" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(50,20)" max_size="Point(50,20)" v_alignment="center" layout_borders="Rect(2,0,0,0)" tooltip="Commands the pet to stop its current action, and follow you">
+            <View name="pet_follow_edge" interactive="false" fill_color="0xFFA3ADBA" />
+            <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+            <TextView name="pet_follow_label" interactive="false" value="Follow" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
           </Button>
-          <Button name="pet_wait" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(44,20)" max_size="Point(44,20)" v_alignment="center" layout_borders="Rect(2,0,0,0)" tooltip="Commands the pet to stop its current action, and wait for a new command">
-            <View interactive="false" fill_color="0xFF2A3039" />
-            <TextView interactive="false" value="Wait" font_size="11" color="E8ECF1" h_alignment="center" v_alignment="center" />
+          <Button name="pet_wait" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(44,20)" max_size="Point(44,20)" v_alignment="center" layout_borders="Rect(2,0,0,0)" tooltip="Commands the pet to stop its current action, and wait for a new command">
+            <View name="pet_wait_edge" interactive="false" fill_color="0xFFA3ADBA" />
+            <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+            <TextView name="pet_wait_label" interactive="false" value="Wait" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
           </Button>
         </View>
       </View>

@@ -27,9 +27,9 @@
     </View>
     <View view_layout="horizontal" min_size="Point(304,20)" max_size="Point(304,20)" layout_borders="Rect(0,0,0,12)">
       <TextView value="1/1 setting" font_size="12" color="A3ADBA" size_to_text="false" min_size="Point(112,20)" max_size="Point(112,20)" v_alignment="center" />
-      <Button name="aggdef_cap_melee" label="Melee" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)" />
-      <Button name="aggdef_cap_ranged" label="Ranged" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)" />
-      <Button name="aggdef_cap_physical" label="Physical" font_size="11" min_size="Point(60,20)" max_size="Point(60,20)" />
+      <View name="aggdef_cap_melee_frame" view_layout="stacked" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)"><View name="aggdef_cap_melee_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="aggdef_cap_melee" label="Melee" font_size="11" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,20)" max_size="Point(60,20)" /></View>
+      <View name="aggdef_cap_ranged_frame" view_layout="stacked" min_size="Point(60,20)" max_size="Point(60,20)" layout_borders="Rect(0,0,6,0)"><View name="aggdef_cap_ranged_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="aggdef_cap_ranged" label="Ranged" font_size="11" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,20)" max_size="Point(60,20)" /></View>
+      <View name="aggdef_cap_physical_frame" view_layout="stacked" min_size="Point(60,20)" max_size="Point(60,20)"><View name="aggdef_cap_physical_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="aggdef_cap_physical" label="Physical" font_size="11" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,20)" max_size="Point(60,20)" /></View>
     </View>
     <View view_layout="horizontal" min_size="Point(304,18)" max_size="Point(304,18)" layout_borders="Rect(0,0,0,4)">
       <TextView value="Effects" font_size="12" color="8B95A3" size_to_text="false" min_size="Point(176,18)" max_size="Point(176,18)" />
@@ -68,7 +68,7 @@
     </View>
     <View view_layout="horizontal" min_size="Point(304,22)" max_size="Point(304,22)" layout_borders="Rect(0,10,0,0)">
       <View weight="1" />
-      <Button name="aggdef_apply" label="Apply" font_size="12" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center" />
+      <View name="aggdef_apply_frame" view_layout="stacked" min_size="Point(76,22)" max_size="Point(76,22)" v_alignment="center"><View name="aggdef_apply_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="aggdef_apply" label="Apply" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(76,22)" max_size="Point(76,22)" /></View>
     </View>
   </View>
 </root>

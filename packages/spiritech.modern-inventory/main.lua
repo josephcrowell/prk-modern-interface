@@ -30,7 +30,11 @@ local credits_choice = ui.find(content, "credits_choice")
 local credits_entry = ui.find(content, "credits_entry")
 local credits_entry_label = ui.find(content, "credits_entry_label")
 local credits_amount = ui.find(content, "credits_amount")
-local credits_transfer = ui.find(content, "credits_transfer")
+local Buttons = ui.require("spiritech.modern-common/buttons")
+local credits_transfer = Buttons.flat(content, "credits_transfer")
+Buttons.flat(content, "credits_deposit")
+Buttons.flat(content, "credits_withdraw")
+Buttons.flat(content, "credits_cancel")
 local credits_shown = false
 local credits_height = 0
 local credits_reference = nil

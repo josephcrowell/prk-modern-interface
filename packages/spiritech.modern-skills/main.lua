@@ -58,6 +58,15 @@ local confirmation = ui.load("confirmation.xml")
 ui.add(content, compact)
 ui.add(content, favorites_view)
 ui.add(content, confirmation)
+local Buttons = ui.require("spiritech.modern-common/buttons")
+for _, name in ipairs({ "suggest_ip", "set_priorities", "reset_skill", "use_default", "reset_all",
+	"restore_priorities", "accept", "quit", "save_priorities", "cancel_priorities" }) do
+	Buttons.flat(expanded, name)
+end
+for _, name in ipairs({ "reset_all", "accept", "quit" }) do Buttons.flat(compact, name) end
+for _, name in ipairs({ "full_view", "accept", "quit" }) do Buttons.flat(favorites_view, name) end
+Buttons.flat(confirmation, "confirm")
+Buttons.flat(confirmation, "cancel")
 local favorite_host = ui.find(favorites_view, "favorite_rows")
 local favorites_empty = ui.find(favorites_view, "favorites_empty")
 local tree = ui.find(ui.load("tree.xml"), "skill_categories")
@@ -177,6 +186,9 @@ local function add_row(host, id, small, list, kind)
 	for _, name in ipairs({ "star", "name", "delta", "value", "bar", "bar_fill", "increase", "decrease",
 		"priority_area", "priority", "priority_down", "priority_up" }) do
 		row[name] = ui.find(root, name)
+	end
+	for _, name in ipairs({ "increase", "decrease", "priority_down", "priority_up" }) do
+		row[name] = Buttons.flat(root, name)
 	end
 	local width = small and COMPACT_ROW_WIDTH or row_width[row.kind]
 	ui.limits(root, width, small and COMPACT_ROW_HEIGHT or ROW_HEIGHT, width, small and COMPACT_ROW_HEIGHT or ROW_HEIGHT)

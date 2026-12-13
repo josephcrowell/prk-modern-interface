@@ -14,6 +14,10 @@ ui.define("market.research", function()
 		local function view(name)
 			return ui.find(root, name)
 		end
+		local Buttons = ui.require("spiritech.modern-common/buttons")
+		for _, name in ipairs({ "research_back", "preview_details", "research_previous", "research_next" }) do
+			Buttons.flat(root, name)
+		end
 		local lists = {}
 		local function text_column(id, title, minimum, text)
 			return { id = id, title = title, width = 1600, maximum = 1600, minimum = minimum, text = text }

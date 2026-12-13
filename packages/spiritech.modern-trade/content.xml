@@ -85,13 +85,15 @@
         <TextView name="our_balance" value="0" font_size="12" color="E8ECF1" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
       </View>
       <HLayoutSpacer name="button_spacer" />
-      <Button name="accept_button" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(64,20)" max_size="Point(64,20)" v_alignment="center" layout_borders="Rect(4,0,0,0)" tooltip="Accept">
-        <View interactive="false" fill_color="0xFF2F6E45" />
-        <TextView interactive="false" value="Accept" font_size="11" color="FFFFFF" h_alignment="center" v_alignment="center" />
+      <Button name="accept_button" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(64,20)" max_size="Point(64,20)" v_alignment="center" layout_borders="Rect(4,0,0,0)" tooltip="Accept">
+        <View name="accept_button_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="accept_button_label" interactive="false" value="Accept" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
-      <Button name="decline_button" flat="true" view_layout="stacked" capture_input="true" selection_color="4FB3BF" min_size="Point(64,20)" max_size="Point(64,20)" v_alignment="center" layout_borders="Rect(4,0,2,0)" tooltip="Decline">
-        <View interactive="false" fill_color="0xFF2A3039" />
-        <TextView interactive="false" value="Decline" font_size="11" color="E8ECF1" h_alignment="center" v_alignment="center" />
+      <Button name="decline_button" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(64,20)" max_size="Point(64,20)" v_alignment="center" layout_borders="Rect(4,0,2,0)" tooltip="Decline">
+        <View name="decline_button_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="decline_button_label" interactive="false" value="Decline" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
       </Button>
     </View>
 

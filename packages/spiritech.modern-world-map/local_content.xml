@@ -35,10 +35,10 @@
     <!-- Optional controls (right-click the map → Show buttons) -->
     <View name="pfmap_controls" view_layout="vertical" visible="false" fill_color="0xF20D1015" min_size="Point(176,136)" max_size="Point(-1,136)" layout_borders="Rect(0,4,0,0)">
       <View view_layout="vertical" layout_borders="Rect(8,8,8,8)">
-        <Button name="pfmap_show_areas" label="Areas" font_size="12" weight="0" min_size="Point(-1,26)" max_size="Point(-1,26)" enabled="false" layout_borders="Rect(0,0,0,6)" />
+        <View name="pfmap_show_areas_frame" view_layout="stacked" weight="0" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,0,6)"><View name="pfmap_show_areas_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="pfmap_show_areas" label="Areas" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(-1,26)" max_size="Point(-1,26)" enabled="false" /></View>
         <View view_layout="horizontal" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,0,6)">
-          <Button name="pfmap_build" label="Build" font_size="12" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" enabled="false" layout_borders="Rect(0,0,6,0)" />
-          <Button name="pfmap_war" label="War" font_size="12" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" enabled="false" />
+          <View name="pfmap_build_frame" view_layout="stacked" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,6,0)"><View name="pfmap_build_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="pfmap_build" label="Build" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,26)" max_size="Point(-1,26)" enabled="false" /></View>
+          <View name="pfmap_war_frame" view_layout="stacked" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)"><View name="pfmap_war_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="pfmap_war" label="War" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,26)" max_size="Point(-1,26)" enabled="false" /></View>
         </View>
         <View view_layout="horizontal" min_size="Point(-1,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,0,6)">
           <TextView value="X" font_size="12" color="8B95A3" min_size="Point(12,26)" max_size="Point(12,26)" v_alignment="center" layout_borders="Rect(0,0,4,0)" />
@@ -47,8 +47,8 @@
           <TextInputView name="pfmap_z" font_size="12" max_length="8" weight="1" min_size="Point(50,26)" max_size="Point(-1,26)" />
         </View>
         <View view_layout="horizontal" min_size="Point(-1,26)" max_size="Point(-1,26)">
-          <Button name="pfmap_add_waypoint" label="Add" font_size="12" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,6,0)" />
-          <Button name="pfmap_remove_waypoint" label="Remove" font_size="12" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" />
+          <View name="pfmap_add_waypoint_frame" view_layout="stacked" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)" layout_borders="Rect(0,0,6,0)"><View name="pfmap_add_waypoint_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="pfmap_add_waypoint" label="Add" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,26)" max_size="Point(-1,26)" /></View>
+          <View name="pfmap_remove_waypoint_frame" view_layout="stacked" weight="1" min_size="Point(60,26)" max_size="Point(-1,26)"><View name="pfmap_remove_waypoint_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="pfmap_remove_waypoint" label="Remove" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,26)" max_size="Point(-1,26)" /></View>
         </View>
       </View>
     </View>

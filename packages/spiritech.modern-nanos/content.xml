@@ -37,8 +37,8 @@
               <TextView name="detail_name" value="" font_size="14" color="E8ECF1" word_wrap="true" max_size="Point(196,-1)" />
               <TextView name="detail_sub" value="" font_size="10" color="8B95A3" layout_borders="Rect(0,2,0,6)" />
               <TextView name="detail_running" value="" font_size="11" color="4FB3BF" visible="false" layout_borders="Rect(0,0,0,6)" />
-              <Button name="detail_add" label="Add to list" font_size="12" min_size="Point(196,22)" max_size="Point(196,22)" />
-              <Button name="detail_remove" label="Remove from list" font_size="12" visible="false" min_size="Point(196,22)" max_size="Point(196,22)" layout_borders="Rect(0,4,0,0)" />
+              <View name="detail_add_frame" view_layout="stacked" min_size="Point(196,22)" max_size="Point(196,22)"><View name="detail_add_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="detail_add" label="Add to list" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(196,22)" max_size="Point(196,22)" /></View>
+              <View name="detail_remove_frame" visible="false" view_layout="stacked" min_size="Point(196,22)" max_size="Point(196,22)" layout_borders="Rect(0,4,0,0)"><View name="detail_remove_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="detail_remove" label="Remove from list" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" visible="false" min_size="Point(196,22)" max_size="Point(196,22)" /></View>
               <View interactive="false" min_size="Point(-1,6)" max_size="Point(-1,6)" />
               <View name="detail_stats" view_layout="vertical" />
               <View interactive="false" fill_color="0xFF232831" min_size="Point(-1,1)" max_size="Point(-1,1)" layout_borders="Rect(0,6,0,6)" />

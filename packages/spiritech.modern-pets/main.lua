@@ -18,7 +18,7 @@ local EMPTY = 24
 local PADDING = 4 -- content borders
 local STRIP_SIDES = 12
 local GREEN, AMBER, RED, DEAD = "#3E8A58", "#B5852B", "#A33434", "#5E6875"
-local ATTACK, HEAL = "#6B2A2A", "#2F6E45"
+local Buttons = ui.require("spiritech.modern-common/buttons")
 
 local content = ui.load("content.xml")
 local host = ui.find(content, "pet_rows")
@@ -91,9 +91,11 @@ local function add_row()
 	local root = ui.find(loaded, "pet_row") or loaded
 	local row = { root = root, subject = 0 }
 	for _, name in ipairs({ "pet_bar", "pet_fill", "pet_name", "pet_level", "pet_health", "pet_buttons",
-		"pet_primary", "pet_primary_fill", "pet_primary_label", "pet_follow", "pet_wait", "pet_ncu_strip",
-		"row_target", "row_target_edge" }) do
+		"pet_primary_label", "pet_ncu_strip", "row_target", "row_target_edge" }) do
 		row[name] = ui.find(root, name)
+	end
+	for _, name in ipairs({ "pet_primary", "pet_follow", "pet_wait" }) do
+		row[name] = Buttons.flat(root, name)
 	end
 	row.buttons = { row.pet_primary, row.pet_follow, row.pet_wait }
 	row.strip = Strip.create(row.pet_ncu_strip, {
@@ -136,7 +138,6 @@ local function present(row)
 	ui.opacity(row.root, present_now and 1 or 0.5)
 	local healer = row.pet.healer
 	ui.text(row.pet_primary_label, healer and "Heal" or "Attack")
-	ui.fill_color(row.pet_primary_fill, healer and HEAL or ATTACK)
 	ui.tooltip(row.pet_primary, healer and "Commands the pet to heal your selected target"
 		or "Commands the pet to attack your selected target")
 end

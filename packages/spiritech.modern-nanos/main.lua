@@ -11,6 +11,7 @@
 -- searching then dims non-matches instead of hiding them.
 pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
 local Window = ui.require("core.window")
+local Buttons = ui.require("spiritech.modern-common/buttons")
 local Security = ui.require("core.security")
 local Grid = ui.require("core.icon_grid")
 local Table = ui.require("core.table")
@@ -248,8 +249,8 @@ local detail = {
 	name = ui.find(content, "detail_name"),
 	sub = ui.find(content, "detail_sub"),
 	running = ui.find(content, "detail_running"),
-	add = ui.find(content, "detail_add"),
-	remove = ui.find(content, "detail_remove"),
+	add = Buttons.flat(content, "detail_add"),
+	remove = Buttons.flat(content, "detail_remove"),
 	line = ui.find(content, "detail_line"),
 	rank = ui.find(content, "detail_rank"),
 	line_host = ui.find(content, "detail_line_rows"),
