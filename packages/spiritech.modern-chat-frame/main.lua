@@ -5,6 +5,7 @@
 -- decided by the game from your chat configuration, so custom windows work unchanged.
 pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
 local Window = ui.require("core.window")
+ui.require("spiritech.modern-common/theme") -- shows our pinned image on the title bar pin
 local content = ui.load("host.xml")
 local borderless = false
 local tabbed = false

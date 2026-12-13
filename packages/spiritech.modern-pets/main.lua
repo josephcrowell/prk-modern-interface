@@ -82,7 +82,7 @@ frame = Window.create({
 		},
 	},
 })
-ui.image(frame.icon, "gfx://GFX_GUI_WINDOW_ICON_PET")
+if not Theme.window_icon(frame, "pet") then ui.image(frame.icon, "gfx://GFX_GUI_WINDOW_ICON_PET") end
 ui.root(frame.root)
 
 local function add_row()
