@@ -574,7 +574,13 @@ local function window_height(view)
 		h = (view.alert_on and (ALERT_H + 2) or 0) + HEAD_H + EMPTY_H
 	end
 	h = h + GAP + HEAD_H
-	h = h + (#(view.target_data or {}) > 0 and math.min(#view.target_data, MAX_TARGET) * ROW_H or EMPTY_H)
+	local target_icons = #(view.target_icon_data or {}) > 0
+	h = h + (target_icons and ICON_STEP + 2 or 0)
+	if #(view.target_data or {}) > 0 then
+		h = h + math.min(#view.target_data, MAX_TARGET) * ROW_H
+	elseif not target_icons then
+		h = h + EMPTY_H
+	end
 	return TITLE_ENDS + BORDERS + h + 4
 end
 
@@ -585,7 +591,7 @@ local function heads(view, inner)
 	ui.size(view.target_empty, inner, EMPTY_H)
 	ui.size(view.watch_alert, inner, ALERT_H)
 	ui.visible(view.you_empty, #(view.you_data or {}) == 0 and #(view.icon_data or {}) == 0)
-	ui.visible(view.target_empty, #(view.target_data or {}) == 0)
+	ui.visible(view.target_empty, #(view.target_data or {}) == 0 and #(view.target_icon_data or {}) == 0)
 	local on_self = view.target_name ~= nil and (view.target_is_self or (view.self_id ~= nil and view.target_id == view.self_id))
 	if on_self then
 		ui.text(view.target_head, "ON YOURSELF")
@@ -646,6 +652,32 @@ local function paint_icons(view, now, inner)
 	end
 end
 
+-- Other people's nanos on the target: one row of icons at the top of the target section
+local function paint_target_icons(view, now, inner)
+	local per = per_line(inner)
+	for index, cell in ipairs(view.target_icon_cells or {}) do
+		local entry = index <= per and (view.target_icon_data or {})[index] or nil
+		ui.visible(cell.root, entry ~= nil)
+		if entry then
+			local effect = entry.effect
+			local token = token_of(effect)
+			if cell.shown ~= token then
+				cell.shown = token
+				ui.icon(cell.slot, effect.icon or 0)
+				ui.content(cell.slot, (effect.icon or 0) ~= 0)
+			end
+			local tip = effect_tooltip(effect, left(effect, view.target_sampled, now))
+			if cell.tip ~= tip then
+				cell.tip = tip
+				ui.tooltip(cell.root, tip)
+			end
+		else
+			cell.shown = nil
+		end
+	end
+	ui.visible(view.target_icons, #(view.target_icon_data or {}) > 0)
+end
+
 local function paint_rows(view, rows, data, sampled, now, inner, on_target, with_menu)
 	for index, row in ipairs(rows) do
 		local entry
@@ -672,6 +704,7 @@ function M.paint(view, now)
 	heads(view, inner)
 	paint_rows(view, view.you_rows, view.you_data, view.sample_at, now, inner, false, true)
 	paint_icons(view, now, inner)
+	paint_target_icons(view, now, inner)
 	paint_rows(view, view.target_rows, view.target_data, view.target_sampled, now, inner, true, false)
 end
 
@@ -689,7 +722,13 @@ function M.split(view, now)
 		warn = view.warn, pinned = view.pinned, hidden = view.hidden, quiet = view.quiet,
 		all_rows = view.all_rows, max_rows = MAX_YOU,
 	})
-	view.target_data = on_self and {} or on_target(view.target_effects, view.self_id, view.target_sampled, now)
+	view.target_data, view.target_icon_data = {}, {}
+	if not on_self then
+		for _, entry in ipairs(on_target(view.target_effects, view.self_id, view.target_sampled, now)) do
+			local list = entry.mine and view.target_data or view.target_icon_data
+			list[#list + 1] = entry
+		end
+	end
 	view.target_wrapped = wrap_target(view.target_effects)
 end
 
@@ -818,6 +857,17 @@ function M.contribute(view, menu)
 	view.target_empty = ui.find(host, "target_empty")
 	view.you_rows = make_rows(view, ui.find(host, "you_rows"), MAX_YOU, true)
 	view.target_rows = make_rows(view, ui.find(host, "target_rows"), MAX_TARGET, false)
+
+	view.target_icons, view.target_icon_cells, view.target_icon_data = ui.find(host, "target_icons"), {}, {}
+	ui.visible(view.target_icons, false)
+	for _ = 1, ICONS_PER_LINE do
+		local cell_view = ui.load("watch_icon.xml")
+		ui.add(view.target_icons, cell_view)
+		local cell = { root = ui.find(cell_view, "icon_cell"), slot = ui.find(cell_view, "icon_slot") }
+		ui.opacity(cell.slot, ICON_OPACITY)
+		ui.visible(cell.root, false)
+		view.target_icon_cells[#view.target_icon_cells + 1] = cell
+	end
 
 	local icons_host = ui.find(host, "you_icons")
 	view.icon_lines, view.icon_cells = {}, {}

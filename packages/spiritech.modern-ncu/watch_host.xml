@@ -8,6 +8,7 @@
     <View name="you_icons" view_layout="vertical" />
     <TextView name="you_empty" value="No buffs." color="5E6875" font_size="11" size_to_text="false" visible="false" />
     <TextView name="target_head" value="ON TARGET" color="8B95A3" font_size="10" size_to_text="false" layout_borders="Rect(0,8,0,0)" />
+    <View name="target_icons" view_layout="horizontal" layout_borders="Rect(0,2,0,0)" />
     <View name="target_rows" view_layout="vertical" layout_borders="Rect(0,2,0,0)" />
     <TextView name="target_empty" value="" color="5E6875" font_size="11" size_to_text="false" />
   </View>
