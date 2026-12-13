@@ -27,6 +27,7 @@
     <Toggle key="add-new-nanos" label="Add newly learned nanos" scope="machine" default="true" hint="Places each uploaded nano on the selected shortcut bar." />
   </Options>
   <Script src="role.lua" />
+  <Script src="updates.lua" />
   <Script src="minibar.lua" />
   <Script src="rollup_panel.lua" />
   <Script src="cooldown_window.lua" />

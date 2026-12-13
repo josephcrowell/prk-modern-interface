@@ -70,6 +70,35 @@ if not Window.spiritech_pin then
 				reset()
 			end)
 		end
+		-- Docked in the rollup panel (core.dockable's page from Core rollup.xml): no background of
+		-- its own, so the panel shows through, and our minimize / maximize / close in place of
+		-- Core's. Dockable:fit and the dock phase use docking.collapse / expand / close.
+		local docking = window and window.docking
+		if docking and docking.compact then
+			pcall(function()
+				local compact = docking.compact
+				raw_visible(ui.find(compact, "rollup_background"), false)
+				for _, name in ipairs({ "rollup_collapse", "rollup_expand", "rollup_close" }) do
+					raw_visible(ui.find(compact, name), false)
+				end
+				local buttons = ui.load(IMAGES .. "dock_buttons.xml")
+				ui.add(ui.find(compact, "rollup_header"), buttons)
+				local close = ui.find(buttons, "dock_close")
+				docking.collapse = ui.find(buttons, "dock_collapse_slot")
+				docking.expand = ui.find(buttons, "dock_expand_slot")
+				docking.close = close
+				raw_visible(docking.collapse, docking.expanded)
+				raw_visible(docking.expand, not docking.expanded)
+				ui.close_target(close, root)
+				local function expand(value)
+					docking.expanded = value
+					ui.preference.write("RollupExpanded", tostring(value), "bool")
+					docking:fit()
+				end
+				ui.on_click(ui.find(buttons, "dock_collapse"), function() expand(false) end)
+				ui.on_click(ui.find(buttons, "dock_expand"), function() expand(true) end)
+			end)
+		end
 		return window
 	end
 end
