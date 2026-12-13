@@ -498,9 +498,9 @@ function control_center_configure(actions, registered_commands, registered_windo
 	local map_button = ui.find(bar, "map")
 	local shop_button = ui.find(bar, "store")
 	local team_button = ui.find(bar, "team")
-	-- Keep the Control Center menu behaviour (opens upward, click to cascade) at the screen edge.
+	-- Native menus in the context style (square rows), as Notum's Control Center
 	for _, button in ipairs({ actions_button, character_button, map_button, shop_button, team_button }) do
-		ui.menu.style(button, "control_center")
+		ui.menu.style(button, "context")
 	end
 	populate(actions_button, actions_menu, "actions")
 	populate(character_button, character_menu, "character")
