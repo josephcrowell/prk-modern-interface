@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Perks: the built-in Perks content in the Modern palette, with flat tabs, flat panels,
+     our flat Remove Perk button and a drawn cooldown bar -->
+<root>
+  <View name="perks" view_layout="vertical" weight="1" window_size="Point(724,340)" layout_borders="Rect(8,8,8,8)">
+    <View name="perk_tabs" view_layout="horizontal" min_size="Point(-1,22)" max_size="Point(-1,22)" layout_borders="Rect(0,0,0,8)">
+      <Button name="perk_tab_profession" flat="true" view_layout="stacked" selection_color="23414A" min_size="Point(120,22)" max_size="Point(120,22)"><TextView interactive="false" value="Profession Perks" font_size="12" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+      <Button name="perk_tab_group" flat="true" view_layout="stacked" selection_color="23414A" min_size="Point(100,22)" max_size="Point(100,22)" layout_borders="Rect(2,0,0,0)"><TextView interactive="false" value="Group Perks" font_size="12" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+      <Button name="perk_tab_general" flat="true" view_layout="stacked" selection_color="23414A" min_size="Point(106,22)" max_size="Point(106,22)" layout_borders="Rect(2,0,0,0)"><TextView interactive="false" value="General Perks" font_size="12" color="A3ADBA" h_alignment="center" v_alignment="center" /></Button>
+    </View>
+    <View name="perk_view" view_layout="horizontal" weight="1">
+      <View name="perk_left" view_layout="vertical" min_size="Point(215,-1)" max_size="Point(215,-1)">
+        <TextView name="perk_lines_header" value="Perk Lines" color="A3ADBA" font_size="13" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <View view_layout="stacked" weight="1">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <ScrollView name="perk_lines_scroll" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="8" layout_borders="Rect(4,4,2,4)">
+            <ScrollViewChild name="perk_lines" view_layout="vertical" layout_borders="Rect(0,0,4,0)" />
+          </ScrollView>
+        </View>
+      </View>
+      <View name="perk_right" view_layout="vertical" weight="1" layout_borders="Rect(8,0,0,0)">
+        <TextView name="perk_header" value="Perk" color="E8ECF1" font_size="13" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <View view_layout="stacked" min_size="Point(-1,147)" max_size="Point(-1,147)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <View view_layout="horizontal">
+            <View name="perk_column_0" view_layout="vertical" weight="1" min_size="Point(225,-1)" layout_borders="Rect(4,4,2,4)" />
+            <View name="perk_column_1" view_layout="vertical" weight="1" min_size="Point(225,-1)" layout_borders="Rect(2,4,4,4)" />
+          </View>
+        </View>
+        <View name="perk_sl_available_row" view_layout="horizontal" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(2,6,2,0)">
+          <TextView name="perk_sl_available_caption" value="Available Perk Points" color="A3ADBA" font_size="12" />
+          <View weight="1" />
+          <TextView name="perk_sl_available" value="0" color="E8ECF1" font_size="12" />
+        </View>
+        <View name="perk_sl_used_row" view_layout="horizontal" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(2,2,2,0)">
+          <TextView name="perk_sl_used_caption" value="Used Perk Points" color="A3ADBA" font_size="12" />
+          <View weight="1" />
+          <TextView name="perk_sl_used" value="0" color="E8ECF1" font_size="12" />
+        </View>
+        <View name="perk_ai_available_row" view_layout="horizontal" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(2,6,2,0)">
+          <TextView name="perk_ai_available_caption" value="Available Alien Perk Points" color="A3ADBA" font_size="12" />
+          <View weight="1" />
+          <TextView name="perk_ai_available" value="0" color="8FCF9A" font_size="12" />
+        </View>
+        <View name="perk_ai_used_row" view_layout="horizontal" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(2,2,2,0)">
+          <TextView name="perk_ai_used_caption" value="Used Alien Perk Points" color="A3ADBA" font_size="12" />
+          <View weight="1" />
+          <TextView name="perk_ai_used" value="0" color="8FCF9A" font_size="12" />
+        </View>
+        <View weight="1" />
+        <View name="perk_bottom" view_layout="horizontal" min_size="Point(-1,24)" max_size="Point(-1,24)">
+          <View name="perk_remove_frame" view_layout="stacked" min_size="Point(100,24)" max_size="Point(100,24)"><View name="perk_remove_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="perk_remove" label="Remove Perk" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(100,24)" max_size="Point(100,24)" /></View>
+          <View name="perk_cooldown" view_layout="stacked" weight="1" layout_borders="Rect(8,0,0,0)">
+            <View name="perk_cooldown_track" interactive="false" fill_color="0xFF1B2028" />
+            <View name="perk_cooldown_fill" interactive="false" fill_color="0xFF4FB3BF" min_size="Point(0,24)" max_size="Point(0,24)" h_alignment="left" />
+            <TextView name="perk_cooldown_text" interactive="false" value="--:--:--" color="E8ECF1" font_size="12" h_alignment="center" v_alignment="center" />
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</root>

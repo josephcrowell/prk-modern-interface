@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One perk or perk line: status mark and name on a flat row, teal tint when selected -->
+<root>
+  <View name="perk_row" view_layout="stacked" layout_borders="Rect(0,0,0,2)" min_size="Point(-1,22)" max_size="Point(-1,22)">
+    <Button name="perk_row_button" click_sound="false" flat="true" view_layout="horizontal" capture_input="true" selection_color="23414A" min_size="Point(-1,22)" max_size="Point(-1,22)">
+      <View name="perk_row_orb" interactive="false" fill_color="0xFF8B95A3" min_size="Point(8,8)" max_size="Point(8,8)" v_alignment="center" layout_borders="Rect(8,0,8,0)" />
+      <TextView name="perk_row_label" interactive="false" value="" font_size="12" color="E8ECF1" weight="1" v_alignment="center" />
+    </Button>
+  </View>
+</root>
