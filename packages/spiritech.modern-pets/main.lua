@@ -12,7 +12,8 @@ local Strip = ui.require("ncu.strip")
 local Effects = ui.require("effects.presentation")
 local Theme = ui.require("spiritech.modern-common/theme")
 
-local WIDTH, NARROW = 340, 200 -- with / without the buttons
+local WIDTH, NARROW = 340, 200 -- default width with / without the buttons
+local MIN_WIDTH, MIN_NARROW, MAX_WIDTH = 300, 160, 900
 local ROW = 28 + 1 -- row + divider
 local EMPTY = 24
 local PADDING = 4 -- content borders
@@ -29,14 +30,21 @@ local show_buttons = stored_buttons ~= "false"
 local fixed_slots = false
 local selected
 local frame
+local current
+local refill
 
-local function width()
-	return show_buttons and WIDTH or NARROW
+local function minimum()
+	return show_buttons and MIN_WIDTH or MIN_NARROW
 end
 
--- Height fits the rows and their buff strips exactly.
-local function layout(window)
-	local total = width()
+local function width()
+	return current or (show_buttons and WIDTH or NARROW)
+end
+
+-- Width is yours to drag; height fits the rows and their buff strips exactly.
+local function layout(window, requested)
+	local total = math.max(minimum(), math.min(MAX_WIDTH, requested and requested > 0 and requested or width()))
+	current = total
 	local inner = total - Window.CONTENT_SIDES
 	local height = PADDING
 	for _, row in ipairs(rows) do
@@ -48,10 +56,13 @@ local function layout(window)
 	ui.visible(empty, #rows == 0)
 	if #rows == 0 then height = height + EMPTY end
 	local outer = height + (Window.CONTENT_ENDS or 33)
-	ui.limits(window.root, total, outer, total, outer)
+	ui.limits(window.root, minimum(), outer, MAX_WIDTH, outer)
 	ui.request_size(window.root, total, outer)
 	window:fit_title(total, true)
 	window:fit_content(total, outer)
+	for _, row in ipairs(rows) do
+		if row.fraction and refill then refill(row) end
+	end
 end
 
 local function resize()
@@ -60,7 +71,7 @@ end
 
 frame = Window.create({
 	template = Theme.WINDOW_TEMPLATE,
-	title = "Pets", content = content, width = width(), height = 80, resizable = false,
+	title = "Pets", content = content, width = width(), height = 80,
 	horizontal = "center", vertical = "center", layout = layout,
 	menu = {
 		{
@@ -105,13 +116,14 @@ local function add_row()
 end
 
 local function fill(row, fraction, color)
-	local bar = ui.width(row.pet_bar)
-	if not bar or bar <= 0 then bar = width() - Window.CONTENT_SIDES - 12 - (show_buttons and 156 or 0) end
+	row.fraction, row.color = fraction, color
+	local bar = width() - Window.CONTENT_SIDES - 12 - (show_buttons and 156 or 0)
 	local pixels = math.floor(math.max(0, bar - 2) * math.max(0, math.min(1, fraction)) + 0.5)
 	ui.visible(row.pet_fill, pixels > 0)
 	ui.size(row.pet_fill, math.max(1, pixels), -1)
 	ui.fill_color(row.pet_fill, color)
 end
+refill = function(row) fill(row, row.fraction, row.color) end
 
 local function present(row)
 	local character = row.pet.character
