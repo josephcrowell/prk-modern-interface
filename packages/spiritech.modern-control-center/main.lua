@@ -170,6 +170,7 @@ ui.require("spiritech.modern-common/centre").attach(credits_window)
 local CooldownWindow = ui.require("control_center.cooldown_window")
 CooldownWindow.clear_relay()
 local cooldown_menu_items = {} -- anchor -> index of the "Cooldowns Window" toggle
+local pets_window = ui.require("control_center.pets_window").create(root)
 local cooldown_window = CooldownWindow.create({
 	parent = root,
 	restore = restore,
@@ -283,7 +284,7 @@ local actions_menu = {
 		})),
 	}),
 	{ label = "Pets", state = "pets", children = {
-		window_entry("Pet Info", windows.pets),
+		{ label = "Pet Info", pets_window = true },
 		command_entry("pet-attack", "Attack"), command_entry("pet-behind", "Behind"),
 		command_entry("pet-follow", "Follow"), command_entry("pet-guard", "Guard"),
 		command_entry("pet-heal", "Heal"), command_entry("pet-report", "Report"),
@@ -364,6 +365,8 @@ local function populate(anchor, items, path)
 				cooldown_window:show(not cooldown_window:shown())
 			end)
 			cooldown_menu_items[anchor] = menu_index
+		elseif item.pets_window then
+			menu_index = ui.menu.add(anchor, item.label, false, pets_window.toggle)
 		elseif item.window then
 			menu_index = ui.menu.destination(anchor, item.label, item.window)
 		elseif item.action_ref then
@@ -468,6 +471,7 @@ function control_center_configure(actions, registered_commands, registered_windo
 	for _, command in ipairs(registered_commands) do
 		commands[command.key] = command.reference
 	end
+	pets_window.set_commands(commands)
 	table.sort(registered_windows, function(left_window, right_window)
 		if left_window.label == right_window.label then
 			return left_window.key < right_window.key

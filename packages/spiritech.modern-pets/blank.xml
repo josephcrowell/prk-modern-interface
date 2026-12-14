@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing to show: the Modern Control Center draws the Pets window -->
+<root>
+  <View name="pets_blank" visible="false" interactive="false" min_size="Point(0,0)" max_size="Point(0,0)" />
+</root>

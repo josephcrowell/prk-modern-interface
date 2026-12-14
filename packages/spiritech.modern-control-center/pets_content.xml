@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pets window content: one row per pet (pets_row.xml) -->
 <root>
   <View name="pet_content" view_layout="vertical" layout_borders="Rect(0,2,0,2)">
     <View name="pet_rows" view_layout="vertical" />
