@@ -19,6 +19,7 @@
 -- requirements you don't meet.
 pcall(ui.require, "spiritech.modern-common/screenfit") -- keep window positions through fullscreen changes
 local Window = ui.require("core.window")
+local Theme = ui.require("spiritech.modern-common/theme")
 local Security = ui.require("core.security")
 local Reqs
 do
@@ -579,7 +580,7 @@ local function layout(window, width, height)
 end
 
 frame = Window.create({
-	template = "library://spiritech.modern-common/window.xml",
+	template = Theme.WINDOW_TEMPLATE,
 	title = "Trade",
 	content = content,
 	width = 340,
