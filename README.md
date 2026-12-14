@@ -12,6 +12,12 @@ built-in interface, and then what it brings in line with the current client.
 3. Restart the client fully. It reads add-on manifests only at launch.
 4. In Options, Interface & HUD, UI packages, choose the Modern package for each window.
 
+To make a release zip, run `./package.sh` (needs `zip`, `xmllint` and Inkscape). It writes
+`dist/prk-modern-interface-<version>.zip`, with each package as a top-level folder, after
+checking that the tree is committed, every manifest has the same version and an apiVersion,
+and every required package is included. Raise the version in every `package.xml` first: a
+published version cannot be replaced.
+
 ## New Modern windows
 
 The original Modern UI left these windows to the built-in interface. Each keeps the built-in
