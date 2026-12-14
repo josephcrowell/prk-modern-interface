@@ -2,7 +2,7 @@
 -- LICENSE-ra-curved-bars), in Modern Status Bars. Changes: the screen's centre line is a second
 -- horizontal snap target, the menu is always one column (bar.lua makes horizontal boxes tall
 -- enough for it), it opens on right-click only (a left click without dragging closes it), and
--- it offers only the shape the bar is not (Straight or Curved), plus Flip curve on curved bars.
+-- it offers only the shape the bar is not (Straight or Curved), plus Flip curve on curved bars and Flip on straight vertical ones.
 local Move = ui.require("core.move")
 local snap_radius = 46
 local snap_strength = 0.95
@@ -209,7 +209,7 @@ function ra_attach_curved_drag(view, handles, menu, kind, spec, placement, layou
 		choose_layout(false, layout.horizontal, reversed)
 	end)
 	ui.on_click(flip, function()
-		choose_layout(false, layout.horizontal, not layout.reversed)
+		choose_layout(layout.straight, layout.horizontal, not layout.reversed)
 	end)
 	ui.on_click(orientation, function()
 		choose_layout(layout.straight, not layout.horizontal, layout.reversed)
@@ -229,18 +229,20 @@ function ra_attach_curved_drag(view, handles, menu, kind, spec, placement, layou
 		local lock_rows = show_lock_all and 3 or lock_key and 2 or 1
 		local shape_column, shape_row = 0, lock_rows
 		local curved_bar = not spec.target and not layout.straight
-		local shape_rows = spec.target and 1 or curved_bar and 3 or 2
+		local flippable = not spec.target and (curved_bar or not layout.horizontal)
+		local shape_rows = spec.target and 1 or flippable and 3 or 2
 		local columns, rows = 1, lock_rows + shape_rows
 		place_button(toggle, 0, 0)
 		place_button(bulk, 0, 1)
 		place_button(lock_all, 0, 2)
 		ui.visible(straight, curved_bar)
 		ui.visible(curved, not spec.target and layout.straight)
-		ui.visible(flip, curved_bar)
+		ui.visible(flip, flippable)
+		ui.text(flip, curved_bar and "Flip curve" or "Flip")
 		if not spec.target then
 			place_button(layout.straight and curved or straight, shape_column, shape_row)
 		end
-		if curved_bar then
+		if flippable then
 			place_button(flip, shape_column, shape_row + 1)
 		end
 		place_button(orientation, shape_column, shape_row + shape_rows - 1)

@@ -244,7 +244,9 @@ function ra_create_bar(parent, spec)
 	local function apply_layout(straight, horizontal, reversed)
 		straight = spec.target or straight
 		local resize = not layout.width or horizontal ~= layout.horizontal
-		local flip = not straight and reversed ~= layout.reversed
+		-- Flip: curved bars bow the other way; straight vertical bars mirror (numbers on the other side)
+		local flippable = not straight or not horizontal
+		local flip = flippable and reversed ~= layout.reversed
 		layout.reversed = reversed
 		if not resize and straight == layout.straight and not flip then return end
 		layout.straight, layout.horizontal = straight, horizontal
@@ -254,7 +256,7 @@ function ra_create_bar(parent, spec)
 		local center = spec.target and 14 * scale or cross_size / 2
 		cross_offset = center_horizontal and math.floor(center - end_center + 0.5) or 0
 		mirror_stroke = spec.mirrored and not (center_horizontal and straight)
-		if not straight and reversed then mirror_stroke = not mirror_stroke end
+		if flippable and reversed then mirror_stroke = not mirror_stroke end
 		if resize then
 			layout.pad = (horizontal and not spec.anchor and not spec.target) and label_pad or 0
 			layout.width = horizontal and length + 2 * layout.pad or cross_size
