@@ -29,7 +29,7 @@ end
 function status_bar_initialize(kind)
 	spec = assert(specs[kind], "Unknown player status bar")
 	layout = ra_create_bar(root, spec)
-	apply_layout(false, false, false)
+	apply_layout(true, false, false)
 	ui.visible(root, true)
 	ui.place(root, spec.x, spec.anchor and 12 + 176 * full_scale or 5)
 	local restore_position
@@ -43,11 +43,12 @@ function status_bar_initialize(kind)
 
 	local native_restore = placement.restore
 	function placement:restore(reset)
-		apply_layout(not reset and ui.state.read(root, straight_field) == "true",
+		-- Straight unless Curved was chosen
+		apply_layout(reset or ui.state.read(root, straight_field) ~= "false",
 				not reset and ui.state.read(root, horizontal_field) == "true",
 				not reset and ui.state.read(root, reverse_field) == "true")
 		if reset then
-			ui.state.write(root, straight_field, "false", "bool")
+			ui.state.write(root, straight_field, "true", "bool")
 			ui.state.write(root, horizontal_field, "false", "bool")
 			ui.state.write(root, reverse_field, "false", "bool")
 		end
