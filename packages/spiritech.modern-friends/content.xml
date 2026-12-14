@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Friends: the built-in Friends content in the Modern palette, with a flat input box and
+     our flat Add button (modern-common buttons.lua) -->
+<root>
+  <View name="friends" view_layout="vertical" layout_borders="Rect(8,8,8,8)">
+    <TextView value="Add friend" font_size="13" color="A3ADBA" layout_borders="Rect(0,0,0,4)" />
+    <View view_layout="horizontal" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,0,0,8)">
+      <View view_layout="stacked" weight="1" min_size="Point(80,28)" max_size="Point(-1,28)">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <TextInputView name="friend_name" placeholder="Character name" draw_border="false" draw_background="false" font_size="13" color="E8ECF1" max_length="20" min_size="Point(80,28)" max_size="Point(-1,28)" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+      </View>
+      <View name="friend_add_frame" view_layout="stacked" min_size="Point(72,28)" max_size="Point(72,28)" layout_borders="Rect(8,0,0,0)"><View name="friend_add_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="friend_add" label="Add" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(72,28)" max_size="Point(72,28)" /></View>
+    </View>
+    <View name="friend_list" view_layout="vertical" weight="1" />
+  </View>
+</root>

@@ -1,0 +1,7 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <View name="friend_note" view_layout="horizontal" v_alignment="center" layout_borders="Rect(0,0,8,0)">
+    <TextView name="text" value="" color="E8ECF1" font_size="13" v_alignment="center" />
+    <TextButton name="remove" label="×" font_size="13" color="8B95A3" hover_color="FFFFFF" pressed_color="4FB3BF" tooltip="Remove note" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
+  </View>
+</root>

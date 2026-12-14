@@ -1,0 +1,5 @@
+<root>
+  <View view_layout="horizontal">
+    <TextView name="level" weight="1" interactive="false" size_to_text="false" font_size="13" color="E8ECF1" text_alignment="right" layout_borders="Rect(3,0,9,0)" />
+  </View>
+</root>

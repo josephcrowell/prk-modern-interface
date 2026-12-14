@@ -1,0 +1,12 @@
+<!-- Our checkbox: grey square, blue fill when checked (main.lua shows notify_checked or
+     notify_unchecked, as the built-in) -->
+<root>
+  <View view_layout="stacked">
+    <View name="notify" interactive="true" view_layout="stacked" min_size="Point(11,11)" max_size="Point(11,11)" h_alignment="center" v_alignment="center" tooltip="Show this friend's log on and log off messages">
+      <View interactive="false" fill_color="0xFFA3ADBA" />
+      <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+      <View name="notify_unchecked" interactive="false" />
+      <View name="notify_checked" interactive="false" fill_color="0xFF4FB3BF" layout_borders="Rect(3,3,3,3)" />
+    </View>
+  </View>
+</root>

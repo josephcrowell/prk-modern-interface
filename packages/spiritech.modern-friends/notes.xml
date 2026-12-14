@@ -1,0 +1,6 @@
+<root>
+  <View name="notes" view_layout="horizontal">
+    <View name="chips" view_layout="horizontal" />
+    <TextButton name="add_note" label="+" font_size="13" color="A3ADBA" hover_color="FFFFFF" pressed_color="4FB3BF" v_alignment="center" tooltip="Add a note" />
+  </View>
+</root>
