@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <TextView name="tier_label" font_size="11" color="8B95A3" text_alignment="center" size_to_text="false" min_size="Point(41,16)" max_size="Point(41,16)" />
+</root>

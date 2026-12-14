@@ -1,0 +1,10 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One category: a flat row with its count, teal tint when selected; subcategories below -->
+<root>
+  <View name="category_group" view_layout="vertical">
+    <Button name="category_button" view_layout="stacked" flat="true" selection_color="23414A" color="E8ECF1" font_size="12" text_alignment="left" text_padding="8" min_size="Point(150,22)" max_size="Point(150,22)" layout_borders="Rect(0,0,0,2)">
+      <TextView name="category_count" font_size="11" color="8B95A3" text_alignment="right" size_to_text="false" interactive="false" capture_input="false" min_size="Point(70,22)" max_size="Point(70,22)" h_alignment="right" v_alignment="center" layout_borders="Rect(0,0,8,0)" />
+    </Button>
+    <View name="category_subs" view_layout="vertical" />
+  </View>
+</root>

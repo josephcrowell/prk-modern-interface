@@ -1,0 +1,9 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One chain tier: square edge in the tier colour, filled when done -->
+<root>
+  <View name="tier_mark" view_layout="stacked" min_size="Point(11,11)" max_size="Point(11,11)" v_alignment="center">
+    <View name="tier_mark_edge" interactive="false" fill_color="0xFF5E6875" />
+    <View interactive="false" fill_color="0xFF0D1015" layout_borders="Rect(1,1,1,1)" />
+    <View name="tier_mark_fill" interactive="false" visible="false" fill_color="0xFF8FCF9A" layout_borders="Rect(3,3,3,3)" />
+  </View>
+</root>

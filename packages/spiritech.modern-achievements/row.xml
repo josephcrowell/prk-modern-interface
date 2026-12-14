@@ -1,0 +1,31 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One achievement or chain: icon box, name and points, description, tier track, drawn progress
+     bar and status, in the Modern palette -->
+<root>
+  <View name="achievement_row" view_layout="vertical" layout_borders="Rect(6,0,16,0)">
+    <View name="achievement_separator" interactive="false" fill_color="0xFF2A3039" min_size="Point(-1,1)" max_size="Point(-1,1)" layout_borders="Rect(0,4,0,4)" />
+    <View view_layout="horizontal" layout_borders="Rect(0,4,0,4)">
+      <View view_layout="stacked" interactive="false" fill_color="0xFF0D1015" min_size="Point(40,40)" max_size="Point(40,40)" v_alignment="center" layout_borders="Rect(0,0,10,0)">
+        <BitmapView name="achievement_icon" min_size="Point(36,36)" max_size="Point(36,36)" h_alignment="center" v_alignment="center" />
+      </View>
+      <View view_layout="vertical" weight="1" fill_by_weight="true" v_alignment="center">
+        <View view_layout="horizontal" min_size="Point(-1,18)" max_size="Point(-1,18)">
+          <TextView name="achievement_name" font_size="13" color="E8ECF1" weight="1" v_alignment="center" />
+          <TextView name="achievement_reward" font_size="12" color="F0C060" text_alignment="right" size_to_text="false" min_size="Point(64,18)" max_size="Point(64,18)" v_alignment="center" />
+        </View>
+        <TextView name="achievement_description" font_size="12" color="A3ADBA" word_wrap="true" min_size="Point(-1,16)" />
+        <View name="achievement_track" view_layout="vertical" min_size="Point(-1,29)" max_size="Point(-1,29)" layout_borders="Rect(0,6,0,0)">
+          <View name="achievement_track_marks" view_layout="horizontal" min_size="Point(-1,11)" max_size="Point(-1,11)" layout_borders="Rect(15,0,15,0)" />
+          <View name="achievement_track_labels" view_layout="horizontal" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(0,2,0,0)" />
+        </View>
+        <View name="achievement_progress_row" view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)" layout_borders="Rect(0,2,0,0)">
+          <View name="achievement_progress" view_layout="stacked" fill_color="0xFF0D1015" weight="1" min_size="Point(-1,8)" max_size="Point(-1,8)" v_alignment="center">
+            <View name="achievement_progress_fill" interactive="false" fill_color="0xFFF0C060" h_alignment="start" />
+          </View>
+          <TextView name="achievement_count" font_size="12" color="E8ECF1" text_alignment="right" size_to_text="false" min_size="Point(80,18)" max_size="Point(80,18)" v_alignment="center" />
+        </View>
+        <TextView name="achievement_status" font_size="12" color="8FCF9A" min_size="Point(-1,16)" />
+      </View>
+    </View>
+  </View>
+</root>

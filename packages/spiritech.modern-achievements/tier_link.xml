@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <View name="tier_link" view_layout="vertical" weight="1" fill_by_weight="true" min_size="Point(-1,11)" max_size="Point(-1,11)">
+    <View name="tier_line" fill_color="0xFF2A3039" min_size="Point(-1,2)" max_size="Point(-1,2)" v_alignment="center" layout_borders="Rect(0,4,0,0)" />
+  </View>
+</root>

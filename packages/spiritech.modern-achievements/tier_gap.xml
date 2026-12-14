@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <View name="tier_gap" weight="1" fill_by_weight="true" min_size="Point(-1,16)" max_size="Point(-1,16)" />
+</root>

@@ -1,0 +1,7 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One subcategory: an indented flat row with its count, teal tint when selected -->
+<root>
+  <Button name="subcategory_button" view_layout="stacked" flat="true" selection_color="23414A" color="A3ADBA" font_size="11" text_alignment="left" text_padding="8" min_size="Point(138,20)" max_size="Point(138,20)" h_alignment="right" layout_borders="Rect(12,0,0,2)">
+    <TextView name="subcategory_count" font_size="11" color="8B95A3" text_alignment="right" size_to_text="false" interactive="false" capture_input="false" min_size="Point(60,20)" max_size="Point(60,20)" h_alignment="right" v_alignment="center" layout_borders="Rect(0,0,8,0)" />
+  </Button>
+</root>

@@ -1,0 +1,40 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Achievements: the built-in Achievements content in the Modern palette, with a drawn
+     total bar, our checkbox for Hide completed and a flat list panel -->
+<root>
+  <View name="achievements_content" view_layout="vertical" layout_borders="Rect(6,6,6,6)">
+    <View view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)">
+      <TextView name="achievement_points" font_size="13" color="F0C060" weight="1" v_alignment="center" />
+      <TextView name="achievement_unlocked" font_size="12" color="A3ADBA" text_alignment="right" size_to_text="false" min_size="Point(160,20)" max_size="Point(160,20)" v_alignment="center" />
+    </View>
+    <View name="achievement_total_track" view_layout="stacked" fill_color="0xFF1B2028" min_size="Point(-1,10)" max_size="Point(-1,10)" layout_borders="Rect(0,4,0,8)">
+      <View name="achievement_total_fill" interactive="false" fill_color="0xFFF0C060" h_alignment="start" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(-1,24)" max_size="Point(-1,24)" layout_borders="Rect(0,0,0,8)">
+      <View weight="1" fill_by_weight="true" min_size="Point(0,24)" max_size="Point(-1,24)" />
+      <View name="hide_completed" interactive="true" view_layout="horizontal" min_size="Point(118,24)" max_size="Point(118,24)" v_alignment="center" layout_borders="Rect(0,0,8,0)" tooltip="Hide achievements and chains you have finished">
+        <View view_layout="stacked" interactive="false" min_size="Point(11,11)" max_size="Point(11,11)" v_alignment="center" layout_borders="Rect(0,0,6,0)">
+          <View interactive="false" fill_color="0xFFA3ADBA" />
+          <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+          <View name="hide_completed_unchecked" interactive="false" />
+          <View name="hide_completed_checked" interactive="false" fill_color="0xFF4FB3BF" layout_borders="Rect(3,3,3,3)" />
+        </View>
+        <TextView value="Hide completed" interactive="false" font_size="12" color="A3ADBA" v_alignment="center" />
+      </View>
+      <Button name="sort_button" button_style="select" font_size="12" min_size="Point(150,24)" max_size="Point(150,24)" v_alignment="center" tooltip="The order achievements are listed in" />
+    </View>
+    <View view_layout="horizontal">
+      <View view_layout="vertical" min_size="Point(150,-1)" max_size="Point(150,-1)" layout_borders="Rect(0,0,8,0)">
+        <TextView value="Title" font_size="11" color="8B95A3" min_size="Point(-1,16)" max_size="Point(-1,16)" />
+        <Button name="title_button" button_style="select" font_size="12" min_size="Point(150,24)" max_size="Point(150,24)" tooltip="The title shown before your name" layout_borders="Rect(0,0,0,12)" />
+        <View name="category_list" view_layout="vertical" />
+      </View>
+      <View view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(-1,308)" max_size="Point(-1,308)">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <ScrollView name="achievement_scroll" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1" min_size="Point(-1,300)" max_size="Point(-1,300)" layout_borders="Rect(2,4,2,4)">
+          <ScrollViewChild name="achievement_list" view_layout="vertical" h_alignment="left" />
+        </ScrollView>
+      </View>
+    </View>
+  </View>
+</root>
