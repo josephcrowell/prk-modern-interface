@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Tradeskills: the built-in Tradeskill Kit content in the Modern palette, with flat item
+     slots and panels, our flat Clear and Build buttons and our quality slider (main.lua) -->
+<root>
+  <View name="tradeskill_window" view_layout="vertical" weight="1" layout_borders="Rect(6,4,6,6)">
+    <View view_layout="horizontal" min_size="Point(-1,74)" max_size="Point(-1,74)">
+      <View view_layout="vertical" weight="1" min_size="Point(54,74)">
+        <ItemSlotView name="source_slot" slot_gfx="" fill_color="0xFF1B2028" min_size="Point(54,54)" max_size="Point(54,54)" icon_inset="3" icon_fit="center" overlay_inset="1" h_alignment="center" />
+        <TextView name="source_label" value="Source" font_size="12" color="A3ADBA" text_alignment="center" size_to_text="false" min_size="Point(-1,18)" max_size="Point(-1,18)" />
+      </View>
+      <View view_layout="stacked" min_size="Point(20,54)" max_size="Point(20,54)" v_alignment="top">
+        <TextView name="combine_plus" value="+" font_size="16" color="4FB3BF" text_alignment="center" size_to_text="false" min_size="Point(20,18)" max_size="Point(20,18)" h_alignment="center" v_alignment="center" />
+      </View>
+      <View view_layout="vertical" weight="1" min_size="Point(54,74)">
+        <ItemSlotView name="target_slot" slot_gfx="" fill_color="0xFF1B2028" min_size="Point(54,54)" max_size="Point(54,54)" icon_inset="3" icon_fit="center" overlay_inset="1" h_alignment="center" />
+        <TextView name="target_label" value="Target" font_size="12" color="A3ADBA" text_alignment="center" size_to_text="false" min_size="Point(-1,18)" max_size="Point(-1,18)" />
+      </View>
+      <View view_layout="stacked" min_size="Point(20,54)" max_size="Point(20,54)" v_alignment="top">
+        <TextView name="combine_equals" value="=" font_size="16" color="4FB3BF" text_alignment="center" size_to_text="false" min_size="Point(20,18)" max_size="Point(20,18)" h_alignment="center" v_alignment="center" />
+      </View>
+      <View view_layout="vertical" weight="1" min_size="Point(54,74)">
+        <ItemSlotView name="result_slot" slot_gfx="" fill_color="0xFF1B2028" interactive="false" capture_input="true" min_size="Point(54,54)" max_size="Point(54,54)" icon_inset="3" icon_fit="center" overlay_inset="1" h_alignment="center" />
+        <TextView name="result_label" value="Result" font_size="12" color="A3ADBA" text_alignment="center" size_to_text="false" min_size="Point(-1,18)" max_size="Point(-1,18)" />
+      </View>
+      <View view_layout="vertical" min_size="Point(60,54)" max_size="Point(60,54)" layout_borders="Rect(8,0,0,0)" v_alignment="top">
+        <View name="clear_button_frame" view_layout="stacked" min_size="Point(60,22)" max_size="Point(60,22)"><View name="clear_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="clear_button" label="Clear" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,22)" max_size="Point(60,22)" /></View>
+        <View name="build_button_frame" view_layout="stacked" min_size="Point(60,22)" max_size="Point(60,22)" layout_borders="Rect(0,10,0,0)"><View name="build_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="build_button" label="Build" font_size="12" enabled="false" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(60,22)" max_size="Point(60,22)" /></View>
+      </View>
+    </View>
+
+    <View name="quality_row" view_layout="vertical" min_size="Point(-1,35)" max_size="Point(-1,35)" layout_borders="Rect(0,4,0,6)">
+      <View view_layout="horizontal" min_size="Point(-1,18)" max_size="Point(-1,18)">
+        <TextView name="quality_min" font_size="12" color="8B95A3" min_size="Point(56,18)" max_size="Point(56,18)" />
+        <HLayoutSpacer />
+        <TextView name="quality_value" font_size="12" color="E8ECF1" text_alignment="center" size_to_text="false" min_size="Point(56,18)" max_size="Point(56,18)" />
+        <HLayoutSpacer />
+        <TextView name="quality_max" font_size="12" color="8B95A3" text_alignment="right" size_to_text="false" min_size="Point(56,18)" max_size="Point(56,18)" />
+      </View>
+      <View name="quality_slider" view_layout="stacked" capture_input="true" interactive="true" min_size="Point(-1,13)" max_size="Point(-1,13)" layout_borders="Rect(0,4,0,0)" tooltip="Drag to choose the quality level">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <View name="quality_fill" interactive="false" fill_color="0xFF2A6F78" min_size="Point(0,13)" max_size="Point(0,13)" h_alignment="left" />
+        <View name="quality_thumb" interactive="false" fill_color="0xFF4FB3BF" min_size="Point(9,13)" max_size="Point(9,13)" h_alignment="left" />
+      </View>
+    </View>
+
+    <View name="analyzer_sections" view_layout="horizontal" min_size="Point(-1,145)" max_size="Point(-1,145)" layout_borders="Rect(0,6,0,0)">
+      <View name="source_section" view_layout="vertical" weight="1" min_size="Point(100,-1)" layout_borders="Rect(0,0,10,0)">
+        <TextView name="source_analyzer_label" value="Source Analyzer" font_size="12" color="A3ADBA" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(0,0,0,3)" />
+        <View name="source_panel" view_layout="vertical" fill_color="0xFF1B2028" weight="1" min_size="Point(-1,126)">
+          <TextView name="source_analyzer" font_size="12" color="E8ECF1" word_wrap="true" layout_borders="Rect(5,3,5,3)" />
+        </View>
+      </View>
+      <View name="target_section" view_layout="vertical" weight="1" min_size="Point(100,-1)" layout_borders="Rect(0,0,10,0)">
+        <TextView name="target_analyzer_label" value="Target Analyzer" font_size="12" color="A3ADBA" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(0,0,0,3)" />
+        <View name="target_panel" view_layout="vertical" fill_color="0xFF1B2028" weight="1" min_size="Point(-1,126)">
+          <TextView name="target_analyzer" font_size="12" color="E8ECF1" word_wrap="true" layout_borders="Rect(5,3,5,3)" />
+        </View>
+      </View>
+      <View name="result_section" view_layout="vertical" weight="1" min_size="Point(100,-1)">
+        <TextView name="result_analyzer_label" value="Result Analyzer" font_size="12" color="A3ADBA" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(0,0,0,3)" />
+        <View name="result_panel" view_layout="vertical" fill_color="0xFF1B2028" weight="1" min_size="Point(-1,126)">
+          <TextView name="result_analyzer" font_size="12" color="E8ECF1" word_wrap="true" layout_borders="Rect(5,3,5,3)" />
+        </View>
+      </View>
+    </View>
+
+    <TextView name="feedback_label" value="Build Feedback" font_size="12" color="A3ADBA" min_size="Point(-1,16)" max_size="Point(-1,16)" layout_borders="Rect(0,6,0,3)" />
+    <View name="feedback_panel" view_layout="vertical" fill_color="0xFF1B2028" weight="1" min_size="Point(-1,100)">
+      <ScrollView name="build_feedback" view_layout="vertical" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" weight="1" layout_borders="Rect(5,3,2,3)">
+        <TextView name="build_feedback_text" font_size="12" color="E8ECF1" word_wrap="true" />
+      </ScrollView>
+    </View>
+  </View>
+</root>
