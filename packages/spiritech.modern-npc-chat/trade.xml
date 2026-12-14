@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Give items panel beside the dialogue on our panel: flat item slots, flat credits input and
+     our Accept (tick) and Cancel (cross) icons -->
+<root>
+  <View name="npc_chat_trade" visible="false" capture_input="true" view_layout="stacked" min_size="Point(132,-1)" max_size="Point(132,-1)">
+    <View interactive="false" fill_color="0xFF2A3039" />
+    <View interactive="false" fill_color="0xE60D1015" layout_borders="Rect(1,1,1,1)" />
+    <View view_layout="vertical" layout_borders="Rect(2,2,2,2)">
+      <TextView name="give_items" value="Give items" font_size="12" color="A3ADBA" h_alignment="center" layout_borders="Rect(5,4,5,4)" />
+      <View name="trade_slots" view_layout="grid" grid_columns="2" grid_spacing="4" h_alignment="center" layout_borders="Rect(5,0,5,4)" />
+      <TextView value="Give credits" font_size="12" color="A3ADBA" h_alignment="center" layout_borders="Rect(5,4,5,3)" />
+      <View view_layout="stacked" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(5,0,5,4)">
+        <View interactive="false" fill_color="0xFF1B2028" />
+        <TextInputView name="credits" draw_border="false" draw_background="false" value="0" font_size="13" color="E8ECF1" max_length="10" min_size="Point(0,28)" max_size="Point(-1,28)" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+      </View>
+      <View view_layout="horizontal" min_size="Point(-1,34)" max_size="Point(-1,34)">
+        <HLayoutSpacer />
+        <View name="trade_accept_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center">
+          <BitmapView interactive="false" image="package://accept-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="trade_accept" tooltip="Accept" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://accept-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <View name="trade_cancel_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center" layout_borders="Rect(12,0,0,0)">
+          <BitmapView interactive="false" image="package://cancel-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="trade_cancel" tooltip="Cancel" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://cancel-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <HLayoutSpacer />
+      </View>
+    </View>
+  </View>
+</root>

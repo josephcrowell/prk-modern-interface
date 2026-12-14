@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One answer: teal square bullet and text -->
+<root>
+  <View name="npc_chat_answer" interactive="true" view_layout="horizontal" layout_borders="Rect(0,1,0,1)">
+    <View name="bullet" interactive="false" fill_color="0xFF4FB3BF" min_size="Point(6,6)" max_size="Point(6,6)" v_alignment="top" layout_borders="Rect(1,6,6,0)" />
+    <TextView name="text" value="" font_size="13" word_wrap="true" />
+  </View>
+</root>

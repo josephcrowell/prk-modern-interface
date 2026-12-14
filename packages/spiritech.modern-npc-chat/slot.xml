@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One give slot: flat dark cell, as Modern Trade's drop slots -->
+<root>
+  <ItemSlotView name="trade_slot" slot_gfx="" fill_color="0xFF1B2028" min_size="Point(54,54)" max_size="Point(54,54)" icon_inset="3" icon_fit="center" overlay_inset="1" />
+</root>

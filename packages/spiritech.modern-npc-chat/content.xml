@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern NPC Dialogue: transcript over answers, as the built-in, with a flat divider; the
+     Describe, Info, Give and Shop along the bottom of the window as our icons
+     (icons/spiritech.modern-npc-chat/): the normal image under a Button holding the hover image,
+     invisible (alpha 0) until the client makes it active on hover, as the Control Center minibar -->
+
+<root>
+  <View name="npc_chat" view_layout="horizontal" weight="1">
+    <View name="conversation" view_layout="vertical" weight="1">
+      <View view_layout="vertical" weight="2" fill_by_weight="true" layout_borders="Rect(2,2,2,0)">
+        <ScrollView name="transcript" view_layout="vertical" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" weight="1" layout_borders="Rect(5,3,5,3)" />
+      </View>
+      <View name="separator" interactive="false" fill_color="0xFF2A3039" min_size="Point(-1,1)" max_size="Point(-1,1)" layout_borders="Rect(7,4,7,4)" />
+      <View view_layout="vertical" weight="1" fill_by_weight="true" layout_borders="Rect(2,0,2,2)">
+        <ScrollView name="responses" view_layout="vertical" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" weight="1" layout_borders="Rect(5,3,5,3)">
+          <TextView name="trade_prompt" visible="false" value="" font_size="13" word_wrap="true" />
+        </ScrollView>
+      </View>
+      <View name="npc_chat_buttons" view_layout="horizontal" min_size="Point(-1,38)" max_size="Point(-1,38)" layout_borders="Rect(6,0,6,4)">
+        <View name="describe_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center">
+          <BitmapView interactive="false" image="package://describe-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="describe" tooltip="Describe" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://describe-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <View name="info_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center" layout_borders="Rect(6,0,0,0)">
+          <BitmapView interactive="false" image="package://info-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="info" tooltip="Info" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://info-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <View name="give_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center" layout_borders="Rect(6,0,0,0)">
+          <BitmapView interactive="false" image="package://give-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="give" tooltip="Give items" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://give-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <View name="shop_slot" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)" v_alignment="center" layout_borders="Rect(6,0,0,0)">
+          <BitmapView interactive="false" image="package://shop-normal.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          <Button name="shop" tooltip="Shop" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" view_layout="stacked" min_size="Point(30,30)" max_size="Point(30,30)">
+            <BitmapView interactive="false" image="package://shop-hover.png" min_size="Point(30,30)" max_size="Point(30,30)" />
+          </Button>
+        </View>
+        <HLayoutSpacer />
+      </View>
+    </View>
+  </View>
+</root>
