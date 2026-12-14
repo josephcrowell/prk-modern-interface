@@ -1,0 +1,5 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One reference item: flat dark cell, as Modern Trade's slots, with the game's reference label -->
+<root>
+  <ItemSlotView name="knowledge_slot" slot_gfx="" fill_color="0xFF1B2028" min_size="Point(54,54)" max_size="Point(54,54)" icon_inset="3" icon_fit="center" overlay_inset="3" overlay_anchor="bottom_left" />
+</root>

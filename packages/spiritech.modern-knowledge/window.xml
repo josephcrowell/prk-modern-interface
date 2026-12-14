@@ -1,0 +1,8 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <View name="knowledge_content" view_layout="stacked" h_alignment="center" v_alignment="center">
+    <ScrollView name="knowledge_scroll" capture_input="true" v_scrollbar_mode="auto" h_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1" weight="1">
+      <ScrollViewChild name="knowledge_grid" view_layout="grid" grid_columns="128" min_columns="1" grid_spacing="4" h_alignment="center" layout_borders="Rect(0,4,0,0)" />
+    </ScrollView>
+  </View>
+</root>
