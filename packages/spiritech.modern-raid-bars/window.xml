@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One raid member (as the built-in RaidBar, 204 wide): profession, then a flat health bar with
+     name and missing health over a thin nano bar, on our panel, as the Modern Team rows -->
+<root>
+  <View name="raid_bar_window" capture_input="true" composite_layer="true" view_layout="stacked" min_size="Point(204,36)" max_size="Point(204,36)">
+    <View interactive="false" fill_color="0xFF2A3039" />
+    <View interactive="false" fill_color="0xE60D1015" layout_borders="Rect(1,1,1,1)" />
+    <View view_layout="horizontal" interactive="false" layout_borders="Rect(5,4,5,4)">
+      <ItemSlotView name="profession" slot_gfx="" interactive="false" min_size="Point(22,22)" max_size="Point(22,22)" icon_fit="center" icon_inset="1" v_alignment="center" />
+      <View view_layout="vertical" weight="1" interactive="false" layout_borders="Rect(4,0,0,0)">
+        <View name="health_bar" view_layout="stacked" min_size="Point(-1,20)" max_size="Point(-1,20)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <View name="health_fill" interactive="false" fill_color="0xFF3E8A58" h_alignment="start" />
+          <View view_layout="horizontal" interactive="false" layout_borders="Rect(5,0,5,0)">
+            <TextView name="member_name" font_size="12" color="E8ECF1" weight="1" size_to_text="false" min_size="Point(0,20)" max_size="Point(-1,20)" v_alignment="center" interactive="false" />
+            <TextView name="health_missing" font_size="11" color="E8ECF1" text_alignment="right" min_size="Point(48,-1)" max_size="Point(48,-1)" v_alignment="center" interactive="false" />
+          </View>
+        </View>
+        <View name="nano_bar" view_layout="stacked" min_size="Point(-1,6)" max_size="Point(-1,6)" layout_borders="Rect(0,2,0,0)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <View name="nano_fill" interactive="false" fill_color="0xFF2A62A8" h_alignment="start" />
+        </View>
+      </View>
+    </View>
+  </View>
+</root>

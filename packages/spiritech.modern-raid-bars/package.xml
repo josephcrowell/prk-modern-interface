@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="spiritech.modern-raid-bars" name="Modern Raid Bars" version="1.4.0" apiVersion="0.2.0">
+  <Provides role="prk.raid-bars" />
+  <Requires package="spiritech.modern-common" />
+  <Options category="interface" section="raid">
+    <Toggle key="lock-bars" label="Lock raid bar positions" scope="character" default="false" hint="Raid bars can't be dragged." />
+  </Options>
+  <Script src="main.lua" />
+</Package>
