@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colour picker under a channel: field, preview, hex and our flat Default button -->
+<root>
+  <View name="chat_config_picker" view_layout="vertical" min_size="Point(-1,136)" max_size="Point(-1,136)" layout_borders="Rect(27,2,8,6)">
+    <ColorPickerView name="picker_field" min_size="Point(0,96)" max_size="Point(-1,96)" />
+    <View view_layout="horizontal" min_size="Point(-1,24)" max_size="Point(-1,24)" layout_borders="Rect(0,8,0,0)">
+      <View view_layout="stacked" fill_color="0xFF2A3039" min_size="Point(20,20)" max_size="Point(20,20)" v_alignment="center" layout_borders="Rect(0,0,8,0)">
+        <View name="picker_preview" min_size="Point(18,18)" max_size="Point(18,18)" h_alignment="center" v_alignment="center" />
+      </View>
+      <TextView name="picker_hex" font_size="12" color="E8ECF1" weight="1" fill_by_weight="true" min_size="Point(0,24)" max_size="Point(-1,24)" />
+      <View name="picker_default_frame" view_layout="stacked" min_size="Point(64,24)" max_size="Point(64,24)"><View name="picker_default_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="picker_default" label="Default" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(64,24)" max_size="Point(64,24)" tooltip="Use the channel's own color" /></View>
+    </View>
+  </View>
+</root>

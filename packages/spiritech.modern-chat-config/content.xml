@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Chat Config: the built-in chat configuration content in the Modern palette, with flat
+     list panels and our flat buttons (modern-common buttons.lua) -->
+<root>
+  <View name="chat_config_content" view_layout="vertical" weight="1" layout_borders="Rect(8,8,8,8)">
+    <View view_layout="horizontal" weight="1" fill_by_weight="true" min_size="Point(0,0)">
+      <View view_layout="vertical" min_size="Point(128,0)" max_size="Point(128,-1)" layout_borders="Rect(0,0,12,0)">
+        <TextView value="Chat windows" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <View view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,0)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <ScrollView name="chat_config_window_scroll" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="8" min_size="Point(0,0)" layout_borders="Rect(4,4,4,4)">
+            <ScrollViewChild name="chat_config_windows" view_layout="vertical" />
+          </ScrollView>
+        </View>
+        <View name="chat_config_open_frame" view_layout="stacked" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,8,0,0)"><View name="chat_config_open_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="chat_config_open" label="Open Window" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(-1,28)" max_size="Point(-1,28)" tooltip="Open or close the selected chat window" /></View>
+      </View>
+      <View view_layout="vertical" weight="1" fill_by_weight="true" min_size="Point(0,0)">
+        <TextView value="Chat channels" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <View view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,0)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <ScrollView name="chat_config_channel_scroll" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="8" min_size="Point(0,0)" layout_borders="Rect(4,4,4,4)">
+            <ScrollViewChild name="chat_config_channels" view_layout="vertical" />
+          </ScrollView>
+        </View>
+        <Button name="chat_config_hide_other" enabled="false" flat="true" color="5E6875" font_size="12" text_alignment="left" text_padding="4" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,4,0,0)" tooltip="Not implemented" />
+        <View view_layout="horizontal" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,8,0,0)">
+          <View name="chat_config_new_frame" view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,28)" max_size="Point(-1,28)" layout_borders="Rect(0,0,8,0)"><View name="chat_config_new_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="chat_config_new" label="New Window" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(0,28)" max_size="Point(-1,28)" /></View>
+          <View name="chat_config_clone_frame" view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,28)" max_size="Point(-1,28)"><View name="chat_config_clone_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="chat_config_clone" label="Clone Window" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(0,28)" max_size="Point(-1,28)" /></View>
+        </View>
+        <View view_layout="horizontal" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,8,0,0)">
+          <View name="chat_config_rename_frame" view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,28)" max_size="Point(-1,28)" layout_borders="Rect(0,0,8,0)"><View name="chat_config_rename_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="chat_config_rename" label="Rename Window" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(0,28)" max_size="Point(-1,28)" /></View>
+          <View name="chat_config_remove_frame" view_layout="stacked" weight="1" fill_by_weight="true" min_size="Point(0,28)" max_size="Point(-1,28)"><View name="chat_config_remove_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="chat_config_remove" label="Remove Window" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(0,28)" max_size="Point(-1,28)" /></View>
+        </View>
+      </View>
+    </View>
+  </View>
+</root>

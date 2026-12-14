@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A chat window or a channel section heading: flat row, teal tint when selected -->
+<root>
+  <Button name="chat_config_row" flat="true" selection_color="23414A" color="E8ECF1" font_size="13" text_alignment="left" text_padding="4" min_size="Point(-1,28)" max_size="Point(-1,28)" />
+</root>
