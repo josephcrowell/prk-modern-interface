@@ -26,7 +26,6 @@ local content = ui.load("content.xml")
 local grid = ui.find(content, "mission_grid")
 local grid_scroll = ui.find(content, "mission_grid_scroll")
 local list = ui.find(content, "mission_list")
-local cover = ui.find(content, "mission_cover")
 local empty = ui.find(content, "mission_empty")
 local measure = ui.find(content, "mission_measure")
 local bar_layer = ui.find(content, "mission_bars")
@@ -147,6 +146,7 @@ local mission_table = Table.create({
 	selected = function(entry) return entry.selected end,
 })
 ui.visible(ui.find(mission_table.root, "table_header_scroll"), false)
+ui.scrollbar_mode(ui.find(mission_table.root, "table_scroll"), "auto")
 mission_table.sort = ""
 
 local cells = Grid.cells({
@@ -232,8 +232,8 @@ local function layout(window, width, height)
 		width = math.max(200, math.min(700, width))
 		window:fit_title(width, true)
 		local inner = width - Window.CONTENT_SIDES
-		row_width = inner - 14
-		mission_table.preferred_widths[2] = math.max(60, inner - 14 - 2 * mission_table.style.gap - ICON - ICON_LEFT)
+		row_width = inner
+		mission_table.preferred_widths[2] = math.max(60, inner - 2 * mission_table.style.gap - ICON - ICON_LEFT)
 		name_width = mission_table.preferred_widths[2]
 		fitted = {}
 		mission_table:set_width(inner)
@@ -258,7 +258,6 @@ local function set_mode(value)
 	mission_table:clear()
 	ui.visible(grid_scroll, mode == "grid")
 	ui.visible(list, mode == "list")
-	ui.visible(cover, mode == "list")
 	ui.menu.checked(frame.icon, 1, mode == "list")
 	ui.preference.write("listview_config.listview_mode", tostring(mode == "list"), "bool")
 	ui.publish("view_mode", mode)
@@ -297,7 +296,6 @@ local function ensure()
 	})
 	ui.visible(grid_scroll, mode == "grid")
 	ui.visible(list, mode == "list")
-	ui.visible(cover, mode == "list")
 	ui.publish("view_mode", mode)
 	ui.settings.on_change(function() populate() end)
 	-- Info saves briefs from another VM: look for new ones about once a second
