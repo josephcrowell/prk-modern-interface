@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chat, floating combat text and the sneak indicator in one package so chat can hand tells,
+     your name, sneaking and detection to the other roles (main.lua). Select this package for
+     "Chat", "Floating combat text" and "Sneak indicator" in Options → Interface & HUD → UI
+     packages. -->
+<Package id="mui.modern-chat" name="Modern Chat" version="2.0.0" apiVersion="0.2.0">
+  <Provides role="prk.chat" />
+  <Provides role="prk.floating-combat-text" />
+  <Provides role="prk.sneak-indicator" />
+  <Requires package="mui.modern-common" />
+  <Options category="interface" id="modern-chat" label="Modern Chat" description="Settings for the Modern Chat package.">
+    <Toggle key="show-strip" label="XP and credits per hour" scope="machine" default="true" hint="The XP strip at the top left. Off hides it. On shows it again, including after the x." />
+    <Toggle key="show-alerts" label="Name and tell alerts" scope="machine" default="true" hint="The banner when someone says your name or sends a tell." />
+  </Options>
+  <Options category="combat" section="floating-combat-text">
+    <Slider key="text-size" label="Combat text size" scope="machine" default="16" hint="Logical pixels up close." min="8" max="64" steps="56" unit=" px" />
+    <Toggle key="merge-hits" label="Merge quick hits" scope="machine" default="true" hint="Hits landing on one target within half a second add up: 2,340 x5." />
+    <Toggle key="big-hits" label="Pop big hits" scope="machine" default="true" hint="Criticals and hits near your best of the session start big, in gold." />
+  </Options>
+  <Script src="presentation.lua" />
+  <Script src="sniff.lua" />
+  <Script src="alert.lua" />
+  <Script src="ledger.lua" />
+  <Script src="strip.lua" />
+  <Script src="fct.lua" />
+  <Script src="sneak.lua" />
+  <Script src="main.lua" />
+</Package>

@@ -1,0 +1,29 @@
+<?xml version="1.0" standalone="yes"?>
+<!--
+  Minimize, maximize and close for a window docked in the rollup panel, in place of Core's
+  rollup.xml buttons (theme.lua). As in window.xml: the normal image at the bottom, the Button
+  on top holds the hover image and is invisible (alpha 0) until the client makes it active.
+  theme.lua shows / hides the slots.
+-->
+<root>
+  <View name="dock_buttons" view_layout="horizontal" v_alignment="center">
+    <View name="dock_collapse_slot" view_layout="stacked" min_size="Point(15,15)" max_size="Point(15,15)" v_alignment="center" layout_borders="Rect(2,2,0,2)">
+      <BitmapView interactive="false" image="library://mui.modern-common/collapse-normal.png" min_size="Point(15,15)" max_size="Point(15,15)" />
+      <Button name="dock_collapse" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" min_size="Point(15,15)" max_size="Point(15,15)" view_layout="stacked" tooltip="Minimize">
+        <BitmapView interactive="false" image="library://mui.modern-common/collapse-hover.png" min_size="Point(15,15)" max_size="Point(15,15)" h_alignment="center" v_alignment="center" />
+      </Button>
+    </View>
+    <View name="dock_expand_slot" view_layout="stacked" visible="false" min_size="Point(15,15)" max_size="Point(15,15)" v_alignment="center" layout_borders="Rect(2,2,0,2)">
+      <BitmapView interactive="false" image="library://mui.modern-common/expand-normal.png" min_size="Point(15,15)" max_size="Point(15,15)" />
+      <Button name="dock_expand" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" min_size="Point(15,15)" max_size="Point(15,15)" view_layout="stacked" tooltip="Maximize">
+        <BitmapView interactive="false" image="library://mui.modern-common/expand-hover.png" min_size="Point(15,15)" max_size="Point(15,15)" h_alignment="center" v_alignment="center" />
+      </Button>
+    </View>
+    <View name="dock_close_slot" view_layout="stacked" min_size="Point(15,15)" max_size="Point(15,15)" v_alignment="center" layout_borders="Rect(2,2,2,2)">
+      <BitmapView interactive="false" image="library://mui.modern-common/close-normal.png" min_size="Point(15,15)" max_size="Point(15,15)" />
+      <Button name="dock_close" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" min_size="Point(15,15)" max_size="Point(15,15)" view_layout="stacked" tooltip="Close">
+        <BitmapView interactive="false" image="library://mui.modern-common/close-hover.png" min_size="Point(15,15)" max_size="Point(15,15)" h_alignment="center" v_alignment="center" />
+      </Button>
+    </View>
+  </View>
+</root>

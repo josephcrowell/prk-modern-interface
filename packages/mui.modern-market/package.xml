@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.modern-market" name="Modern Market (GMI)" version="2.0.0" apiVersion="0.2.0">
+  <Provides role="prk.market" />
+  <Requires package="mui.modern-common" />
+  <Script src="buttons.lua" />
+  <Script src="filters.lua" />
+  <Script src="research.lua" />
+  <Script src="main.lua" />
+  <InteractionScript src="interaction.lua" />
+</Package>

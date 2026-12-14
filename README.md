@@ -139,7 +139,7 @@ windows now work with those changes and offer the same built-in features:
 - **Notum Dovvetech** (WTFPL). Features adapted from it are marked above; see the
   `LICENSE-notum-dovvetech` files.
 - **Ra Curved Bars** by zooraw (MIT). The status bar shapes, menu and snapping are adapted from
-  it; see `packages/spiritech.modern-status-bars/LICENSE-ra-curved-bars`.
+  it; see `packages/mui.modern-status-bars/LICENSE-ra-curved-bars`.
 
 ## Licence
 

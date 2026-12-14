@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Package id="spiritech.modern-trade" name="Modern Trade" version="2.0.0" apiVersion="0.2.0">
-  <Provides role="prk.trade" />
-  <Requires package="spiritech.modern-common" />
-  <Script src="main.lua" />
-  <InteractionScript src="interaction.lua" />
-</Package>

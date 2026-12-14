@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.combat-log" name="Combat Log" version="2.0.0" apiVersion="0.2.0">
+  <Requires package="mui.modern-common" />
+  <View id="log" name="Combat Log" />
+  <Script src="main.lua" />
+</Package>

@@ -1,6 +1,6 @@
 .claude/
 dist/
-packages/spiritech.modern-compass/assets/
-packages/spiritech.modern-common/assets/
-packages/spiritech.modern-control-center/assets/
-packages/spiritech.modern-npc-chat/assets/
+packages/mui.modern-compass/assets/
+packages/mui.modern-common/assets/
+packages/mui.modern-control-center/assets/
+packages/mui.modern-npc-chat/assets/

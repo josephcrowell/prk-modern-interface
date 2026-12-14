@@ -1,4 +1,0 @@
-<Package id="spiritech.modern-common" name="Modern UI (shared)" version="2.0.0" apiVersion="0.2.0">
-  <Assets root="assets" />
-  <Modules root="lua" />
-</Package>

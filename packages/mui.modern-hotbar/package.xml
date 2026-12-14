@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.modern-hotbar" name="Modern Hotbar" version="2.0.0" apiVersion="0.2.0">
+  <Provides role="prk.hotbar" />
+  <Requires package="mui.modern-common" />
+  <Options category="interface" section="shortcut-bars">
+    <Slider key="count" label="Number of shortcut bars" scope="character" default="1" hint="Hidden bars keep their shortcuts and macros." min="1" max="10" steps="9" />
+    <Toggle key="add-new-nanos" label="Add newly learned nanos" scope="machine" default="true" hint="Places each uploaded nano on the selected shortcut bar." />
+  </Options>
+  <Script src="main.lua" />
+  <InteractionScript src="interaction.lua" />
+</Package>

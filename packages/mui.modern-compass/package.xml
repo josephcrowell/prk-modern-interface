@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.modern-compass" name="Modern Compass" version="2.0.0" apiVersion="0.2.0">
+  <Provides role="prk.compass" />
+  <Requires package="mui.modern-common" />
+  <Assets root="assets" />
+  <Script src="main.lua" />
+</Package>
