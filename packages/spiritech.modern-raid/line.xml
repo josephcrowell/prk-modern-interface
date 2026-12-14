@@ -1,0 +1,18 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One member line: number, profession, level, name. A teal edge and tint mark the selected
+     member, as the Modern Team rows. -->
+<root>
+  <View name="raid_line" view_layout="vertical" capture_input="true" interactive="true">
+    <View view_layout="stacked" min_size="Point(-1,22)" max_size="Point(-1,22)">
+      <View name="highlight" visible="false" interactive="false" fill_color="0x1F4FB3BF" />
+      <View name="highlight_edge" visible="false" interactive="false" fill_color="0xFF4FB3BF" h_alignment="start" min_size="Point(3,-1)" max_size="Point(3,-1)" />
+      <View view_layout="horizontal">
+        <TextView name="number" font_size="11" color="8B95A3" min_size="Point(22,-1)" max_size="Point(22,-1)" v_alignment="center" layout_borders="Rect(6,0,0,0)" />
+        <ItemSlotView name="profession" slot_gfx="" min_size="Point(18,18)" max_size="Point(18,18)" icon_fit="center" icon_inset="1" v_alignment="center" />
+        <TextView name="level" font_size="11" color="8B95A3" text_alignment="right" min_size="Point(28,-1)" max_size="Point(28,-1)" v_alignment="center" layout_borders="Rect(0,0,6,0)" />
+        <TextView name="member_name" font_size="12" color="E8ECF1" weight="1" v_alignment="center" />
+      </View>
+    </View>
+    <View name="splitter" interactive="false" fill_color="0xFF2A3039" min_size="Point(-1,1)" max_size="Point(-1,1)" />
+  </View>
+</root>

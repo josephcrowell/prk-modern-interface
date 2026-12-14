@@ -1,0 +1,13 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Raid: the built-in Raid content with our flat Convert To Raid and Raid Locks buttons
+     (modern-common buttons.lua) -->
+<root>
+  <View name="raid_content" view_layout="vertical" layout_borders="Rect(0,0,0,5)">
+    <View view_layout="horizontal" min_size="Point(-1,24)" max_size="Point(-1,24)" layout_borders="Rect(5,5,5,0)">
+      <HLayoutSpacer />
+      <View name="convert_button_frame" view_layout="stacked" min_size="Point(124,24)" max_size="Point(124,24)"><View name="convert_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="convert_button" label="Convert To Raid" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(124,24)" max_size="Point(124,24)" tooltip="Turn your team into a raid" /></View>
+      <View name="locks_button_frame" view_layout="stacked" min_size="Point(96,24)" max_size="Point(96,24)" layout_borders="Rect(6,0,0,0)"><View name="locks_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="locks_button" label="Raid Locks" font_size="12" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(96,24)" max_size="Point(96,24)" tooltip="List the raids you are locked to" /></View>
+    </View>
+    <View name="raid_rows" view_layout="vertical" />
+  </View>
+</root>

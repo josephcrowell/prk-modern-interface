@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+<root>
+  <View name="raid_row" view_layout="horizontal" />
+</root>
