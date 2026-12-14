@@ -1,0 +1,39 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- Modern Team Search: the built-in Looking for Team content in the Modern palette, with our flat
+     buttons (modern-common buttons.lua) and a flat description box; the dropdowns stay native -->
+<root>
+  <View name="team_search_content" view_layout="vertical" weight="1" layout_borders="Rect(8,8,8,8)">
+    <View view_layout="horizontal" min_size="Point(-1,50)" max_size="Point(-1,50)" layout_borders="Rect(0,0,0,12)">
+      <View view_layout="vertical" min_size="Point(96,-1)" max_size="Point(96,-1)" layout_borders="Rect(0,0,8,0)">
+        <TextView value="Side" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <Button name="side_button" button_style="select" font_size="13" min_size="Point(-1,28)" max_size="Point(-1,28)" tooltip="Side to search for" />
+      </View>
+      <View view_layout="vertical" min_size="Point(128,-1)" max_size="Point(128,-1)" layout_borders="Rect(0,0,8,0)">
+        <TextView value="Location" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <Button name="location_button" button_style="select" font_size="13" min_size="Point(-1,28)" max_size="Point(-1,28)" tooltip="Where to search" />
+      </View>
+      <View view_layout="vertical" min_size="Point(148,-1)" max_size="Point(148,-1)" layout_borders="Rect(0,0,8,0)">
+        <TextView value="Profession" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <Button name="profession_button" button_style="select" font_size="13" min_size="Point(-1,28)" max_size="Point(-1,28)" tooltip="Profession to search for" />
+      </View>
+      <View name="search_button_frame" view_layout="stacked" min_size="Point(104,28)" max_size="Point(104,28)" v_alignment="bottom"><View name="search_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="search_button" label="Search" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(104,28)" max_size="Point(104,28)" tooltip="Find characters looking for a team" /></View>
+      <HLayoutSpacer />
+    </View>
+    <View name="seeker_list" view_layout="vertical" weight="1" />
+    <View view_layout="horizontal" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(0,8,0,0)">
+      <View name="invite_button_frame" view_layout="stacked" min_size="Point(120,28)" max_size="Point(120,28)"><View name="invite_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="invite_button" label="Invite to team" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(120,28)" max_size="Point(120,28)" tooltip="Invite the chosen character into your team" /></View>
+      <View name="tell_button_frame" view_layout="stacked" min_size="Point(96,28)" max_size="Point(96,28)" layout_borders="Rect(8,0,0,0)"><View name="tell_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="tell_button" label="Send tell" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(96,28)" max_size="Point(96,28)" tooltip="Send the chosen character a tell" /></View>
+      <HLayoutSpacer />
+    </View>
+    <View view_layout="horizontal" min_size="Point(-1,50)" max_size="Point(-1,50)" layout_borders="Rect(0,8,0,0)">
+      <View name="listing_button_frame" view_layout="stacked" min_size="Point(140,28)" max_size="Point(140,28)" v_alignment="bottom" layout_borders="Rect(0,0,12,0)"><View name="listing_button_edge" interactive="false" fill_color="0xFFA3ADBA" /><View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" /><Button name="listing_button" label="Looking for team" font_size="13" color="A3ADBA" flat="true" draw_highlight="false" text_alignment="center" min_size="Point(140,28)" max_size="Point(140,28)" tooltip="List yourself as looking for a team" /></View>
+      <View view_layout="vertical" weight="1">
+        <TextView value="Personal description" font_size="13" color="A3ADBA" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,0,4)" />
+        <View view_layout="stacked" min_size="Point(-1,28)" max_size="Point(-1,28)">
+          <View interactive="false" fill_color="0xFF1B2028" />
+          <TextInputView name="description" draw_border="false" draw_background="false" font_size="13" color="E8ECF1" max_length="255" min_size="Point(-1,28)" max_size="Point(-1,28)" v_alignment="center" layout_borders="Rect(6,0,2,0)" />
+        </View>
+      </View>
+    </View>
+  </View>
+</root>
