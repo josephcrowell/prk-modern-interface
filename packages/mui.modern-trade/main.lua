@@ -92,6 +92,7 @@ local ours = section("our", { { "game.trade.remove", "left" }, { "game.trade.rem
 -- as on the stock window's spare grid cells (empty, unbound cells = drop targets).
 local DROP, DROP_CELL = 42, 38 -- strip height; cell + spacing
 local drop_grid = find("our_slots")
+local drop_backdrop = find("our_backdrop")
 local drop_cells = ui.require("core.icon_grid").cells({
 	host = drop_grid,
 	template = "drop_slot.xml",
@@ -104,6 +105,18 @@ local function size_drop(width)
 	drop_count = count
 	ui.grid_columns(drop_grid, count)
 	drop_cells:show({}, count)
+	-- One square per drop slot under the slots (same columns).
+	local have = ui.child_count(drop_backdrop)
+	while have < count do
+		local loaded = ui.load("backdrop_cell.xml")
+		ui.add(drop_backdrop, ui.find(loaded, "backdrop_cell") or loaded)
+		have = have + 1
+	end
+	while have > count do
+		ui.destroy(ui.child(drop_backdrop, have))
+		have = have - 1
+	end
+	ui.grid_columns(drop_backdrop, count)
 end
 local SECTIONS = { shop, partner, ours }
 

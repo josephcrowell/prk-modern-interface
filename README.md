@@ -100,6 +100,14 @@ Health, Nano, Experience and Alien Experience bars, adapted from Ra Curved Bars:
   expiry warnings, then the nanos on your target. Your own nanos on the target are timed rows;
   other people's are one row of icons.
 
+## Inventory
+
+- In grid mode, every slot of the inventory, bags, bank and loot windows is a square, as in
+  Wear, so empty slots are easy to see, in any sort order. The trade window's drop strip and
+  the NPC Give items panel get the same squares.
+- Drop an item anywhere in a container's grid to put it in that container's first free slot,
+  not only on another item.
+
 ## Nano programs
 
 - A **Favorites** tab, and Add to list and Remove from list buttons in the details panel, saved

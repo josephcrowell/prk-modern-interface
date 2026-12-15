@@ -7,7 +7,11 @@
     <View interactive="false" fill_color="0xE60D1015" layout_borders="Rect(1,1,1,1)" />
     <View view_layout="vertical" layout_borders="Rect(2,2,2,2)">
       <TextView name="give_items" value="Give items" font_size="12" color="A3ADBA" h_alignment="center" layout_borders="Rect(5,4,5,4)" />
-      <View name="trade_slots" view_layout="grid" grid_columns="2" grid_spacing="4" h_alignment="center" layout_borders="Rect(5,0,5,4)" />
+      <!-- Wear-style squares (main.lua, one per slot) under the item slots, which draw no fill. -->
+      <View name="trade_layers" view_layout="stacked" h_alignment="center" layout_borders="Rect(5,0,5,4)">
+        <View name="trade_backdrop" interactive="false" view_layout="grid" grid_columns="2" grid_spacing="4" h_alignment="center" v_alignment="top" />
+        <View name="trade_slots" view_layout="grid" grid_columns="2" grid_spacing="4" h_alignment="center" v_alignment="top" />
+      </View>
       <TextView value="Give credits" font_size="12" color="A3ADBA" h_alignment="center" layout_borders="Rect(5,4,5,3)" />
       <View view_layout="stacked" min_size="Point(-1,28)" max_size="Point(-1,28)" layout_borders="Rect(5,0,5,4)">
         <View interactive="false" fill_color="0xFF1B2028" />

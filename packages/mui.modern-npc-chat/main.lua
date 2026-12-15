@@ -12,6 +12,7 @@ local prompt = ui.find(content, "trade_prompt")
 local buttons = ui.find(content, "npc_chat_buttons")
 local trade = ui.load("trade.xml")
 local slots = ui.find(trade, "trade_slots")
+local slot_backdrop = ui.find(trade, "trade_backdrop")
 local give = ui.find(buttons, "give")
 local shop = ui.find(buttons, "shop")
 local give_slot, shop_slot = ui.find(buttons, "give_slot"), ui.find(buttons, "shop_slot")
@@ -167,6 +168,20 @@ function npc_chat_apply(state, lines, entries, items, lines_changed)
 	ui.grid_columns(slots, columns)
 	ui.size(slots, columns * slot_size + (columns - 1) * slot_gap, -1)
 	cells:show(state.trading and items or {}, state.trading and state.slots or 0)
+	-- One square per Give slot under the slots (same columns and width).
+	local squares = state.trading and state.slots or 0
+	local have = ui.child_count(slot_backdrop)
+	while have < squares do
+		local loaded = ui.load("backdrop_cell.xml")
+		ui.add(slot_backdrop, ui.find(loaded, "backdrop_cell") or loaded)
+		have = have + 1
+	end
+	while have > squares do
+		ui.destroy(ui.child(slot_backdrop, have))
+		have = have - 1
+	end
+	ui.grid_columns(slot_backdrop, columns)
+	ui.size(slot_backdrop, columns * slot_size + (columns - 1) * slot_gap, -1)
 	action(accept, "game.npc_chat.accept", state.trade_token)
 	action(cancel, "game.npc_chat.cancel", state.trade_token)
 	ui.enabled(accept, state.trading)

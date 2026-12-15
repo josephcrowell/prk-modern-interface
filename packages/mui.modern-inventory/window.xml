@@ -24,12 +24,19 @@
       <TextView name="organizer_measure" interactive="false" visible="false" value="" font_size="12" />
     </View>
     <View name="inventory_root" view_layout="stacked" weight="1">
-      <ScrollView name="inventory_content" capture_input="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1">
-        <ScrollViewChild name="inventory_grid" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" layout_borders="Rect(0,4,0,0)" />
+      <ScrollView name="inventory_content" capture_input="true" interactive="true" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1">
+        <!-- Grid mode: a backdrop of Wear-style squares (one per slot, main.lua) under the item slots. -->
+        <ScrollViewChild name="inventory_layers" view_layout="stacked" h_alignment="center" layout_borders="Rect(0,4,0,0)">
+          <View name="inventory_backdrop" interactive="false" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" v_alignment="top" />
+          <View name="inventory_grid" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" v_alignment="top" />
+        </ScrollViewChild>
       </ScrollView>
       <!-- Filtered / sorted / category views (display only; same items, same native handling). -->
-      <ScrollView name="filtered_content" capture_input="true" visible="false" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1">
-        <ScrollViewChild name="filtered_grid" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" layout_borders="Rect(0,4,0,0)" />
+      <ScrollView name="filtered_content" capture_input="true" interactive="true" visible="false" v_scrollbar_mode="auto" scrollbar_width="11" scrollbar_right_inset="1" scrollbar_arrow_gap="1">
+        <ScrollViewChild name="filtered_layers" view_layout="stacked" h_alignment="center" layout_borders="Rect(0,4,0,0)">
+          <View name="filtered_backdrop" interactive="false" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" v_alignment="top" />
+          <View name="filtered_grid" view_layout="grid" grid_columns="1" min_columns="1" grid_spacing="2" h_alignment="center" v_alignment="top" />
+        </ScrollViewChild>
       </ScrollView>
       <View name="inventory_list" view_layout="vertical" visible="false" />
       <!-- Bank groups (list mode): named sections that fold; see groups.lua. -->

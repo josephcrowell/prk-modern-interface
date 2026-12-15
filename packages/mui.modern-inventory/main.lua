@@ -12,6 +12,7 @@ local Table = ui.require("core.table")
 local content = ui.load("window.xml")
 local grid = ui.find(content, "inventory_grid")
 local grid_scroll = ui.find(content, "inventory_content")
+local backdrop = ui.find(content, "inventory_backdrop")
 local list_host = ui.find(content, "inventory_list")
 local search_query = ui.find(content, "search_query")
 local FOOTER_HEIGHT = 26
@@ -218,6 +219,24 @@ reconcile = function()
 	end
 end
 local sizing = Grid.create(CELL, SPACING, capacity)
+-- One backdrop square per slot, under each item grid (same columns and width, so they line up).
+-- The sorted/filtered grid packs items first, so its free squares follow them.
+local backdrops = { backdrop, ui.find(content, "filtered_backdrop") }
+local function fill_backdrop()
+	for _, layer in ipairs(backdrops) do
+		local have = ui.child_count(layer)
+		while have < capacity do
+			local loaded = ui.load("backdrop_cell.xml")
+			ui.add(layer, ui.find(loaded, "backdrop_cell") or loaded)
+			have = have + 1
+		end
+		while have > capacity do
+			ui.destroy(ui.child(layer, have))
+			have = have - 1
+		end
+		ui.grid_columns(layer, capacity)
+	end
+end
 local function footer_height(search)
 	return (search or counts_slots) and FOOTER_HEIGHT or 0
 end
@@ -251,6 +270,7 @@ local function layout(window, width, height)
 		height = height + reserved_height
 		title_visible = columns >= 3
 		ui.size(grid, columns * (CELL + SPACING) - SPACING, -1)
+		for _, layer in ipairs(backdrops) do ui.size(layer, columns * (CELL + SPACING) - SPACING, -1) end
 		ui.size(filtered_grid, columns * (CELL + SPACING) - SPACING, -1)
 	end
 	-- List: the item column takes what the icon column and gaps leave (12 = scrollbar).
@@ -477,6 +497,7 @@ function inventory_configure(configuration)
 	sizing = Grid.create(CELL, SPACING, capacity)
 	ui.grid_columns(grid, capacity)
 	ui.grid_columns(filtered_grid, capacity)
+	fill_backdrop()
 	-- The organizer is for the main inventory only (not bags, bank or loot).
 	organizer:activate(configuration.title == "Inventory" and configuration.slot_count and not configuration.request_close)
 	-- Bags, bank and loot open in list mode unless List Mode was turned off for that window.
@@ -513,6 +534,13 @@ end
 function inventory_apply(snapshot, container, title, first_free)
 	list:drop_target(first_free)
 	ui.bind(grouped_content, first_free) -- drops on the grouped bank list land in a free slot
+	-- Drops anywhere in the grid land in a free slot: the scroll views, their layer containers
+	-- (a drop on a backdrop square lands there) and the sorted grid's gaps.
+	ui.bind(grid_scroll, first_free)
+	ui.bind(filtered_scroll, first_free)
+	ui.bind(ui.find(content, "inventory_layers"), first_free)
+	ui.bind(ui.find(content, "filtered_layers"), first_free)
+	ui.bind(filtered_grid, first_free)
 	if request_close then
 		ui.bind(frame.close_button, container)
 		ui.action(frame.close_button, "game.inventory.request_close", container, "left")
@@ -645,6 +673,7 @@ Security.on_unlock(function()
 		bind_credits_transfer()
 	end
 	ui.grid_columns(grid, capacity)
+	fill_backdrop()
 	ui.visible(grid_scroll, mode == "grid")
 	ui.visible(list_host, mode == "list")
 	ui.publish("view_mode", mode)

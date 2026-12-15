@@ -68,7 +68,11 @@
       <!-- Drop strip: one row of empty item slots (stock names our_dock / our_slots). -->
       <View name="our_drop" view_layout="vertical" min_size="Point(-1,42)" max_size="Point(-1,42)" tooltip="Drop items from your inventory here">
         <ScrollView name="our_dock" capture_input="true" v_scrollbar_mode="never" weight="1" layout_borders="Rect(2,3,2,3)">
-          <ScrollViewChild name="our_slots" view_layout="grid" grid_columns="30" min_columns="1" grid_spacing="2" />
+          <!-- Wear-style squares (main.lua, one per slot) under the drop slots, which draw no fill. -->
+          <ScrollViewChild name="our_layers" view_layout="stacked">
+            <View name="our_backdrop" interactive="false" view_layout="grid" grid_columns="30" min_columns="1" grid_spacing="2" h_alignment="left" v_alignment="top" />
+            <View name="our_slots" view_layout="grid" grid_columns="30" min_columns="1" grid_spacing="2" h_alignment="left" v_alignment="top" />
+          </ScrollViewChild>
         </ScrollView>
       </View>
     </View>

@@ -1,0 +1,9 @@
+<?xml version="1.0" standalone="yes"?>
+<!-- One square under a drop slot: the Wear cell look (1px grey outline, dark fill). Plain views,
+     because item slots don't draw fill_color. -->
+<root>
+  <View name="backdrop_cell" view_layout="stacked" interactive="false" min_size="Point(36,36)" max_size="Point(36,36)">
+    <View interactive="false" fill_color="0xFF2A3039" />
+    <View interactive="false" fill_color="0xE61B2028" layout_borders="Rect(1,1,1,1)" />
+  </View>
+</root>
