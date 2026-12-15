@@ -1,4 +1,4 @@
-<Package id="mui.modern-common" name="Modern UI (shared)" version="2.1.0" apiVersion="0.2.0">
+<Package id="mui.modern-common" name="Modern UI (shared)" version="2.1.1" apiVersion="0.2.0">
   <Assets root="assets" />
   <Modules root="lua" />
 </Package>
