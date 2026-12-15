@@ -47,12 +47,15 @@ local function hex(color)
 	return string.format("#%06X", color or 0xFFFFFF)
 end
 
--- Bar text: black on the light consider colours (grey, green, yellow), white on orange and red
-local function bar_text(color)
+-- Bar fill: darker grey, green and yellow, so the white text stays readable
+local function bar_fill(color)
 	color = color or 0xFFFFFF
 	local r, g, b = math.floor(color / 65536) % 256, math.floor(color / 256) % 256, color % 256
 	local grey = math.max(r, g, b) - math.min(r, g, b) < 40
-	return (grey or g >= 0.75 * r) and "#000000" or "#FFFFFF"
+	if grey or g >= 0.75 * r then
+		r, g, b = math.floor(r * 0.5), math.floor(g * 0.5), math.floor(b * 0.5)
+	end
+	return string.format("#%02X%02X%02X", r, g, b)
 end
 
 local function apply_slot(views, slot)
@@ -77,10 +80,7 @@ local function apply_slot(views, slot)
 	local fraction = math.max(0, math.min(1, slot.fraction or 0))
 	local width = math.floor((WIDTH - 2) * fraction + 0.5)
 	-- hostile: the client's consider colour (grey, green, yellow, orange, red), as the in-game bars
-	ui.fill_color(views.fill, hostile and hex(slot.bar_color) or Theme.bar.alien)
-	local text = hostile and bar_text(slot.bar_color) or "#FFFFFF"
-	ui.text_color(views.percent, text)
-	ui.text_color(views.health, text)
+	ui.fill_color(views.fill, hostile and bar_fill(slot.bar_color) or Theme.bar.alien)
 	ui.visible(views.fill, width > 0)
 	ui.size(views.fill, math.max(1, width), -1)
 	ui.fill_color(views.outline, slot.in_reach and IN_REACH or OUTLINE)

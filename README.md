@@ -91,8 +91,8 @@ Health, Nano, Experience and Alien Experience bars, adapted from Ra Curved Bars:
 
 - Hostile target bars are filled with the target's consider colour (grey, green, yellow,
   orange or red) instead of always red.
-- Target bar text is bold, and turns black on the grey, green and yellow bars so it stays
-  readable.
+- Target bar text is bold and white. The grey, green and yellow bars are drawn darker so
+  the text stays readable.
 
 ## NCU
 
