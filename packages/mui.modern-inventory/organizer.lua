@@ -1138,21 +1138,42 @@ ui.define("inventory.organizer", function()
 	function Organizer:style_list_row(panel, row)
 		local icon, text = row.cells[1], row.cells[2]
 		if icon and icon.icon then
-			ui.limits(icon.icon, ICON, ICON, ICON, ICON)
-			ui.size(icon.icon, ICON, ICON)
-			ui.align(icon.icon, "start", "start")
 			local row_height = panel.three and ROW3 or ROW
-			ui.borders(icon.icon, ICON_LEFT, ICON_TOP + math.floor((row_height - ROW) / 2), 0, 0)
-			if icon.space then ui.size(icon.space, ICON + ICON_LEFT, row_height) end
+			local top = ICON_TOP + math.floor((row_height - ROW) / 2)
+			if icon.space then
+				-- Rarity: a tile under the icon, with the icon inset inside it.
+				local tile = ICON + ICON_LEFT
+				local inner = tile - 2 * ICON_LEFT
+				ui.limits(icon.icon, inner, inner, inner, inner)
+				ui.size(icon.icon, inner, inner)
+				ui.align(icon.icon, "start", "start")
+				ui.borders(icon.icon, ICON_LEFT, ICON_LEFT, 0, 0)
+				ui.align(icon.space, "start", "start")
+				ui.borders(icon.space, 0, top - ICON_LEFT, 0, 0)
+				ui.size(icon.space, tile, tile)
+				local glow = text and text.entry and text.entry.glow_color
+				glow = type(glow) == "string" and #glow == 7 and ("#A0" .. glow:sub(2)) or ""
+				if icon.glow ~= glow then
+					icon.glow = glow
+					ui.fill_color(icon.space, glow)
+				end
+			else
+				ui.limits(icon.icon, ICON, ICON, ICON, ICON)
+				ui.size(icon.icon, ICON, ICON)
+				ui.align(icon.icon, "start", "start")
+				ui.borders(icon.icon, ICON_LEFT, top, 0, 0)
+			end
 		end
 		if text and text.value then
 			ui.font_size(text.value, 12)
 			local entry = text.entry
 			if entry then
-				-- Amber: new, or matching the item search; red: can't equip; dim: search non-match.
+				-- Amber: new, or matching the item search; red: can't equip; dim: search non-match;
+				-- then the item's rarity colour.
 				local name_color = (entry.search == "match" or self.new[key_of(entry)]) and "#F0C060"
 					or (entry.over_equipped and "#FF7A70")
-					or (entry.search == "other" and "#6E7885") or "#E8ECF1"
+					or (entry.search == "other" and "#6E7885")
+					or ((entry.name_color or "") ~= "" and entry.name_color) or "#E8ECF1"
 				local width = (panel.name_width or 150) - 6
 				local function rich(parts)
 					local pieces = {}

@@ -299,7 +299,8 @@ local function create_row(s)
 	ui.borders(view, 0, 0, 0, GAP)
 	if s == shop then ui.on_pointer_release(view, "right", function() open_menu() end) end
 	return {
-		root = view, bg = ui.find(view, "row_bg"), icon = ui.find(view, "row_icon"), text = ui.find(view, "row_text"),
+		root = view, bg = ui.find(view, "row_bg"), icon = ui.find(view, "row_icon"), glow = ui.find(view, "row_glow"),
+		text = ui.find(view, "row_text"),
 		price = ui.find(view, "row_price"), tint = ui.find(view, "row_tint"), accent = ui.find(view, "row_accent"),
 	}
 end
@@ -342,6 +343,7 @@ local function present_row(s, row, item, now)
 	local width = row_width(s)
 	if item.ghost then
 		set(row, "v_icon", false, function() ui.content(row.icon, false) end)
+		set(row, "v_glow", "", function(v) ui.fill_color(row.glow, v) end)
 		set(row, "v_text", "ghost:" .. item.key .. width, function()
 			local markup = string.format("<font color=%s>%s</font><br><font color=%s>removed%sQL %s%s</font>",
 				COLOR.removed, escape(fit(item.name, width)), COLOR.removed, SEPARATOR, tostring(item.quality),
@@ -367,8 +369,12 @@ local function present_row(s, row, item, now)
 		ui.icon(row.icon, v)
 		ui.content(row.icon, true)
 	end)
+	local glow = entry.glow_color
+	glow = type(glow) == "string" and #glow == 7 and ("#A0" .. glow:sub(2)) or ""
+	set(row, "v_glow", glow, function(v) ui.fill_color(row.glow, v) end)
 	local dim = entry.search == "other" -- search non-match only; unusable goods keep full colour (red reqs say why)
-	local name_color = entry.search == "match" and COLOR.match or dim and COLOR.name_dim or COLOR.name
+	local rarity = (entry.name_color or "") ~= "" and entry.name_color
+	local name_color = entry.search == "match" and COLOR.match or dim and COLOR.name_dim or rarity or COLOR.name
 	local markup_key = table.concat({ entry.name, tostring(entry.quality), tostring(entry.count), name_color, width }, "\0")
 	set(row, "v_text", markup_key, function()
 		local markup = string.format("<font color=%s>%s</font>", name_color, escape(fit(entry.name, width)))
@@ -558,7 +564,7 @@ local function layout(window, width, height)
 	window:fit_title(width, true)
 	window:fit_content(width, height)
 	size_drop(width)
-	local new_width = math.max(60, width - Window.CONTENT_SIDES - SCROLLBAR - 4 - 26 - 6 - 6 - 2)
+	local new_width = math.max(60, width - Window.CONTENT_SIDES - SCROLLBAR - 4 - 30 - 6 - 6 - 2)
 	if new_width ~= text_width then
 		text_width = new_width
 		fitted = {}

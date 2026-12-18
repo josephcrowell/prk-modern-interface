@@ -5,5 +5,9 @@
   <View name="backdrop_cell" view_layout="stacked" interactive="false" min_size="Point(38,38)" max_size="Point(38,38)">
     <View interactive="false" fill_color="0xFF2A3039" />
     <View interactive="false" fill_color="0xE61B2028" layout_borders="Rect(1,1,1,1)" />
+    <View interactive="false" layout_borders="Rect(1,1,1,1)" />
+    <View interactive="false" fill_color="0x801B2028" layout_borders="Rect(2,2,2,2)" />
+    <View interactive="false" fill_color="0xB01B2028" layout_borders="Rect(3,3,3,3)" />
+    <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(4,4,4,4)" />
   </View>
 </root>

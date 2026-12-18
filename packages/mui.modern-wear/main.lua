@@ -13,6 +13,10 @@ local Grid = ui.require("core.icon_grid")
 local Theme = ui.require("mui.modern-common/theme")
 
 local RED, AMBER, OUTLINE = "#FF7A70", "#F0C060", "#2A3039"
+local function rarity_glow(color)
+	if type(color) ~= "string" or #color ~= 7 then return "" end
+	return "#A0" .. color:sub(2)
+end
 local PAGES = { "weapons", "clothing", "implants", "social" }
 local LABELS = { weapons = "Weapons", clothing = "Clothing", implants = "Implants", social = "Social" }
 local CELL, GAP = 42, 3
@@ -25,12 +29,13 @@ local HEIGHT = 33 + 22 + 1 + 6 + PAGE_HEIGHT + 4 + 1 + 18 -- frame + tabs + page
 local WEAPON_HANDS = { [6] = true, [8] = true }
 
 local content = ui.load("content.xml")
-local placements, views, outlines = {}, {}, {}
+local placements, views, outlines, glows = {}, {}, {}, {}
 local function add(first, last)
 	for placement = first, last do
 		placements[#placements + 1] = placement
 		views[#views + 1] = ui.find(content, "wear_slot_" .. placement)
 		outlines[placement] = ui.find(content, "wear_outline_" .. placement)
+		glows[placement] = { view = ui.child(ui.find(content, "wear_cell_" .. placement), 3) }
 	end
 end
 add(1, 15)
@@ -161,7 +166,14 @@ local function present_status()
 		end
 		local outline = outlines[entry.placement]
 		if outline then
-			ui.fill_color(outline, entry.occupied and (entry.over_equipped and RED or entry.locked and AMBER) or OUTLINE)
+			local rarity = (entry.glow_color or "") ~= "" and entry.glow_color
+			ui.fill_color(outline, entry.occupied and (entry.over_equipped and RED or entry.locked and AMBER or rarity) or OUTLINE)
+		end
+		local glow = glows[entry.placement]
+		local color = entry.occupied and rarity_glow(entry.glow_color) or ""
+		if glow and glow.color ~= color then
+			glow.color = color
+			ui.fill_color(glow.view, color)
 		end
 	end
 	local parts = {}

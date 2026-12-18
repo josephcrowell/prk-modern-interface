@@ -175,6 +175,7 @@ organizer:set_cells(function()
 	return organizer:is_plain() and cells.cells or filtered_cells.cells
 end)
 
+local paint_backdrop
 reconcile = function()
 	if organizer.active then organizer:refresh_panels(entries) end
 	local plain = organizer:is_plain()
@@ -209,11 +210,13 @@ reconcile = function()
 		ui.visible(grid_scroll, plain)
 		ui.visible(filtered_scroll, not plain)
 		cells:show(entries)
+		paint_backdrop(1, entries)
 		if plain then
 			organizer:show_empty_note(1)
 		else
 			local shown = organizer:select_entries(entries)
 			filtered_cells:show(shown)
+			paint_backdrop(2, shown)
 			organizer:show_empty_note(#shown)
 		end
 	end
@@ -222,7 +225,25 @@ local sizing = Grid.create(CELL, SPACING, capacity)
 -- One backdrop square per slot, under each item grid (same columns and width, so they line up).
 -- The sorted/filtered grid packs items first, so its free squares follow them.
 local backdrops = { backdrop, ui.find(content, "filtered_backdrop") }
+local OUTLINE = "#2A3039"
+local outline_colors = { {}, {} }
+-- Rarity: the square's outline takes the item's rarity colour.
+paint_backdrop = function(which, shown)
+	local layer, painted = backdrops[which], outline_colors[which]
+	for index = 1, ui.child_count(layer) do
+		local entry = shown[index]
+		local rarity = entry and type(entry.glow_color) == "string" and #entry.glow_color == 7 and entry.glow_color
+		local color = rarity or OUTLINE
+		if painted[index] ~= color then
+			painted[index] = color
+			local square = ui.child(layer, index)
+			ui.fill_color(ui.child(square, 1), color)
+			ui.fill_color(ui.child(square, 3), rarity and ("#A0" .. rarity:sub(2)) or "")
+		end
+	end
+end
 local function fill_backdrop()
+	outline_colors = { {}, {} }
 	for _, layer in ipairs(backdrops) do
 		local have = ui.child_count(layer)
 		while have < capacity do
