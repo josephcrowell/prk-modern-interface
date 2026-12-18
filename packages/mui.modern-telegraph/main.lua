@@ -5,6 +5,7 @@ ui.root(root)
 
 local fade_fraction = 0.15
 local top_fraction = 0.15
+local SIDE_MARGIN = 40
 local shadow_passes = {
 	{ x = 2, y = 2, color = "#000000" },
 }
@@ -80,7 +81,15 @@ function telegraph_apply(reading)
 	end
 	fade = math.max(0, math.min(1, fade))
 	ui.opacity(showing.face, fade)
-	local x = math.floor(math.max(0, (reading.width - ui.desired_width(showing.face)) / 2))
+	if showing.fitted ~= reading.width then
+		showing.fitted = reading.width
+		local ok, measured = pcall(ui.text_width, showing.face)
+		if not ok or not measured or measured <= 0 then measured = ui.desired_width(showing.face) end
+		showing.width = math.max(1, math.min(math.ceil(measured) + 4, reading.width - 2 * SIDE_MARGIN))
+		ui.size(showing.face, showing.width, -1)
+		for _, shadow in ipairs(showing.shadows) do ui.size(shadow, showing.width, -1) end
+	end
+	local x = math.floor(math.max(0, (reading.width - showing.width) / 2))
 	local y = math.floor(reading.height * top_fraction)
 	ui.place(showing.face, x, y)
 	local alpha = showing.alpha * fade
