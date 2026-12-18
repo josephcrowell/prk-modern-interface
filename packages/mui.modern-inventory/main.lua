@@ -168,7 +168,7 @@ local grouped_style = { name_width = 200 }
 
 local function style_list()
 	for _, row in ipairs(list.rows) do organizer:style_list_row(main_list, row) end
-	if list.prototype then organizer:style_list_row(main_list, list.prototype) end
+	if list.prototype then organizer:style_list_row(main_list, list.prototype, true) end
 end
 organizer:set_cells(function()
 	if mode == "list" then return list.rows end

@@ -1135,34 +1135,66 @@ ui.define("inventory.organizer", function()
 	end
 
 	-- Bigger icon + rich two-line text, applied after the table writes each row.
-	function Organizer:style_list_row(panel, row)
+	function Organizer:style_list_row(panel, row, prototype)
 		local icon, text = row.cells[1], row.cells[2]
 		if icon and icon.icon then
 			local row_height = panel.three and ROW3 or ROW
 			local top = ICON_TOP + math.floor((row_height - ROW) / 2)
-			if icon.space then
-				-- Rarity: a ring around the icon; the icon is moved into it, above its edges.
-				local tile = ICON + ICON_LEFT
-				local inner = tile - 2 * ICON_LEFT
-				if not icon.ring then
-					local loaded = ui.load("list_ring.xml")
-					local ring = ui.find(loaded, "list_ring") or loaded
-					ui.add(icon.space, ring)
-					ui.add(ring, icon.icon)
+			-- Rarity: a ring around the icon; the icon is moved into it, above its edges.
+			local tile = ICON + ICON_LEFT
+			local inner = tile - 2 * ICON_LEFT
+			local host = icon.space or icon.root
+			if icon.ring == nil and host and not prototype then
+				icon.ring = false
+				local loaded = ui.load("list_ring.xml")
+				local ring = ui.find(loaded, "list_ring") or loaded
+				local ok
+				if host ~= icon.icon then
+					ok = pcall(ui.add, host, ring) and pcall(ui.add, ring, icon.icon)
+				else
+					-- The cell is the icon itself: the ring takes its place at the start of the row.
+					ok = pcall(ui.add, row.root, ring) and pcall(ui.add, ring, icon.icon)
+					if ok then
+						for index, cell in ipairs(row.cells) do
+							if index > 1 and cell.root then pcall(ui.add, row.root, cell.root) end
+						end
+					end
+				end
+				if ok then
 					icon.ring = ring
 					icon.edges = {}
-					for _, name in ipairs({ "ring_top", "ring_bottom", "ring_left", "ring_right" }) do
-						icon.edges[#icon.edges + 1] = ui.find(ring, name)
+					local edge_w = ICON_LEFT
+					local places = {
+						ring_top = { 0, 0, tile, edge_w },
+						ring_bottom = { 0, tile - edge_w, tile, edge_w },
+						ring_left = { 0, 0, edge_w, tile },
+						ring_right = { tile - edge_w, 0, edge_w, tile },
+					}
+					for name, place in pairs(places) do
+						local edge = ui.find(ring, name)
+						ui.align(edge, "start", "start")
+						ui.borders(edge, place[1], place[2], 0, 0)
+						ui.limits(edge, place[3], place[4], place[3], place[4])
+						ui.size(edge, place[3], place[4])
+						icon.edges[#icon.edges + 1] = edge
 					end
+					ui.limits(ring, tile, tile, tile, tile)
 					ui.size(ring, tile, tile)
+					ui.align(ring, "start", "start")
+				else
+					ui.destroy(ring)
 				end
+			end
+			if icon.ring then
 				ui.limits(icon.icon, inner, inner, inner, inner)
 				ui.size(icon.icon, inner, inner)
 				ui.align(icon.icon, "start", "start")
 				ui.borders(icon.icon, ICON_LEFT, ICON_LEFT, 0, 0)
-				ui.align(icon.space, "start", "start")
-				ui.borders(icon.space, 0, top - ICON_LEFT, 0, 0)
-				ui.size(icon.space, tile, tile)
+				ui.borders(icon.ring, 0, math.max(0, top - 2 * ICON_LEFT), 0, 0)
+				if icon.space then
+					ui.align(icon.space, "start", "start")
+					ui.size(icon.space, tile, row_height)
+				end
 				local glow = text and text.entry and text.entry.glow_color
 				glow = type(glow) == "string" and #glow == 7 and glow or ""
 				if icon.glow ~= glow then
@@ -1180,12 +1212,13 @@ ui.define("inventory.organizer", function()
 			ui.font_size(text.value, 12)
 			local entry = text.entry
 			if entry then
-				-- Amber: new, or matching the item search; red: can't equip; dim: search non-match;
-				-- then the item's rarity colour.
-				local name_color = (entry.search == "match" or self.new[key_of(entry)]) and "#F0C060"
+				-- Amber: matching the item search; red: can't equip; dim: search non-match; then the
+				-- item's rarity colour; then amber for new.
+				local name_color = (entry.search == "match" and "#F0C060")
 					or (entry.over_equipped and "#FF7A70")
 					or (entry.search == "other" and "#6E7885")
-					or ((entry.name_color or "") ~= "" and entry.name_color) or "#E8ECF1"
+					or ((entry.name_color or "") ~= "" and entry.name_color)
+					or (self.new[key_of(entry)] and "#F0C060") or "#E8ECF1"
 				local width = (panel.name_width or 150) - 6
 				local function rich(parts)
 					local pieces = {}
