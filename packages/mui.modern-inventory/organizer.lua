@@ -1141,9 +1141,21 @@ ui.define("inventory.organizer", function()
 			local row_height = panel.three and ROW3 or ROW
 			local top = ICON_TOP + math.floor((row_height - ROW) / 2)
 			if icon.space then
-				-- Rarity: a tile under the icon, with the icon inset inside it.
+				-- Rarity: a ring around the icon; the icon is moved into it, above its edges.
 				local tile = ICON + ICON_LEFT
 				local inner = tile - 2 * ICON_LEFT
+				if not icon.ring then
+					local loaded = ui.load("list_ring.xml")
+					local ring = ui.find(loaded, "list_ring") or loaded
+					ui.add(icon.space, ring)
+					ui.add(ring, icon.icon)
+					icon.ring = ring
+					icon.edges = {}
+					for _, name in ipairs({ "ring_top", "ring_bottom", "ring_left", "ring_right" }) do
+						icon.edges[#icon.edges + 1] = ui.find(ring, name)
+					end
+					ui.size(ring, tile, tile)
+				end
 				ui.limits(icon.icon, inner, inner, inner, inner)
 				ui.size(icon.icon, inner, inner)
 				ui.align(icon.icon, "start", "start")
@@ -1152,10 +1164,10 @@ ui.define("inventory.organizer", function()
 				ui.borders(icon.space, 0, top - ICON_LEFT, 0, 0)
 				ui.size(icon.space, tile, tile)
 				local glow = text and text.entry and text.entry.glow_color
-				glow = type(glow) == "string" and #glow == 7 and ("#A0" .. glow:sub(2)) or ""
+				glow = type(glow) == "string" and #glow == 7 and glow or ""
 				if icon.glow ~= glow then
 					icon.glow = glow
-					ui.fill_color(icon.space, glow)
+					for _, edge in ipairs(icon.edges) do ui.fill_color(edge, glow) end
 				end
 			else
 				ui.limits(icon.icon, ICON, ICON, ICON, ICON)

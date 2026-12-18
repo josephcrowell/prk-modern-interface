@@ -10,7 +10,8 @@
     <View interactive="false" view_layout="horizontal" layout_borders="Rect(4,0,6,0)">
       <View view_layout="stacked" interactive="false" v_alignment="start" min_size="Point(30,30)" max_size="Point(30,30)" layout_borders="Rect(0,3,0,0)">
         <View name="row_glow" interactive="false" />
-        <View interactive="false" fill_color="0x6012161C" layout_borders="Rect(1,1,1,1)" />
+        <View name="row_glow_fade" interactive="false" layout_borders="Rect(1,1,1,1)" />
+        <View name="row_glow_inner" interactive="false" layout_borders="Rect(2,2,2,2)" />
         <ItemSlotView name="row_icon" interactive="false" slot_gfx="" icon_fit="center" icon_inset="2" min_size="Point(30,30)" max_size="Point(30,30)" />
       </View>
       <TextView name="row_text" interactive="false" value="" size_to_text="false" font_size="12" color="E8ECF1" weight="1" layout_borders="Rect(8,3,0,3)" />

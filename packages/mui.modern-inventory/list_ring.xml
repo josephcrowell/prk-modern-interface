@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rarity ring around a list row's icon: four edges, open in the middle. -->
+<root>
+  <View name="list_ring" view_layout="stacked" interactive="false">
+    <View name="ring_top" interactive="false" v_alignment="start" min_size="Point(-1,2)" max_size="Point(-1,2)" />
+    <View name="ring_bottom" interactive="false" v_alignment="end" min_size="Point(-1,2)" max_size="Point(-1,2)" />
+    <View name="ring_left" interactive="false" h_alignment="left" min_size="Point(2,-1)" max_size="Point(2,-1)" />
+    <View name="ring_right" interactive="false" h_alignment="right" min_size="Point(2,-1)" max_size="Point(2,-1)" />
+  </View>
+</root>

@@ -300,6 +300,7 @@ local function create_row(s)
 	if s == shop then ui.on_pointer_release(view, "right", function() open_menu() end) end
 	return {
 		root = view, bg = ui.find(view, "row_bg"), icon = ui.find(view, "row_icon"), glow = ui.find(view, "row_glow"),
+		glow_fade = ui.find(view, "row_glow_fade"), glow_inner = ui.find(view, "row_glow_inner"),
 		text = ui.find(view, "row_text"),
 		price = ui.find(view, "row_price"), tint = ui.find(view, "row_tint"), accent = ui.find(view, "row_accent"),
 	}
@@ -339,11 +340,19 @@ local function set_dim(row, alpha)
 	end)
 end
 
+-- Rarity: a ring around the icon (the colour, faded, then the row colour under the icon).
+local function paint_glow(row, color)
+	local on = color ~= ""
+	ui.fill_color(row.glow, color)
+	ui.fill_color(row.glow_fade, on and "#8012161C" or "")
+	ui.fill_color(row.glow_inner, on and "#FF12161C" or "")
+end
+
 local function present_row(s, row, item, now)
 	local width = row_width(s)
 	if item.ghost then
 		set(row, "v_icon", false, function() ui.content(row.icon, false) end)
-		set(row, "v_glow", "", function(v) ui.fill_color(row.glow, v) end)
+		set(row, "v_glow", "", function(v) paint_glow(row, v) end)
 		set(row, "v_text", "ghost:" .. item.key .. width, function()
 			local markup = string.format("<font color=%s>%s</font><br><font color=%s>removed%sQL %s%s</font>",
 				COLOR.removed, escape(fit(item.name, width)), COLOR.removed, SEPARATOR, tostring(item.quality),
@@ -371,7 +380,7 @@ local function present_row(s, row, item, now)
 	end)
 	local glow = entry.glow_color
 	glow = type(glow) == "string" and #glow == 7 and ("#A0" .. glow:sub(2)) or ""
-	set(row, "v_glow", glow, function(v) ui.fill_color(row.glow, v) end)
+	set(row, "v_glow", glow, function(v) paint_glow(row, v) end)
 	local dim = entry.search == "other" -- search non-match only; unusable goods keep full colour (red reqs say why)
 	local rarity = (entry.name_color or "") ~= "" and entry.name_color
 	local name_color = entry.search == "match" and COLOR.match or dim and COLOR.name_dim or rarity or COLOR.name
