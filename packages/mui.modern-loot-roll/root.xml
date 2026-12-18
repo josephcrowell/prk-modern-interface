@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team loot roll cards, oldest first, at the bottom right (as the built-in LootRoll). -->
+<root>
+  <View name="loot_roll_stack" view_layout="vertical" capture_input="false" min_size="Point(420,-1)" max_size="Point(420,-1)" h_alignment="right" v_alignment="bottom" layout_borders="Rect(0,0,24,240)">
+    <View name="loot_roll_cards" view_layout="vertical" capture_input="false" />
+  </View>
+</root>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.modern-loot-roll" name="Modern Loot Roll" version="2.1.1" apiVersion="0.2.0">
+  <Provides role="prk.loot-roll" />
+  <Requires package="mui.modern-common" />
+  <Script src="main.lua" />
+  <InteractionScript src="interaction.lua" />
+</Package>

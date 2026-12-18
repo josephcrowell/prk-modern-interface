@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One team loot roll (the built-in LootRoll card, Modern look): a Wear-style item cell with
+     the rarity outline and glow under the icon, name and QL, a drawn timer bar, flat
+     Need / Greed / Pass or Take / Release / Forfeit buttons, and a status line. -->
+<root>
+  <View name="loot_roll_card" view_layout="stacked" composite_layer="true" interaction_scope="true" capture_input="true" min_size="Point(420,-1)" max_size="Point(420,-1)" layout_borders="Rect(0,0,0,6)">
+    <View interactive="false" capture_input="false" fill_color="0xFF2A3039" />
+    <View interactive="false" capture_input="false" fill_color="0xF00D1015" layout_borders="Rect(1,1,1,1)" />
+    <View view_layout="vertical" paint_on_top="true" layout_borders="Rect(7,7,7,6)">
+      <View view_layout="horizontal" min_size="Point(-1,42)" max_size="Point(-1,42)">
+        <View name="loot_roll_cell" view_layout="stacked" min_size="Point(42,42)" max_size="Point(42,42)" v_alignment="center" layout_borders="Rect(0,0,8,0)">
+          <View name="loot_roll_outline" interactive="false" fill_color="0xFF2A3039" />
+          <View interactive="false" fill_color="0xE61B2028" layout_borders="Rect(1,1,1,1)" />
+          <View name="loot_roll_glow" interactive="false" layout_borders="Rect(1,1,1,1)" />
+          <View interactive="false" fill_color="0x801B2028" layout_borders="Rect(2,2,2,2)" />
+          <View interactive="false" fill_color="0xB01B2028" layout_borders="Rect(3,3,3,3)" />
+          <View interactive="false" fill_color="0xFF1B2028" layout_borders="Rect(4,4,4,4)" />
+          <ItemSlotView name="loot_roll_icon" slot_gfx="" icon_fit="center" icon_inset="5" min_size="Point(42,42)" max_size="Point(42,42)" />
+        </View>
+        <View view_layout="vertical" weight="1" v_alignment="center">
+          <TextView name="loot_roll_name" font_size="13" color="E8ECF1" size_to_text="false" min_size="Point(-1,18)" max_size="Point(-1,18)" layout_borders="Rect(0,0,22,0)" />
+          <View view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)" layout_borders="Rect(0,3,0,0)">
+            <TextView name="loot_roll_ql" font_size="11" color="8B95A3" size_to_text="false" min_size="Point(44,-1)" max_size="Point(44,-1)" v_alignment="center" />
+            <View name="loot_roll_timer" view_layout="stacked" weight="1" min_size="Point(-1,14)" max_size="Point(-1,14)" v_alignment="center" layout_borders="Rect(0,0,8,0)">
+              <View name="loot_roll_track" interactive="false" fill_color="0xFF1B2028" />
+              <View name="loot_roll_fill" interactive="false" fill_color="0xFFF0C060" h_alignment="left" min_size="Point(0,14)" max_size="Point(0,14)" />
+              <TextView name="loot_roll_seconds" interactive="false" capture_input="false" size_to_text="false" text_alignment="center" font_size="10" color="E8ECF1" v_alignment="center" />
+            </View>
+            <View name="loot_roll_choices" view_layout="horizontal" v_alignment="center">
+              <Button name="loot_roll_need" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)" layout_borders="Rect(0,0,4,0)">
+                <View name="loot_roll_need_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_need_label" interactive="false" value="Need" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+              <Button name="loot_roll_greed" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)" layout_borders="Rect(0,0,4,0)">
+                <View name="loot_roll_greed_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_greed_label" interactive="false" value="Greed" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+              <Button name="loot_roll_pass" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)">
+                <View name="loot_roll_pass_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_pass_label" interactive="false" value="Pass" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+            </View>
+            <View name="loot_roll_decisions" view_layout="horizontal" v_alignment="center">
+              <Button name="loot_roll_take" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)" layout_borders="Rect(0,0,4,0)">
+                <View name="loot_roll_take_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_take_label" interactive="false" value="Take" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+              <Button name="loot_roll_release" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)" layout_borders="Rect(0,0,4,0)">
+                <View name="loot_roll_release_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_release_label" interactive="false" value="Release" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+              <Button name="loot_roll_forfeit" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(56,20)" max_size="Point(56,20)">
+                <View name="loot_roll_forfeit_edge" interactive="false" fill_color="0xFFA3ADBA" />
+                <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+                <TextView name="loot_roll_forfeit_label" interactive="false" value="Forfeit" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+              </Button>
+            </View>
+          </View>
+        </View>
+      </View>
+      <TextView name="loot_roll_status" font_size="11" color="A3ADBA" word_wrap="true" size_to_text="false" min_size="Point(-1,16)" max_size="Point(-1,-1)" layout_borders="Rect(0,4,0,0)" />
+    </View>
+    <View name="loot_roll_close_slot" view_layout="stacked" paint_on_top="true" min_size="Point(15,15)" max_size="Point(15,15)" h_alignment="right" v_alignment="top" layout_borders="Rect(0,6,6,0)">
+      <BitmapView interactive="false" image="library://mui.modern-common/close-normal.png" min_size="Point(15,15)" max_size="Point(15,15)" />
+      <Button name="loot_roll_close" flat="true" draw_highlight="false" fill_color="0x00000000" alpha="0" active_alpha="1" min_size="Point(15,15)" max_size="Point(15,15)" view_layout="stacked">
+        <BitmapView interactive="false" image="library://mui.modern-common/close-hover.png" min_size="Point(15,15)" max_size="Point(15,15)" h_alignment="center" v_alignment="center" />
+      </Button>
+    </View>
+  </View>
+</root>

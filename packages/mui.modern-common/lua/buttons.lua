@@ -135,4 +135,11 @@ function M.flat(root, name)
 	return button
 end
 
+-- Selected look only (ui.visual_selected), with no change to bindings, so it works in combat
+function M.mark(button, on)
+	ui.visual_selected(button, on)
+	local reset = lookup(resets, button, true)
+	if reset then reset(on) end
+end
+
 return M
