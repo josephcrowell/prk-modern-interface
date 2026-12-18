@@ -385,7 +385,7 @@ local function build_title_menu()
 	if not organizer.active then
 		-- Bags, bank and loot: display order (shared by all of them, per character).
 		ui.menu.separator(frame.icon)
-		for _, choice in ipairs({ { "Slot", "Sort by slot" }, { "Name", "Sort by name" }, { "Quality", "Sort by QL" } }) do
+		for _, choice in ipairs({ { "Slot", "Sort by slot" }, { "Name", "Sort by name" }, { "Quality", "Sort by QL" }, { "Rarity", "Sort by rarity" } }) do
 			local sort, label = choice[1], choice[2]
 			ui.menu.add(frame.icon, label, organizer.bag_sort == sort, function()
 				organizer:set_bag_sort(sort)

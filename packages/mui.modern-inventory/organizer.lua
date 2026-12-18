@@ -31,8 +31,34 @@ ui.define("inventory.organizer", function()
 	local kind_of -- item name -> "implant" | "nano" | false (defined with the implant/nano rules below)
 	local TAGGABLE_BUILT_IN = { "Favorites" }
 	local BAG_WORDS = { "backpack", "bag", "pouch", "sack", "satchel", "container" } -- name words that mean "container"
-	local SORTS = { "Slot", "Name", "Quality", "Stack", "New" }
-	local BAG_SORTS = { Slot = true, Name = true, Quality = true } -- bag / bank / loot windows (title menu)
+	local SORTS = { "Slot", "Name", "Quality", "Rarity", "Stack", "New" }
+	local BAG_SORTS = { Slot = true, Name = true, Quality = true, Rarity = true } -- bag / bank / loot windows (title menu)
+
+	-- Rarity rank from the rarity colour (the client gives no tier), lowest first: Standard (no
+	-- colour, or an unknown colour) 1, Common (white) 2, Social (pink) 3, Quest (cyan) 4,
+	-- Enhanced (green) 5, Superior (blue) 6, Elite (purple) 7.
+	local function rarity_rank(entry)
+		local r, g, b = (entry.name_color or ""):match("^#(%x%x)(%x%x)(%x%x)$")
+		if not r then return 1 end
+		r, g, b = tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255
+		local high, low = math.max(r, g, b), math.min(r, g, b)
+		local spread = high - low
+		if spread < 0.15 then return 2 end
+		local hue
+		if high == r then
+			hue = 60 * (((g - b) / spread) % 6)
+		elseif high == g then
+			hue = 60 * ((b - r) / spread + 2)
+		else
+			hue = 60 * ((r - g) / spread + 4)
+		end
+		if hue >= 300 or hue < 20 then return 3 end
+		if hue >= 170 and hue < 200 then return 4 end
+		if hue >= 75 and hue < 170 then return 5 end
+		if hue >= 200 and hue < 255 then return 6 end
+		if hue >= 255 and hue < 300 then return 7 end
+		return 1
+	end
 	local SELECTED, IDLE = "#E8ECF1", "#A3ADBA"
 	local ORGANIZE_ON = "#4FB3BF"
 	local ROW_HEIGHT = 26 -- the organizer row incl. divider; keep in sync with window.xml
@@ -601,6 +627,11 @@ ui.define("inventory.organizer", function()
 				if x.quality ~= y.quality then return x.quality > y.quality end
 			end
 			if sort == "Quality" and x.quality ~= y.quality then return x.quality > y.quality end
+			if sort == "Rarity" then
+				local rx, ry = rarity_rank(x), rarity_rank(y)
+				if rx ~= ry then return rx > ry end
+				if x.name ~= y.name then return x.name < y.name end
+			end
 			if sort == "Stack" and x.count ~= y.count then return x.count > y.count end
 			if sort == "New" then
 				local nx, ny = self.new[key_of(x)] and 1 or 0, self.new[key_of(y)] and 1 or 0
