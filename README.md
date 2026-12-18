@@ -42,9 +42,13 @@ logic and bindings, in the Modern window frame and colours:
 - **Team invitations**: the Join Team prompt on the Modern translucent background.
 - **Logout progress**: a flat box with the seconds left and a gold bar.
 - **Zone notices**: a large zone name with smaller lines under it (Notum Dovvetech's sizing).
-- **Telegraph announcements**: the server's colour and fade, with a plain black shadow.
-- **Achievements** and **Team search**: included, but the client does not yet let add-ons
-  replace these windows, so they are untested.
+- **Telegraph announcements**: the server's colour and fade, with a plain black shadow. Long
+  announcements wrap to fit the screen.
+- **Loot Roll**: team loot rolls on flat cards, with the item's rarity outline and glow, a
+  drawn timer bar, and flat Need, Greed and Pass (or Take, Release and Forfeit) buttons.
+- **Achievements**, **Team search**, **Battle Station sign-up** and **Battle Station map**:
+  included, but the client does not yet let add-ons replace these windows, so they are
+  untested.
 
 ## Look
 
@@ -53,6 +57,7 @@ logic and bindings, in the Modern window frame and colours:
 - Our own images for the title bar's info, pin and close buttons, and for the Control Center
   minibar. A minibar icon turns teal while its window is open.
 - Control Center menus open in the square context style, as in Notum Dovvetech.
+- The active shortcut bar has a yellow grip.
 
 ## Control Center
 
@@ -79,7 +84,7 @@ Health, Nano, Experience and Alien Experience bars, adapted from Ra Curved Bars:
 ## Chat and combat text
 
 - **Name and tell alerts**: a banner when someone says your name or sends you a tell
-  (optional).
+  (optional). The banner widens for long lines, then wraps.
 - **XP and credits per hour strip**: session XP, alien XP and credits per hour, time to level
   and a session clock (optional, from Notum Dovvetech's Intel).
 - **Sneak indicator**: a movable, lockable pill showing CLOAKED, SNEAKING or DETECTED.
@@ -140,6 +145,13 @@ windows now work with those changes and offer the same built-in features:
   Combat, Targeting.
 - **Target panels**: the target's target, behind the built-in Show target's target option.
 - **Wear**: Lock All Slots and Unlock All Slots in the title menu.
+- **Item rarity**: the inventory, bags, bank, loot, Wear and Trade windows show the client's
+  rarity colours (Options, Interface & HUD, Item rarity). Grid items get an outline and a glow
+  from the cell edge under the icon, list and trade items a ring around the icon, and names
+  the rarity colour.
+- **Market**: clicking a price under Price levels fills in the offer price.
+- **Chat frames**: a tab with unread messages shows its name in red.
+- **Agg/Def**: the full speed tooltips use the built-in wording for one or two weapons.
 
 ## Credits
 
