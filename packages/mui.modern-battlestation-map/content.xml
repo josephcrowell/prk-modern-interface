@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Battle Station map (the built-in BattlestationMap content, Modern look): the native
+     map surface on a flat translucent panel with a 1px outline, and the scores in the Modern
+     red and blue with a shadow. -->
+<root>
+  <View name="battlestation_map" capture_input="true" composite_layer="true" view_layout="stacked">
+    <View interactive="false" capture_input="false" fill_color="0xFF2A3039" />
+    <View interactive="false" capture_input="false" fill_color="0xB00D1015" layout_borders="Rect(1,1,1,1)" />
+    <PannedSurfaceView name="map_surface" capture_input="true" fill_color="transparent" />
+    <View view_layout="horizontal" v_alignment="center" layout_borders="Rect(6,0,6,0)">
+      <TextView name="red_score" font_size="39" color="FF7A70" text_shadow="always" v_alignment="center" />
+      <HLayoutSpacer />
+      <TextView name="blue_score" font_size="39" color="6FD3E0" text_shadow="always" v_alignment="center" />
+    </View>
+  </View>
+</root>
