@@ -2,7 +2,7 @@
 <!-- One package for both target NCU windows (nano target and fight target): the game runs
      an instance for each and names it through target_ncu_configure. Turn them on under
      Options → Combat → Targeting (Show nano / fight target's NCU). -->
-<Package id="mui.modern-target-ncu" name="Modern Target NCU" version="2.1.1" apiVersion="0.2.0">
+<Package id="mui.modern-target-ncu" name="Modern Target NCU" version="2.2.0" apiVersion="0.2.0">
   <Provides role="prk.target-ncu" />
   <Requires package="mui.modern-common" />
   <Options category="combat" section="targeting">

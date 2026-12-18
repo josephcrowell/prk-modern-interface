@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Package id="mui.modern-agg-def" name="Modern Agg/Def" version="2.1.1" apiVersion="0.2.0">
+<Package id="mui.modern-agg-def" name="Modern Agg/Def" version="2.2.0" apiVersion="0.2.0">
   <Provides role="prk.aggdef" />
   <Requires package="mui.modern-common" />
   <Script src="main.lua" />

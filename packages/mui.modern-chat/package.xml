@@ -3,7 +3,7 @@
      your name, sneaking and detection to the other roles (main.lua). Select this package for
      "Chat", "Floating combat text" and "Sneak indicator" in Options → Interface & HUD → UI
      packages. -->
-<Package id="mui.modern-chat" name="Modern Chat" version="2.1.1" apiVersion="0.2.0">
+<Package id="mui.modern-chat" name="Modern Chat" version="2.2.0" apiVersion="0.2.0">
   <Provides role="prk.chat" />
   <Provides role="prk.floating-combat-text" />
   <Provides role="prk.sneak-indicator" />
