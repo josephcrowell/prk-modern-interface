@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package id="mui.modern-battlestation-signup" name="Modern Battle Station Sign-up" version="2.1.1" apiVersion="0.2.0">
+  <Provides role="prk.battlestation-signup" />
+  <Requires package="mui.modern-common" />
+  <Script src="main.lua" />
+  <InteractionScript src="interaction.lua" />
+</Package>

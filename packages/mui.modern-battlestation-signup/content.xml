@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Battle Station sign-up (the built-in BattlestationSignup content, Modern look):
+     queue place, flat side buttons (teal when chosen), flat Sign up / Leave queue, and a
+     notice line. -->
+<root>
+  <View name="battlestation_signup_content" view_layout="vertical" layout_borders="Rect(8,8,8,8)">
+    <View view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)">
+      <TextView value="Your place in the queue:" font_size="12" color="8B95A3" v_alignment="center" />
+      <HLayoutSpacer />
+      <TextView name="place" font_size="12" color="E8ECF1" v_alignment="center" />
+    </View>
+    <View view_layout="horizontal" min_size="Point(-1,20)" max_size="Point(-1,20)" layout_borders="Rect(0,8,0,0)">
+      <TextView value="Choose side:" font_size="12" color="8B95A3" v_alignment="center" layout_borders="Rect(0,0,8,0)" />
+      <Button name="side_1" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(64,20)" max_size="Point(64,20)">
+        <View name="side_1_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="side_1_label" interactive="false" value="" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+      </Button>
+      <Button name="side_2" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(64,20)" max_size="Point(64,20)" layout_borders="Rect(4,0,0,0)">
+        <View name="side_2_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="side_2_label" interactive="false" value="" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+      </Button>
+      <HLayoutSpacer />
+      <Button name="sign_up" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(72,20)" max_size="Point(72,20)">
+        <View name="sign_up_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="sign_up_label" interactive="false" value="Sign up" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+      </Button>
+      <Button name="leave_queue" flat="true" draw_highlight="false" view_layout="stacked" capture_input="true" min_size="Point(88,20)" max_size="Point(88,20)" layout_borders="Rect(4,0,0,0)">
+        <View name="leave_queue_edge" interactive="false" fill_color="0xFFA3ADBA" />
+        <View interactive="false" fill_color="0xFF000000" layout_borders="Rect(1,1,1,1)" />
+        <TextView name="leave_queue_label" interactive="false" value="Leave queue" font_size="11" color="A3ADBA" h_alignment="center" v_alignment="center" />
+      </Button>
+    </View>
+    <TextView name="notice" font_size="12" color="FF7A70" word_wrap="true" visible="false" layout_borders="Rect(0,8,0,0)" />
+  </View>
+</root>
