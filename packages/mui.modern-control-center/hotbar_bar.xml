@@ -1,6 +1,6 @@
 <?xml version="1.0" standalone="yes"?>
 <!--
-  Modern Hotbar: ten crisp 36px slots with 2px gaps, plus a slim drag grip (teal on the active
+  Modern Hotbar: ten crisp 36px slots with 2px gaps, plus a slim drag grip (yellow on the active
   bar) and a control column (previous row, row number, next row) as on the built-in bar.
   Horizontal: 8 (grip) + 2 + 14 (controls) + 2 + 10 x 36 + 9 x 2 = 404 wide; 14px label + 2 + 36 = 52 tall.
   Vertical: 36 x 404 (no label; there is no room for text on a 36px-wide bar).

@@ -11,7 +11,7 @@ if CC_ROLE ~= "hotbar" then return end -- see role.lua
 local GAP, LENGTH, THICKNESS = 2, 404, 36
 local LABELLED = 52 -- horizontal height with the label line (14 + 2 + 36)
 
-local ACTIVE_COLOR = "#4FB3BF"
+local ACTIVE_COLOR = "#F0C060"
 local GRIP_COLOR = "#A3ADBA"
 local EMPTY_OPACITY = 0.35
 
@@ -371,7 +371,7 @@ function hotbar_apply(state, entries)
 	controls(horizontal, state)
 	controls(vertical, state)
 	arrange(state.vertical)
-	-- The active (number-key) bar shows a teal grip.
+	-- The active (number-key) bar shows a yellow grip.
 	local grip = state.active and ACTIVE_COLOR or GRIP_COLOR
 	for _, host in ipairs({ horizontal, vertical }) do
 		ui.fill_color(ui.find(host, "shortcut_bar_grip_a"), grip)
