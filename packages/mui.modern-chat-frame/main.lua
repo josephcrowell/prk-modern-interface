@@ -38,7 +38,7 @@ local host = ui.find(frame.root, "window_tabs")
 local measure = ui.find(ui.load("measure.xml"), "chat_frame_measure")
 ui.add(content, measure)
 local rows = {}
-local SELECTED, IDLE = "#E8ECF1", "#8B95A3"
+local SELECTED, IDLE, UNREAD = "#E8ECF1", "#8B95A3", "#FF7A70"
 
 function chat_frame_setup(setup)
 	ui.text(ui.find(frame.root, "window_title"), setup.title)
@@ -50,7 +50,8 @@ function chat_frame_setup(setup)
 end
 
 local function paint(row, selected)
-	ui.text_color(row.label, selected and SELECTED or IDLE)
+	if selected then row.unread = false end
+	ui.text_color(row.label, selected and SELECTED or row.unread and UNREAD or IDLE)
 	ui.visible(row.line, selected)
 	ui.selected(row.label, selected)
 end
@@ -73,7 +74,8 @@ function chat_frame_tabs(entries)
 		ui.add(host, loaded)
 		local root = ui.find(loaded, "chat_frame_tab") or loaded
 		local label = ui.find(root, "chat_frame_tab_label")
-		local row = { root = root, label = label, line = ui.find(root, "chat_frame_tab_line"), identity = entry.identity }
+		local row = { root = root, label = label, line = ui.find(root, "chat_frame_tab_line"), identity = entry.identity,
+			unread = entry.unread == true }
 		ui.text(label, entry.name)
 		ui.text(measure, entry.name)
 		local ok, width = pcall(ui.text_width, measure)
