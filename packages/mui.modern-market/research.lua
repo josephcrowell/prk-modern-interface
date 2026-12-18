@@ -58,7 +58,11 @@ ui.define("market.research", function()
 				numeric("price", "Credits/unit", 100, function(entry) return options.credits(entry.price) end, true),
 				numeric("quantity", "Units", 80, function(entry) return tostring(entry.quantity) end),
 				numeric("count", "Offers", 60, function(entry) return tostring(entry.count) end),
-			}, nil, nil, false, function(entry)
+			}, function(entry)
+				if self.entry and (self.entry.kind == "search" or self.entry.kind == "inventory") then
+					options.pick_price(entry)
+				end
+			end, nil, false, function(entry)
 				local buying = self.entry and (self.entry.kind == "search" or self.entry.kind == "buy")
 				return entry.side == (buying and "bid" or "ask") and entry.price == options.own_price()
 			end)

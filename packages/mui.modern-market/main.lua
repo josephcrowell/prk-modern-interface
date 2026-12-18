@@ -547,6 +547,11 @@ research = Research.create({
 		if selected and selected.kind == "search" then return minimum_text, maximum_text end
 		return selected and selected.minimum_ql or 1, selected and selected.maximum_ql or 1
 	end,
+	pick_price = function(entry)
+		set_price(entry.price)
+		show("offer")
+		game.market.draft_changed()
+	end,
 	pick_quality = function(entry)
 		if not selected or selected.kind ~= "search" then return end
 		if entry.minimum_ql < selected.minimum_ql or entry.maximum_ql > selected.maximum_ql then
