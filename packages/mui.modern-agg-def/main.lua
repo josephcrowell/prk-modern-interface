@@ -152,11 +152,11 @@ end
 
 local function full_speed_tooltip(value, field, in_combat)
 	if value < AGGDEF_MIN then
-		return "Your right hand holds no weapon that uses " .. field .. " initiative"
+		return "Your weapon does not use " .. field .. " initiative. With two weapons, the right-hand one counts"
 	elseif in_combat then
 		return "Not available in combat"
 	end
-	return "Previews " .. describe(value) .. ", the most defensive setting at which your right-hand weapon attacks and recharges in 1 second"
+	return "Previews " .. describe(value) .. ", the most defensive setting at which your weapon attacks and recharges in 1 second. With two weapons, the right-hand one counts"
 end
 
 local function show_full_speed(full_speed)
